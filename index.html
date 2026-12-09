@@ -222,10 +222,10 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
 
 <section id="hero" aria-label="Bienvenida">
   <div class="bg"></div>
-  
+  <video id="vid" src="hero.mp4" poster="noche.jpg" autoplay muted loop playsinline preload="metadata"></video>
   <div class="hero-top">
     <div class="brand"><img src="logo-icon.png" alt="Diseño Constructora"><div><b>DISEÑO CONSTRUCTORA</b><small>IMPORTACIONES SAS</small></div></div>
-    
+    <button id="snd" type="button" aria-label="Activar sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="sw" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>Sonido</span></button>
   </div>
   <div class="hero-body">
     <div class="eyebrow">Colección Oasis 2027</div>
@@ -589,5 +589,5 @@ nx.addEventListener('click',()=>{
 upd();
 }
 </script>
-</body>
+<script>(function(){var v=document.getElementById('vid'),b=document.getElementById('snd');if(!v||!b)return;v.addEventListener('error',function(){v.style.display='none'});b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.play&&v.play()}b.querySelector('span').textContent=v.muted?'Sonido':'Silenciar'});var h=document.getElementById('hero');new MutationObserver(function(){if(h.classList.contains('out')){v.muted=true;v.pause()}}).observe(h,{attributes:true,attributeFilter:['class']})})();</script></body>
 </html>
