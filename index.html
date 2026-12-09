@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="logo-icon.png">
+<meta name="description" content="Tú pones el lote, nosotros financiamos hasta el 70 % de tu casa al 0,5 % mensual. Calcula tu cuota en 2 minutos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Te financiamos hasta el 70 % de tu casa · Diseño Constructora">
+<meta property="og:description" content="Tú pones el lote. Calcula tu cuota en 2 minutos: 0,5 % mensual, hasta 15 años.">
+<meta property="og:image" content="https://infoconstrupiscinas-tech.github.io/casaoasis/thumb.jpg">
+<meta property="og:url" content="https://infoconstrupiscinas-tech.github.io/casaoasis/">
+<title>Te financiamos hasta el 70 % de tu casa · Diseño Constructora Importaciones SAS</title>
+<style>
+/*
+VOICE: cálido y seguro, de constructora seria que te tiende la mano; frases cortas, tú.
+IDEA: una visita guiada: cada paso es una decisión de tu casa, y al final la ves armada con tu cuota.
+PICTURE: casa de noche con piscina iluminada, azul noche y dorado, tarjetas como fichas de un portafolio.
+COLOUR: azul noche #0e1a36 de fondo, dorado #d6a854 para lo que se toca, marfil para las tarjetas.
+TYPE: serif de lujo para titulares grandes, sans del sistema para leer; cifras tabulares.
+*/
+:root{
+  color-scheme:light dark;
+  --navy:#0e1a36;--navy2:#16264d;--gold:#d6a854;--gold2:#c79a4b;--goldl:#f1d9a3;
+  --ivory:light-dark(#fbf8f1,#141f3d);
+  --card:light-dark(#ffffff,#1a2a52);
+  --ink:light-dark(#0e1a36,#f4efe3);
+  --muted:light-dark(#5d6680,#b9c0d4);
+  --line:light-dark(#e6dfcf,#2c3d68);
+  --serif:"Playfair Display","Didot","Bodoni 72",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--navy);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- HERO ---------- */
+#hero{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;z-index:5;transition:opacity .6s,transform .6s}
+#hero.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#hero video,#hero .bg{position:absolute;left:0;right:0;top:0;width:100%;height:70%;object-fit:cover;object-position:center 32%}
+#hero .bg{background:url(noche.jpg) center 40%/cover}
+#hero{background:#0a1228}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,40,.55) 0%,rgba(10,18,40,0) 14%,rgba(10,18,40,0) 46%,rgba(10,18,40,.85) 62%,#0a1228 70%)}
+.hero-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) 18px 0}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:42px;height:42px;border-radius:12px;background:#fff;padding:3px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.brand b{display:block;font-size:13px;letter-spacing:.14em;font-weight:800}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--goldl);opacity:.9}
+#snd{z-index:2;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:12px;font-weight:600;padding:8px 12px;border-radius:99px}
+#snd svg{width:16px;height:16px}
+.hero-body{position:relative;z-index:2;padding:0 22px max(26px,env(safe-area-inset-bottom));max-width:560px;margin:0 auto;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--gold)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(29px,8vw,48px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+h1 em{font-style:italic;color:var(--gold)}
+.lede{margin-top:8px;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.86);max-width:30em}
+.chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chip{border:1px solid rgba(214,168,84,.55);background:rgba(14,26,54,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:14px;padding:8px 12px;line-height:1.1}
+.chip b{display:block;font-family:var(--serif);font-size:18px;color:var(--gold)}
+.chip span{font-size:11px;color:rgba(255,255,255,.8)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:16px;padding:17px 22px;border-radius:18px;font-weight:800;font-size:17px;letter-spacing:.01em;color:var(--navy);background:linear-gradient(135deg,#f3dca6,#d6a854 45%,#b8873a);box-shadow:0 12px 30px -8px rgba(214,168,84,.65),inset 0 1px 0 rgba(255,255,255,.6);position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.cta svg{width:20px;height:20px}
+.cta:active{transform:scale(.98)}
+.ctaw{position:relative}
+.finger{position:absolute;right:16%;bottom:-30px;font-size:40px;line-height:1;z-index:3;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));animation:tap 1.1s ease-in-out infinite;transform-origin:50% 0}
+@keyframes tap{0%,100%{transform:translateY(8px) scale(1)}45%{transform:translateY(-6px) scale(.92)}55%{transform:translateY(-6px) scale(.92)}}
+.finger::after{content:"";position:absolute;left:50%;top:-6px;width:34px;height:34px;margin-left:-22px;border-radius:50%;border:2px solid rgba(214,168,84,.9);opacity:0;animation:ring 1.1s ease-out infinite}
+@keyframes ring{0%,40%{opacity:0;transform:scale(.4)}55%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+.dock .finger{bottom:-22px;font-size:36px}
+.dock .cta[disabled]~.finger{display:none}
+.trust{display:flex;justify-content:center;gap:14px;margin-top:30px;font-size:12px;color:rgba(255,255,255,.72)}
+.trust span::before{content:"✓ ";color:var(--gold);font-weight:800}
+
+/* ---------- WIZARD ---------- */
+#app{min-height:100%;background:var(--ivory);display:flex;flex-direction:column}
+.bar{position:sticky;top:0;z-index:4;background:var(--navy);color:#fff;padding:max(10px,env(safe-area-inset-top)) 14px 12px}
+.bar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+#back{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;flex:none;transition:opacity .2s}
+#back[disabled]{opacity:.25}
+#back svg{width:18px;height:18px}
+.prog{flex:1}
+.prog-top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--goldl);margin-bottom:7px;font-weight:700}
+.track{height:5px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+#fill{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#b8873a,#f1d9a3);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bar .mini{width:38px;height:38px;border-radius:11px;background:#fff;padding:2px;flex:none}
+
+main{flex:1;max-width:560px;width:100%;margin:0 auto;padding:22px 18px 120px;position:relative}
+.step{display:none;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+.step.on{display:block}
+.step.back{animation:inb .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes inb{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.q-k{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--gold2);text-transform:uppercase}
+h2{font-family:var(--serif);font-size:clamp(27px,7.4vw,36px);line-height:1.08;margin:6px 0 6px;text-wrap:balance}
+.hint{color:var(--muted);font-size:15px;line-height:1.45;margin-bottom:18px}
+
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:15px 16px;transition:border-color .2s,transform .15s,box-shadow .2s;box-shadow:0 1px 0 rgba(14,26,54,.03)}
+.opt:active{transform:scale(.985)}
+.opt .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:light-dark(#f5edda,#22325c);color:var(--gold2);flex:none}
+.opt .ic svg{width:24px;height:24px}
+.opt b{display:block;font-size:16px}
+.opt small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.35}
+.opt .tick{margin-left:auto;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;transition:.2s}
+.opt.sel{border-color:var(--gold);box-shadow:0 10px 24px -12px rgba(199,154,75,.6)}
+.opt.sel .tick{background:var(--gold);border-color:var(--gold)}
+.opt.sel .tick::after{content:"";width:9px;height:5px;border:2.5px solid var(--navy);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.opt.star{background:linear-gradient(135deg,light-dark(#fffaf0,#24345e),var(--card))}
+.tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;color:var(--navy);background:var(--goldl);border-radius:99px;padding:3px 8px;letter-spacing:.02em}
+
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pic{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4.1;border:2px solid transparent;transition:.25s;text-align:left;color:#fff;background:#0e1a36}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,18,40,.92))}
+.pic .t{position:absolute;left:12px;right:12px;bottom:12px;z-index:1}
+.pic .t b{font-family:var(--serif);font-size:20px;line-height:1.05;display:block}
+.pic .t small{font-size:12px;opacity:.85;display:block;margin-top:4px;line-height:1.3}
+.pic .from{position:absolute;top:10px;left:10px;z-index:1;background:rgba(14,26,54,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(214,168,84,.5);font-size:11px;font-weight:700;padding:5px 9px;border-radius:99px;color:var(--goldl)}
+.pic.sel{border-color:var(--gold);box-shadow:0 16px 36px -14px rgba(199,154,75,.8)}
+.pic.sel img{transform:scale(1.06)}
+.pic .ok{position:absolute;top:10px;right:10px;z-index:1;width:28px;height:28px;border-radius:50%;background:var(--gold);display:none;place-items:center}
+.pic.sel .ok{display:grid}
+.pic .ok::after{content:"";width:10px;height:6px;border:2.5px solid var(--navy);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+
+.models{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mdl{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 14px 13px;text-align:left;transition:.2s;position:relative}
+.mdl .m2{font-family:var(--serif);font-size:30px;line-height:1;font-weight:700}
+.mdl .m2 sup{font-size:14px;font-family:var(--sans);font-weight:700;color:var(--muted);margin-left:2px}
+.mdl .pr{font-weight:800;margin-top:8px;font-size:15px}
+.mdl .tm{font-size:12px;color:var(--muted);margin-top:3px}
+.mdl.sel{border-color:var(--gold);background:linear-gradient(160deg,light-dark(#fff8e8,#273a68),var(--card));box-shadow:0 10px 24px -12px rgba(199,154,75,.7)}
+.mdl.sel::after{content:"Elegida";position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;letter-spacing:.06em;background:var(--gold);color:var(--navy);padding:3px 7px;border-radius:99px}
+.incl{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.5;background:light-dark(#f5efe1,#1c2b55);border-radius:14px;padding:12px 14px}
+.incl b{color:var(--ink)}
+
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:light-dark(#efe7d5,#1c2b55);padding:5px;border-radius:16px}
+.seg button{padding:13px 4px;border-radius:12px;font-weight:800;font-size:15px;color:var(--muted);transition:.2s}
+.seg button small{display:block;font-weight:600;font-size:11px;margin-top:1px}
+.seg button.sel{background:var(--navy);color:#fff;box-shadow:0 6px 16px -6px rgba(14,26,54,.6)}
+.seg button.sel small{color:var(--goldl)}
+.big{margin-top:16px;border-radius:24px;padding:22px 20px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#2a3f78 0%,transparent 55%),linear-gradient(160deg,#16264d,#0b1530);position:relative;overflow:hidden;box-shadow:0 20px 40px -20px rgba(14,26,54,.8)}
+.big::before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border:1px solid rgba(214,168,84,.25);border-radius:50%}
+.big::after{content:"";position:absolute;right:-10px;top:-10px;width:100px;height:100px;border:1px solid rgba(214,168,84,.18);border-radius:50%}
+.big .l{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--goldl);font-weight:700}
+.big .v{font-family:var(--serif);font-size:clamp(40px,12vw,56px);line-height:1.05;margin-top:6px;color:#fff}
+.big .v small{font-family:var(--sans);font-size:15px;color:rgba(255,255,255,.7);font-weight:600}
+.big .s{font-size:14px;color:rgba(255,255,255,.78);margin-top:4px}
+.rows{margin-top:16px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;display:grid;gap:9px}
+.rows div{display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.8)}
+.rows div b{color:#fff}
+.rows div.g b{color:var(--gold)}
+.fine{font-size:12px;color:var(--muted);line-height:1.45;margin-top:12px}
+
+.fld{display:block;margin-bottom:14px}
+.fld>span{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.fld input,.fld select{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:15px 14px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,var(--gold2) 50%),linear-gradient(135deg,var(--gold2) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+.fld input:focus,.fld select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(214,168,84,.18)}
+.fld input.bad,.fld select.bad{border-color:#c4473a}
+.fld .ph{display:flex;gap:8px;margin:0}
+.fld .ph .cc{flex:none;margin:0;display:grid;place-items:center;padding:0 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-weight:700}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:10px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px;transition:.2s}
+.pill.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--muted);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px}
+.consent input{width:22px;height:22px;accent-color:var(--gold2);flex:none;margin-top:1px}
+.consent a{color:var(--gold2);font-weight:700}
+.consent.bad{border-color:#c4473a}
+.err{color:#c4473a;font-size:13px;font-weight:700;min-height:18px;margin-top:8px}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:12px 18px max(14px,env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--ivory) 30%)}
+.dock .cta{max-width:524px;margin:0 auto;display:flex}
+.dock .cta[disabled]{filter:grayscale(.8);opacity:.45;box-shadow:none}
+.dock .cta[disabled]::after{display:none}
+
+/* summary */
+.sum{border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 24px 50px -28px rgba(14,26,54,.6)}
+.sum .ph2{position:relative;height:190px;background:#0e1a36}
+.sum .ph2 img{width:100%;height:100%;object-fit:cover}
+.sum .ph2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,18,40,.9))}
+.sum .ph2 .t{position:absolute;left:16px;right:16px;bottom:14px;color:#fff;z-index:1}
+.sum .ph2 .t small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--goldl);font-weight:700}
+.sum .ph2 .t b{display:block;font-family:var(--serif);font-size:26px;line-height:1.1;margin-top:3px}
+.sum dl{padding:6px 16px 8px}
+.sum dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.sum dl div:last-child{border:0}
+.sum dt{color:var(--muted)}
+.sum dd{font-weight:700;text-align:right}
+.sum .cuota{margin:0 16px 16px;border-radius:16px;background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.sum .cuota small{display:block;font-size:11px;color:var(--goldl);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.sum .cuota b{font-family:var(--serif);font-size:28px}
+.sum .cuota span{white-space:pre-line;font-size:12px;color:rgba(255,255,255,.75);text-align:right}
+.wa{background:linear-gradient(135deg,#2be06f,#1aa851)!important;color:#fff!important;box-shadow:0 12px 30px -10px rgba(26,168,81,.7)!important}
+.wa svg{width:24px;height:24px}
+
+#thanks{text-align:center;padding-top:10px}
+.seal{width:96px;height:96px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#f6e3b4,#d6a854 55%,#a9792f);box-shadow:0 14px 34px -10px rgba(199,154,75,.8);animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+.seal svg{width:46px;height:46px;color:var(--navy)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.next{margin-top:18px;text-align:left;display:grid;gap:10px}
+.next div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;font-size:14px;line-height:1.4}
+.next i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:13px}
+.sparks{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.sparks i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;padding:22px 10px 0}
+@media (min-width:900px){
+  #hero{flex-direction:row;align-items:flex-end}
+  .hero-body{margin:0 0 0 7vw;padding-bottom:7vh}
+}
+@media (max-height:720px){.chips,.lede{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="hero" aria-label="Bienvenida">
+  <div class="bg"></div>
+  
+  <div class="hero-top">
+    <div class="brand"><img src="logo-icon.png" alt="Diseño Constructora"><div><b>DISEÑO CONSTRUCTORA</b><small>IMPORTACIONES SAS</small></div></div>
+    
+  </div>
+  <div class="hero-body">
+    <div class="eyebrow">Colección Oasis 2027</div>
+    <h1>Tú pones el lote.<br><em>Nosotros financiamos hasta el 70 %</em> de tu casa.</h1>
+    <p class="lede">Tú pones tu aporte por avance de obra. Durante la construcción solo pagas el interés; la cuota completa empieza cuando te entregamos las llaves. Diseño al gusto del cliente.</p>
+    <div class="chips">
+      <div class="chip"><b>50 – 70 %</b><span>lo financiamos</span></div>
+      <div class="chip"><b>0,5 %</b><span>mensual fijo</span></div>
+      <div class="chip"><b>15 años</b><span>plazo máximo</span></div>
+    </div>
+    <div class="ctaw"><button class="cta" id="go" type="button">Diseñar mi casa y ver mi cuota <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="finger" aria-hidden="true">👆</span></div>
+    <div class="trust"><span>2 minutos</span><span>Sin costo</span><span>Aunque estés reportado</span></div>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <div class="bar"><div class="bar-in">
+    <button id="back" type="button" aria-label="Atrás"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="prog"><div class="prog-top"><span id="pname">Tu lote</span><span id="pnum" class="num">1 de 7</span></div><div class="track"><div id="fill"></div></div></div>
+    <img class="mini" src="logo-icon.png" alt="">
+  </div></div>
+
+  <main>
+    <!-- 1 -->
+    <section class="step" data-name="Tu lote">
+      <div class="q-k">Paso 1</div>
+      <h2>¿Cómo está tu lote hoy?</h2>
+      <p class="hint">Así sabemos por dónde empezar tu estudio.</p>
+      <div class="opts" data-key="lote">
+        <button class="opt" type="button" data-v="Propio y a paz y salvo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z"/><path d="m9 11 2 2 4-4"/></svg></span><span><b>Propio y a paz y salvo</b><small>Escriturado, sin deudas ni embargos</small></span><span class="tick"></span></button>
+        <button class="opt" type="button" data-v="Propio, con alguna deuda o trámite"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 18h4"/></svg></span><span><b>Propio, con algún trámite</b><small>Impuesto, valorización o escritura pendiente</small></span><span class="tick"></span></button>
+        <button class="opt" type="button" data-v="Lo estoy pagando a una constructora/urbanizadora"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M8 3v4M16 3v4"/></svg></span><span><b>Lo estoy pagando</b><small>Lo compré a una urbanizadora o constructora</small></span><span class="tick"></span></button>
+        <button class="opt" type="button" data-v="Aún no tengo lote"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span><b>Todavía estoy buscando</b><small>Quiero saber cuánto me costaría construir</small></span><span class="tick"></span></button>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="step" data-name="Tu casa">
+      <div class="q-k">Paso 2</div>
+      <h2>¿Cómo sueñas tu casa?</h2>
+      <p class="hint">Ambas incluyen diseño al gusto del cliente, planos, licencia y obra completa.</p>
+      <div class="pics" data-key="tipo">
+        <button class="pic" type="button" data-v="p"><img src="piscina.jpg" alt="Casa con piscina iluminada de noche"><span class="from">desde $1.020 M</span><span class="ok"></span><span class="t"><b>Con piscina</b><small>Jacuzzi, zona BBQ, domótica y paneles solares</small></span></button>
+        <button class="pic" type="button" data-v="s"><img src="casa.jpg" alt="Fachada de casa moderna blanca"><span class="from">desde $1.020 M</span><span class="ok"></span><span class="t"><b>Solo la casa</b><small>Moderna, con acabados de lujo</small></span></button>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="step" data-name="Tamaño">
+      <div class="q-k">Paso 3</div>
+      <h2>Elige el tamaño</h2>
+      <p class="hint" id="mhint">Área total construida. Precio llave en mano.</p>
+      <div class="models" id="models"></div>
+      <div class="incl" id="incl"></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="step" data-name="Tu cuota">
+      <div class="q-k">Paso 4</div>
+      <h2>Mira tu cuota mensual</h2>
+      <p class="hint" id="hint4">Escoge cuánto quieres financiar y el plazo:</p>
+      <div class="seg" id="pct" style="margin-bottom:10px">
+        <button type="button" data-p="50">50 %<small>financiado</small></button>
+        <button type="button" data-p="65">65 %<small>financiado</small></button>
+        <button type="button" data-p="70" class="sel">70 %<small>financiado</small></button>
+      </div>
+      <div class="seg" id="seg">
+        <button type="button" data-n="60">5 años<small>60 cuotas</small></button>
+        <button type="button" data-n="120">10 años<small>120 cuotas</small></button>
+        <button type="button" data-n="180" class="sel">15 años<small>180 cuotas</small></button>
+      </div>
+      <div class="big">
+        <div class="l">Mientras construimos (solo interés)</div>
+        <div class="v num"><span id="ci">$0</span> <small>/ mes</small></div>
+        <div class="s" id="csi"></div>
+        <div class="rows num" style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.18)">
+          <div><span class="g" style="color:var(--gold)">Desde la entrega de tu casa</span><b></b></div>
+        </div>
+        <div class="v num" style="margin-top:2px"><span id="cv">$0</span> <small>/ mes</small></div>
+        <div class="s" id="cs"></div>
+        <div class="rows num">
+          <div><span>Valor de tu casa</span><b id="rv"></b></div>
+          <div><span id="la">Tu aporte</span><b id="ra"></b></div>
+          <div class="g"><span id="lf">Lo financiamos nosotros</span><b id="rf"></b></div>
+        </div>
+      </div>
+      <p class="fine">Tasa 0,5 % mensual (aprox. 6,17 % efectivo anual). Mientras se construye tu casa (12 a 16 meses) solo pagas el interés sobre lo financiado; la cuota completa (capital + interés) arranca cuando te entregamos las llaves. El plazo de 15 años aplica para cuotas desde $3.000.000. Casas desde 300 m². Tú escoges cuánto financiar: el 50 %, el 65 % o el 70 % del valor del contrato. Puedes abonar a capital cuando quieras. Cifras aproximadas en pesos colombianos; la propuesta final la confirma la constructora.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="step" data-name="Tu aporte">
+      <div class="q-k">Paso 5</div>
+      <h2>¿Cuentas con tu aporte de <span id="apx"></span>?</h2>
+      <p class="hint" id="hint5">Es una parte del valor de tu casa, que pagas por avance de obra.</p>
+      <div class="opts" data-key="aporte">
+        <button class="opt" type="button" data-v="Sí, lo tengo completo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Sí, lo tengo completo</b></span><span class="tick"></span></button>
+        <button class="opt" type="button" data-v="Tengo una parte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9v9z"/></svg></span><span><b>Tengo una parte</b><small>Puedo completar con cesantías, ahorro o venta</small></span><span class="tick"></span></button>
+        <button class="opt" type="button" data-v="Todavía no, quiero asesoría"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>Todavía no</b><small>Quiero que me asesoren</small></span><span class="tick"></span></button>
+        <button class="opt star" type="button" data-v="Pagaría de contado (10 % de descuento)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span><span><b>Pagaría de contado</b><span class="tag">Te ahorras 10 %</span></span><span class="tick"></span></button>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="step" data-name="Ubicación">
+      <div class="q-k">Paso 6</div>
+      <h2>¿Dónde está tu lote?</h2>
+      <p class="hint">Construimos en todo Colombia.</p>
+      <label class="fld"><span>Departamento</span><select id="dep"><option value="">Selecciona…</option></select></label>
+      <label class="fld"><span>Municipio o ciudad</span><select id="mun" disabled><option value="">Primero el departamento</option></select></label>
+      <label class="fld"><span>Tamaño del lote <em style="font-weight:500;color:var(--muted);font-style:normal">(opcional)</em></span><input id="area" inputmode="numeric" placeholder="Ej: 300 m²" maxlength="7"></label>
+      <div class="err" id="e6"></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="step" data-name="Tus datos">
+      <div class="q-k">Último paso</div>
+      <h2>¿A quién le enviamos el estudio?</h2>
+      <p class="hint">Un asesor te escribe por WhatsApp. Sin llamadas a deshoras.</p>
+      <label class="fld"><span>Nombre completo</span><input id="nombre" autocomplete="name" placeholder="Tu nombre" maxlength="60"></label>
+      <label class="fld"><span>Celular (WhatsApp)</span><span class="ph"><span class="cc">+57</span><input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="300 000 0000" maxlength="12"></span></label>
+      <div class="fld"><span>¿Cuándo te contactamos?</span>
+        <div class="pills" id="hora"><button type="button" class="pill sel" data-v="Mañana">Mañana</button><button type="button" class="pill" data-v="Tarde">Tarde</button><button type="button" class="pill" data-v="Solo por WhatsApp">Solo WhatsApp</button></div>
+      </div>
+      <label class="consent" id="cbox"><input type="checkbox" id="ok"><span>Autorizo a Diseño Constructora Importaciones SAS a tratar mis datos para contactarme sobre este proyecto, según su <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> (Ley 1581 de 2012).</span></label>
+      <div class="err" id="e7"></div>
+    </section>
+
+    <!-- 8 -->
+    <section class="step" data-name="Tu proyecto">
+      <div class="q-k">Listo</div>
+      <h2><span id="hi">Tu proyecto</span> está listo</h2>
+      <p class="hint">Revísalo y envíalo. Te respondemos por WhatsApp con tu estudio.</p>
+      <div class="sum">
+        <div class="ph2"><img id="sImg" src="piscina.jpg" alt=""><div class="t"><small>Tu casa</small><b id="sTit"></b></div></div>
+        <dl class="num">
+          <div><dt>Valor de la casa</dt><dd id="sV"></dd></div>
+          <div><dt>Tu aporte para iniciar</dt><dd id="sA"></dd></div>
+          <div><dt>Tiempo de obra</dt><dd id="sT"></dd></div>
+          <div><dt>Ubicación</dt><dd id="sU"></dd></div>
+        </dl>
+        <div class="cuota num"><div><small>Cuota fija</small><b id="sC"></b></div><span id="sN"></span></div>
+      </div>
+      <footer>Diseño Constructora Importaciones SAS · NIT 900.922.710-2<br>Av. Carrera 45 # 108A-50, piso 6, Edificio Bosch, Bogotá</footer>
+    </section>
+
+    <!-- 9 -->
+    <section class="step" data-name="Enviado" id="thanks">
+      <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="m9 15 2 2 4-4"/></svg></div>
+      <h2>¡Gracias, <span id="tn"></span>!</h2>
+      <p class="hint">Tu casa ya está en camino. Si WhatsApp no se abrió, toca el botón de abajo.</p>
+      <div class="next">
+        <div><i>1</i><span>Un asesor revisa tu proyecto y te escribe por WhatsApp.</span></div>
+        <div><i>2</i><span>Te pedimos el certificado de tradición del lote (no mayor a 30 días).</span></div>
+        <div><i>3</i><span>Recibes tu propuesta con diseño, cuota y tiempo de obra.</span></div>
+      </div>
+      <a class="cta" style="margin-top:18px;text-decoration:none" href="portafolio.pdf" target="_blank" rel="noopener">📄 Ver el portafolio completo</a>
+      <p class="fine" style="text-align:center">Tu cotización y el portafolio quedaron en tu chat de WhatsApp. No importa si estás reportado en centrales de riesgo.</p>
+    </section>
+  </main>
+
+  <div class="dock"><div class="ctaw"><button class="cta" id="next" type="button" disabled><span id="nl">Continuar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="finger" aria-hidden="true">👆</span></div></div>
+</div>
+
+<div class="sparks" id="sparks"></div>
+
+<script>
+{
+const WA='573003994556';
+const MUNIS="Amazonas:El Encanto|La Chorrera|La Pedrera|La Victoria|Leticia|Mirití - Paraná|Puerto Alegría|Puerto Arica|Puerto Nariño|Puerto Santander|Tarapacá;Antioquia:Abejorral|Abriaquí|Alejandría|Amagá|Amalfi|Andes|Angelópolis|Angostura|Anorí|Anzá|Apartadó|Arboletes|Argelia|Armenia|Barbosa|Bello|Belmira|Betania|Betulia|Briceño|Buriticá|Caicedo|Caldas|Campamento|Caracolí|Caramanta|Carepa|Carolina|Caucasia|Cañasgordas|Chigorodó|Cisneros|Ciudad Bolívar|Cocorná|Concepción|Concordia|Copacabana|Cáceres|Dabeiba|Donmatías|Ebéjico|El Bagre|El Carmen de Viboral|El Santuario|Entrerríos|Envigado|Fredonia|Frontino|Giraldo|Girardota|Granada|Guadalupe|Guarne|Guatapé|Gómez Plata|Heliconia|Hispania|Itagüí|Ituango|Jardín|Jericó|La Ceja|La Estrella|La Pintada|La Unión|Liborina|Maceo|Marinilla|Medellín|Montebello|Murindó|Mutatá|Nariño|Nechí|Necoclí|Olaya|Peque|Peñol|Pueblorrico|Puerto Berrío|Puerto Nare|Puerto Triunfo|Remedios|Retiro|Rionegro|Sabanalarga|Sabaneta|Salgar|San Andrés de Cuerquía|San Carlos|San Francisco|San Jerónimo|San José de la Montaña|San Juan de Urabá|San Luis|San Pedro de los Milagros|San Pedro de Urabá|San Rafael|San Roque|San Vicente Ferrer|Santa Bárbara|Santa Fé de Antioquia|Santa Rosa de Osos|Santo Domingo|Segovia|Sonsón|Sopetrán|Tarazá|Tarso|Titiribí|Toledo|Turbo|Támesis|Uramita|Urrao|Valdivia|Valparaíso|Vegachí|Venecia|Vigía del Fuerte|Yalí|Yarumal|Yolombó|Yondó|Zaragoza;Arauca:Arauca|Arauquita|Cravo Norte|Fortul|Puerto Rondón|Saravena|Tame;Archipiélago de San Andrés, Providencia y Santa Catalina:Providencia|San Andrés;Atlántico:Baranoa|Barranquilla|Campo de la Cruz|Candelaria|Galapa|Juan de Acosta|Luruaco|Malambo|Manatí|Palmar de Varela|Piojó|Polonuevo|Ponedera|Puerto Colombia|Repelón|Sabanagrande|Sabanalarga|Santa Lucía|Santo Tomás|Soledad|Suan|Tubará|Usiacurí;Bogotá, D.C.:Bogotá, D.C.;Bolívar:Achí|Altos del Rosario|Arenal|Arjona|Arroyohondo|Barranco de Loba|Calamar|Cantagallo|Cartagena de Indias|Cicuco|Clemencia|Córdoba|El Carmen de Bolívar|El Guamo|El Peñón|Hatillo de Loba|Magangué|Mahates|Margarita|María la Baja|Montecristo|Morales|Norosí|Pinillos|Regidor|Río Viejo|San Cristóbal|San Estanislao|San Fernando|San Jacinto|San Jacinto del Cauca|San Juan Nepomuceno|San Martín de Loba|San Pablo|Santa Catalina|Santa Cruz de Mompox|Santa Rosa|Santa Rosa del Sur|Simití|Soplaviento|Talaigua Nuevo|Tiquisio|Turbaco|Turbaná|Villanueva|Zambrano;Boyacá:Almeida|Aquitania|Arcabuco|Belén|Berbeo|Betéitiva|Boavita|Boyacá|Briceño|Buenavista|Busbanzá|Caldas|Campohermoso|Cerinza|Chinavita|Chiquinquirá|Chiscas|Chita|Chitaraque|Chivatá|Chivor|Chíquiza|Ciénega|Coper|Corrales|Covarachía|Cubará|Cucaita|Cuítiva|Cómbita|Duitama|El Cocuy|El Espino|Firavitoba|Floresta|Gachantivá|Garagoa|Guacamayas|Guateque|Guayatá|Gámeza|Güicán de la Sierra|Iza|Jenesano|Jericó|La Capilla|La Uvita|La Victoria|Labranzagrande|Macanal|Maripí|Miraflores|Mongua|Monguí|Moniquirá|Motavita|Muzo|Nobsa|Nuevo Colón|Oicatá|Otanche|Pachavita|Paipa|Pajarito|Panqueba|Pauna|Paya|Paz de Río|Pesca|Pisba|Puerto Boyacá|Páez|Quípama|Ramiriquí|Rondón|Ráquira|Saboyá|Samacá|San Eduardo|San José de Pare|San Luis de Gaceno|San Mateo|San Miguel de Sema|San Pablo de Borbur|Santa María|Santa Rosa de Viterbo|Santa Sofía|Santana|Sativanorte|Sativasur|Siachoque|Soatá|Socha|Socotá|Sogamoso|Somondoco|Sora|Soracá|Sotaquirá|Susacón|Sutamarchán|Sutatenza|Sáchica|Tasco|Tenza|Tibaná|Tibasosa|Tinjacá|Tipacoque|Toca|Togüí|Tota|Tunja|Tununguá|Turmequé|Tuta|Tutazá|Tópaga|Ventaquemada|Villa de Leyva|Viracachá|Zetaquira|Úmbita;Caldas:Aguadas|Anserma|Aranzazu|Belalcázar|Chinchiná|Filadelfia|La Dorada|La Merced|Manizales|Manzanares|Marmato|Marquetalia|Marulanda|Neira|Norcasia|Palestina|Pensilvania|Pácora|Riosucio|Risaralda|Salamina|Samaná|San José|Supía|Victoria|Villamaría|Viterbo;Caquetá:Albania|Belén de los Andaquíes|Cartagena del Chairá|Curillo|El Doncello|El Paujíl|Florencia|La Montañita|Milán|Morelia|Puerto Rico|San José del Fragua|San Vicente del Caguán|Solano|Solita|Valparaíso;Casanare:Aguazul|Chámeza|Hato Corozal|La Salina|Maní|Monterrey|Nunchía|Orocué|Paz de Ariporo|Pore|Recetor|Sabanalarga|San Luis de Palenque|Sácama|Tauramena|Trinidad|Támara|Villanueva|Yopal;Cauca:Almaguer|Argelia|Balboa|Bolívar|Buenos Aires|Cajibío|Caldono|Caloto|Corinto|El Tambo|Florencia|Guachené|Guapi|Inzá|Jambaló|La Sierra|La Vega|López de Micay|Mercaderes|Miranda|Morales|Padilla|Patía|Piamonte|Piendamó - Tunía|Popayán|Puerto Tejada|Puracé|Páez|Rosas|San Sebastián|Santa Rosa|Santander de Quilichao|Silvia|Sotará - Paispamba|Sucre|Suárez|Timbiquí|Timbío|Toribío|Totoró|Villa Rica;Cesar:Aguachica|Agustín Codazzi|Astrea|Becerril|Bosconia|Chimichagua|Chiriguaná|Curumaní|El Copey|El Paso|Gamarra|González|La Gloria|La Jagua de Ibirico|La Paz|Manaure Balcón del Cesar|Pailitas|Pelaya|Pueblo Bello|Río de Oro|San Alberto|San Diego|San Martín|Tamalameque|Valledupar;Chocó:Acandí|Alto Baudó|Atrato|Bagadó|Bahía Solano|Bajo Baudó|Bojayá|Carmen del Darién|Condoto|Cértegui|El Cantón del San Pablo|El Carmen de Atrato|El Litoral del San Juan|Istmina|Juradó|Lloró|Medio Atrato|Medio Baudó|Medio San Juan|Nuevo Belén de Bajirá|Nuquí|Nóvita|Quibdó|Riosucio|Río Iró|Río Quito|San José del Palmar|Sipí|Tadó|Unguía|Unión Panamericana;Cundinamarca:Agua de Dios|Albán|Anapoima|Anolaima|Apulo|Arbeláez|Beltrán|Bituima|Bojacá|Cabrera|Cachipay|Cajicá|Caparrapí|Carmen de Carupa|Chaguaní|Chipaque|Choachí|Chocontá|Chía|Cogua|Cota|Cucunubá|Cáqueza|El Colegio|El Peñón|El Rosal|Facatativá|Fosca|Funza|Fusagasugá|Fómeque|Fúquene|Gachalá|Gachancipá|Gachetá|Gama|Girardot|Granada|Guachetá|Guaduas|Guasca|Guataquí|Guatavita|Guayabal de Síquima|Guayabetal|Gutiérrez|Jerusalén|Junín|La Calera|La Mesa|La Palma|La Peña|La Vega|Lenguazaque|Machetá|Madrid|Manta|Medina|Mosquera|Nariño|Nemocón|Nilo|Nimaima|Nocaima|Pacho|Paime|Pandi|Paratebueno|Pasca|Puerto Salgar|Pulí|Quebradanegra|Quetame|Quipile|Ricaurte|San Antonio del Tequendama|San Bernardo|San Cayetano|San Francisco|San Juan de Rioseco|Sasaima|Sesquilé|Sibaté|Silvania|Simijaca|Soacha|Sopó|Subachoque|Suesca|Supatá|Susa|Sutatausa|Tabio|Tausa|Tena|Tenjo|Tibacuy|Tibirita|Tocaima|Tocancipá|Topaipí|Ubalá|Ubaque|Une|Venecia|Vergara|Vianí|Villa de San Diego de Ubaté|Villagómez|Villapinzón|Villeta|Viotá|Yacopí|Zipacón|Zipaquirá|Útica;Córdoba:Ayapel|Buenavista|Canalete|Cereté|Chimá|Chinú|Ciénaga de Oro|Cotorra|La Apartada|Lorica|Los Córdobas|Momil|Montelíbano|Montería|Moñitos|Planeta Rica|Pueblo Nuevo|Puerto Escondido|Puerto Libertador|Purísima de la Concepción|Sahagún|San Andrés de Sotavento|San Antero|San Bernardo del Viento|San Carlos|San José de Uré|San Pelayo|Tierralta|Tuchín|Valencia;Guainía:Barrancominas|Cacahual|Inírida|La Guadalupe|Morichal|Pana Pana|Puerto Colombia|San Felipe;Guaviare:Calamar|El Retorno|Miraflores|San José del Guaviare;Huila:Acevedo|Agrado|Aipe|Algeciras|Altamira|Baraya|Campoalegre|Colombia|Elías|Garzón|Gigante|Guadalupe|Hobo|Isnos|La Argentina|La Plata|Neiva|Nátaga|Oporapa|Paicol|Palermo|Palestina|Pital|Pitalito|Rivera|Saladoblanco|San Agustín|Santa María|Suaza|Tarqui|Tello|Teruel|Tesalia|Timaná|Villavieja|Yaguará|Íquira;La Guajira:Albania|Barrancas|Dibulla|Distracción|El Molino|Fonseca|Hatonuevo|La Jagua del Pilar|Maicao|Manaure|Riohacha|San Juan del Cesar|Uribia|Urumita|Villanueva;Magdalena:Algarrobo|Aracataca|Ariguaní|Cerro de San Antonio|Chivolo|Ciénaga|Concordia|El Banco|El Piñón|El Retén|Fundación|Guamal|Nueva Granada|Pedraza|Pijiño del Carmen|Pivijay|Plato|Puebloviejo|Remolino|Sabanas de San Ángel|Salamina|San Sebastián de Buenavista|San Zenón|Santa Ana|Santa Bárbara de Pinto|Santa Marta|Sitionuevo|Tenerife|Zapayán|Zona Bananera;Meta:Acacías|Barranca de Upía|Cabuyaro|Castilla la Nueva|Cubarral|Cumaral|El Calvario|El Castillo|El Dorado|Fuente de Oro|Granada|Guamal|La Macarena|Lejanías|Mapiripán|Mesetas|Puerto Concordia|Puerto Gaitán|Puerto Lleras|Puerto López|Puerto Rico|Restrepo|San Carlos de Guaroa|San Juan de Arama|San Juanito|San Martín|Uribe|Villavicencio|Vistahermosa;Nariño:Albán|Aldana|Ancuya|Arboleda|Barbacoas|Belén|Buesaco|Chachagüí|Colón|Consacá|Contadero|Cuaspud Carlosama|Cumbal|Cumbitara|Córdoba|El Charco|El Peñol|El Rosario|El Tablón de Gómez|El Tambo|Francisco Pizarro|Funes|Guachucal|Guaitarilla|Gualmatán|Iles|Imués|Ipiales|La Cruz|La Florida|La Llanada|La Tola|La Unión|Leiva|Linares|Los Andes|Magüí|Mallama|Mosquera|Nariño|Olaya Herrera|Ospina|Pasto|Policarpa|Potosí|Providencia|Puerres|Pupiales|Ricaurte|Roberto Payán|Samaniego|San Andrés de Tumaco|San Bernardo|San Lorenzo|San Pablo|San Pedro de Cartago|Sandoná|Santa Bárbara|Santacruz|Sapuyes|Taminango|Tangua|Túquerres|Yacuanquer;Norte de Santander:Arboledas|Bochalema|Bucarasica|Chinácota|Chitagá|Convención|Cucutilla|Cáchira|Cácota|Durania|El Carmen|El Tarra|El Zulia|Gramalote|Hacarí|Herrán|La Esperanza|La Playa|Labateca|Los Patios|Lourdes|Mutiscua|Ocaña|Pamplona|Pamplonita|Puerto Santander|Ragonvalia|Salazar|San Calixto|San Cayetano|San José de Cúcuta|Santiago|Sardinata|Silos|Teorama|Tibú|Toledo|Villa Caro|Villa del Rosario|Ábrego;Putumayo:Colón|Mocoa|Orito|Puerto Asís|Puerto Caicedo|Puerto Guzmán|Puerto Leguízamo|San Francisco|San Miguel|Santiago|Sibundoy|Valle del Guamuez|Villagarzón;Quindío:Armenia|Buenavista|Calarcá|Circasia|Córdoba|Filandia|Génova|La Tebaida|Montenegro|Pijao|Quimbaya|Salento;Risaralda:Apía|Balboa|Belén de Umbría|Dosquebradas|Guática|La Celia|La Virginia|Marsella|Mistrató|Pereira|Pueblo Rico|Quinchía|Santa Rosa de Cabal|Santuario;Santander:Aguada|Albania|Aratoca|Barbosa|Barichara|Barrancabermeja|Betulia|Bolívar|Bucaramanga|Cabrera|California|Capitanejo|Carcasí|Cepitá|Cerrito|Charalá|Charta|Chima|Chipatá|Cimitarra|Concepción|Confines|Contratación|Coromoro|Curití|El Carmen de Chucurí|El Guacamayo|El Peñón|El Playón|Encino|Enciso|Floridablanca|Florián|Galán|Girón|Guaca|Guadalupe|Guapotá|Guavatá|Gámbita|Güepsa|Hato|Jesús María|Jordán|La Belleza|La Paz|Landázuri|Lebrija|Los Santos|Macaravita|Matanza|Mogotes|Molagavita|Málaga|Ocamonte|Oiba|Onzaga|Palmar|Palmas del Socorro|Piedecuesta|Pinchote|Puente Nacional|Puerto Parra|Puerto Wilches|Páramo|Rionegro|Sabana de Torres|San Andrés|San Benito|San Gil|San Joaquín|San José de Miranda|San Miguel|San Vicente de Chucurí|Santa Bárbara|Santa Helena del Opón|Simacota|Socorro|Suaita|Sucre|Suratá|Tona|Valle de San José|Vetas|Villanueva|Vélez|Zapatoca;Sucre:Buenavista|Caimito|Chalán|Colosó|Corozal|Coveñas|El Roble|Galeras|Guaranda|La Unión|Los Palmitos|Majagual|Morroa|Ovejas|Palmito|Sampués|San Benito Abad|San José de Toluviejo|San Juan de Betulia|San Luis de Sincé|San Marcos|San Onofre|San Pedro|Santiago de Tolú|Sincelejo|Sucre;Tolima:Alpujarra|Alvarado|Ambalema|Anzoátegui|Armero|Ataco|Cajamarca|Carmen de Apicalá|Casabianca|Chaparral|Coello|Coyaima|Cunday|Dolores|Espinal|Falan|Flandes|Fresno|Guamo|Herveo|Honda|Ibagué|Icononzo|Lérida|Líbano|Melgar|Murillo|Natagaima|Ortega|Palocabildo|Piedras|Planadas|Prado|Purificación|Rioblanco|Roncesvalles|Rovira|Saldaña|San Antonio|San Luis|San Sebastián de Mariquita|Santa Isabel|Suárez|Valle de San Juan|Venadillo|Villahermosa|Villarrica;Valle del Cauca:Alcalá|Andalucía|Ansermanuevo|Argelia|Bolívar|Buenaventura|Bugalagrande|Caicedonia|Calima|Candelaria|Cartago|Dagua|El Cairo|El Cerrito|El Dovio|El Águila|Florida|Ginebra|Guacarí|Guadalajara de Buga|Jamundí|La Cumbre|La Unión|La Victoria|Obando|Palmira|Pradera|Restrepo|Riofrío|Roldanillo|San Pedro|Santiago de Cali|Sevilla|Toro|Trujillo|Tuluá|Ulloa|Versalles|Vijes|Yotoco|Yumbo|Zarzal;Vaupés:Carurú|Mitú|Pacoa|Papunahua|Taraira|Yavaraté;Vichada:Cumaribo|La Primavera|Puerto Carreño|Santa Rosalía";
+const M2=3399000;
+const OB='12 a 16 meses';
+const P=[[300,300*M2,OB],[350,350*M2,OB],[390,390*M2,OB],[450,450*M2,OB],[500,500*M2,OB],[559,559*M2,OB],[570,570*M2,OB],[620,620*M2,OB]];
+const pf=v=>(st.pct||70)/100; // % financiado según el valor total de la casa
+const S=[[300,300*M2],[350,350*M2],[400,400*M2],[450,450*M2],[500,500*M2],[560,560*M2],[620,620*M2]];
+const MIN=3000000; // a 15 años solo se financian cuotas desde este valor (cuota de la entrega)
+const PORTA='https://infoconstrupiscinas-tech.github.io/casaoasis/portafolio.pdf';
+const $=id=>document.getElementById(id);
+const cop=n=>'$'+Math.round(n).toLocaleString('es-CO');
+const mill=n=>'$'+(n/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+' M';
+const cuota=(m,n)=>m*.005/(1-Math.pow(1.005,-n));
+const yrs=n=>{const a=Math.floor(n/12),b=n%12;return (a?a+(a>1?' años':' año'):'')+(a&&b?' y ':'')+(b?b+(b>1?' meses':' mes'):'')};
+const plan=(v,n)=>{const f=v*pf(v);let c=cuota(f,n);if(n===180&&c<MIN-1){return{n:120,c:cuota(f,120),fin:f,ap:v-f,min:true}}return{n,c,fin:f,ap:v-f}};
+
+const st={pct:70,lote:'',tipo:'',mi:-1,n:180,aporte:'',dep:'',mun:'',area:'',nombre:'',tel:'',hora:'Mañana',ok:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem('oasis')||'{}'))}catch(e){}
+const save=()=>{['e6','e7'].forEach(k=>{const e=document.getElementById(k);if(e)e.textContent=''});try{localStorage.setItem('oasis',JSON.stringify(st))}catch(e){}};
+
+const steps=[...document.querySelectorAll('.step')];
+const LAST=7; // index of summary
+let cur=0;
+
+/* hero */
+
+$('go').addEventListener('click',()=>{$('hero').classList.add('out');$('app').hidden=false;window.scrollTo(0,0);show(0);setTimeout(()=>{$('hero').style.display='none'},650)});
+
+/* single-choice groups */
+document.querySelectorAll('[data-key]').forEach(g=>{
+  const key=g.dataset.key;
+  g.querySelectorAll('[data-v]').forEach(b=>{
+    if(st[key]===b.dataset.v)b.classList.add('sel');
+    b.addEventListener('click',()=>{
+      g.querySelectorAll('[data-v]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+      if(key==='tipo'&&st.tipo!==b.dataset.v)st.mi=-1;
+      st[key]=b.dataset.v;save();upd();
+      setTimeout(()=>{if(steps[cur].contains(b))go(1)},380);
+    });
+  });
+});
+
+/* models */
+const list=()=>st.tipo==='s'?S:P;
+const drawModels=()=>{
+  const L=list();
+  $('models').innerHTML=L.map((m,i)=>`<button type="button" class="mdl${i===st.mi?' sel':''}" data-i="${i}"><div class="m2 num">${m[0]}<sup>m²</sup></div><div class="pr num">${mill(m[1])}</div><div class="tm">Obra: ${OB}</div></button>`).join('');
+  $('incl').innerHTML=st.tipo==='s'
+   ?'<b>Incluye:</b> diseño arquitectónico, planos, estudio de suelos, cálculo estructural, licencia, estructura, redes, acabados de lujo, domótica, paneles solares, cocina con electrodomésticos y baños completos.'
+   :'<b>Incluye:</b> casa completa con acabados de lujo, domótica y paneles solares, piscina con iluminación, jacuzzi, zona BBQ de 15 m², pérgola para 2 carros y portón principal. Diseño al gusto del cliente, planos y licencia incluidos. Precio desde $3.399.000 por m² de área total.';
+  $('models').querySelectorAll('.mdl').forEach(b=>b.addEventListener('click',()=>{
+    st.mi=+b.dataset.i;save();$('models').querySelectorAll('.mdl').forEach(x=>x.classList.toggle('sel',x===b));upd();
+  }));
+};
+
+/* porcentaje */
+$('pct').querySelectorAll('button').forEach(b=>{
+  b.classList.toggle('sel',+b.dataset.p===st.pct);
+  b.addEventListener('click',()=>{st.pct=+b.dataset.p;save();$('pct').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));calc()});
+});
+/* plazo */
+$('seg').querySelectorAll('button').forEach(b=>{
+  b.classList.toggle('sel',+b.dataset.n===st.n);
+  b.addEventListener('click',()=>{st.n=+b.dataset.n;save();$('seg').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));calc()});
+});
+let shown=0,raf=0;
+const roll=to=>{cancelAnimationFrame(raf);const from=shown,t0=performance.now(),d=650;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;$('cv').textContent=cop(shown);if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+const model=()=>list()[st.mi]||list()[0];
+const calc=()=>{
+  const m=model(),p=plan(m[1],st.n);
+  const interes=p.fin*.005;
+  roll(p.c);
+  $('ci').textContent=cop(interes);
+  $('csi').textContent='Durante los '+OB+' de obra';
+  $('cs').textContent=p.n+' cuotas fijas · '+yrs(p.n)+(p.min?' · esta casa se financia a 5 o 10 años':'');
+  $('rv').textContent=cop(m[1]);$('ra').textContent=cop(p.ap);$('rf').textContent=cop(p.fin);
+  $('apx').textContent=mill(p.ap);
+  const fp=Math.round(pf(m[1])*100);
+  $('hint4').textContent='Escoge cuánto financiar: tú aportas el '+(100-fp)+' % y el '+fp+' % lo pagas en cuotas.';
+  $('hint5').textContent='Es el '+(100-fp)+' % del valor de tu casa, que pagas por avance de obra.';
+  $('la').textContent='Tu aporte ('+(100-fp)+' %)';
+  $('lf').textContent='Lo financiamos nosotros ('+fp+' %)';
+};
+
+/* ubicación */
+const D={};MUNIS.split(';').forEach(s=>{const i=s.indexOf(':');if(i>0)D[s.slice(0,i)]=s.slice(i+1).split('|')});
+const dep=$('dep'),mun=$('mun');
+Object.keys(D).sort((a,b)=>a.localeCompare(b,'es')).forEach(k=>dep.add(new Option(k,k)));
+const fillMun=()=>{mun.innerHTML='';if(!st.dep){mun.add(new Option('Primero el departamento',''));mun.disabled=true;return}
+  mun.disabled=false;mun.add(new Option('Selecciona…',''));(D[st.dep]||[]).slice().sort((a,b)=>a.localeCompare(b,'es')).forEach(m=>mun.add(new Option(m,m)));mun.value=st.mun||''};
+dep.value=st.dep;fillMun();
+dep.addEventListener('change',()=>{st.dep=dep.value;st.mun='';fillMun();dep.classList.remove('bad');save();upd()});
+mun.addEventListener('change',()=>{st.mun=mun.value;mun.classList.remove('bad');save();upd()});
+const area=$('area');area.value=st.area;
+area.addEventListener('input',()=>{area.value=area.value.replace(/[^\d]/g,'');st.area=area.value;save()});
+
+/* datos */
+const nombre=$('nombre'),tel=$('tel'),ok=$('ok');
+nombre.value=st.nombre;tel.value=st.tel;ok.checked=!!st.ok;
+const telOk=()=>/^3\d{9}$/.test(st.tel);
+nombre.addEventListener('input',()=>{st.nombre=nombre.value.trim();nombre.classList.remove('bad');save();upd()});
+tel.addEventListener('input',()=>{tel.value=tel.value.replace(/[^\d]/g,'').slice(0,10);st.tel=tel.value;tel.classList.remove('bad');save();upd()});
+ok.addEventListener('change',()=>{st.ok=ok.checked;$('cbox').classList.remove('bad');save();upd()});
+$('hora').querySelectorAll('.pill').forEach(b=>{b.classList.toggle('sel',b.dataset.v===st.hora);b.addEventListener('click',()=>{st.hora=b.dataset.v;$('hora').querySelectorAll('.pill').forEach(x=>x.classList.toggle('sel',x===b));save()})});
+
+/* summary */
+const tipoTxt=()=>st.tipo==='s'?'Solo la casa':'Casa con piscina, jacuzzi y BBQ';
+const summary=()=>{
+  const m=model(),p=plan(m[1],st.n),first=(st.nombre.split(' ')[0]||'');
+  $('hi').textContent=first?first+', tu proyecto':'Tu proyecto';
+  $('sImg').src=st.tipo==='s'?'casa.jpg':'piscina.jpg';
+  $('sTit').textContent=(st.tipo==='s'?'Casa de ':'Casa con piscina de ')+m[0]+' m²';
+  $('sV').textContent=cop(m[1]);$('sA').textContent=cop(p.ap);
+  $('sT').textContent=OB;
+  $('sU').textContent=st.mun+', '+st.dep;
+  $('sC').textContent=cop(p.c);$('sN').textContent=p.n+' cuotas\n'+yrs(p.n);
+};
+const waUrl=()=>{
+  const m=model(),p=plan(m[1],st.n),interes=p.fin*.005;
+  const pl=[60,120,180].map(n=>{const q=plan(m[1],n);return q.min?'• 15 años: no aplica para esta casa (solo 5 o 10 años)':'• '+yrs(q.n)+': '+q.n+' cuotas de '+cop(q.c)+' desde la entrega'});
+  const msg=['Hola, quiero el estudio de financiación para construir en mi lote. 🏡','',
+   '*COTIZACIÓN · COLECCIÓN OASIS 2027*','Diseño Constructora Importaciones SAS','',
+   '*Cliente:* '+st.nombre,'*Celular:* '+st.tel,
+   '*Lote:* '+st.lote,'*Ubicación:* '+st.mun+', '+st.dep+(st.area?' · lote de '+st.area+' m²':''),'',
+   '*Casa:* '+tipoTxt()+' de '+m[0]+' m² — acabados de lujo, domótica y paneles solares incluidos','*Tiempo de obra:* '+OB+' (según trámites)','*Diseño:* al gusto del cliente','',
+   '*Valor de la casa:* '+cop(m[1]),'*Aporte, por avance de obra ('+(100-Math.round(pf(m[1])*100))+' %):* '+cop(p.ap)+' — '+st.aporte,'*Financiamos nosotros ('+Math.round(pf(m[1])*100)+' %):* '+cop(p.fin),'',
+   '*Mientras se construye (solo interés, '+OB+'):* '+cop(interes)+'/mes','',
+   '*Cuotas completas desde la entrega, al 0,5 % mensual:*'].concat(pl,['*Plan elegido:* '+p.n+' cuotas de '+cop(p.c)+' desde la entrega','',
+   '*De contado, sin financiación (10 % de descuento):* '+cop(m[1]*.9),'',
+   '*Contactarme:* '+st.hora,'',
+   '📄 *Portafolio completo (PDF):*',PORTA,'',
+   'Valores aproximados en pesos colombianos; la propuesta final la confirma la constructora.']).join('\n');
+  return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+};
+
+/* navigation */
+const valid=i=>{
+  if(i===0)return!!st.lote;
+  if(i===1)return!!st.tipo;
+  if(i===2)return st.mi>=0;
+  if(i===3)return true;
+  if(i===4)return!!st.aporte;
+  if(i===5)return!!(st.dep&&st.mun);
+  if(i===6)return st.nombre.length>=3&&telOk()&&st.ok;
+  return true;
+};
+const WAICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>';
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const nx=$('next');
+const upd=()=>{
+  nx.disabled=cur!==6&&!valid(cur);
+  nx.classList.toggle('wa',cur>=LAST);
+  if(cur>=LAST){nx.innerHTML=WAICON+'<span>'+(cur===LAST?'Enviar a WhatsApp':'Abrir WhatsApp')+'</span>'}
+  else nx.innerHTML='<span>'+(cur===6?'Ver mi proyecto':cur===3?'Me gusta esta cuota':'Continuar')+'</span>'+ARROW;
+};
+const show=(i,dir)=>{
+  steps.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('back',k===i&&dir<0)});
+  cur=i;
+  const total=7,shownN=Math.min(i+1,total);
+  $('pname').textContent=steps[i].dataset.name;
+  $('pnum').textContent=i>=LAST?'¡Listo!':shownN+' de '+total;
+  $('fill').style.width=(i>=LAST?100:(i/total*100+4))+'%';
+  $('back').disabled=i===0||i>LAST;
+  if(i===2)drawModels();
+  if(i===3){shown=0;calc()}
+  if(i===LAST)summary();
+  if(i>LAST)$('tn').textContent=st.nombre.split(' ')[0]||'';
+  upd();window.scrollTo({top:0,behavior:'smooth'});
+};
+const go=d=>{const t=cur+d;if(t<0||t>=steps.length)return;show(t,d)};
+$('back').addEventListener('click',()=>go(-1));
+const sparkle=()=>{const box=$('sparks'),c=['#d6a854','#f1d9a3','#0e1a36','#ffffff','#b8873a'];for(let i=0;i<70;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'vw';e.style.background=c[i%c.length];e.style.animationDuration=(1.8+Math.random()*1.8)+'s';e.style.animationDelay=Math.random()*.4+'s';e.style.transform='rotate('+Math.random()*180+'deg)';box.appendChild(e)}setTimeout(()=>{box.innerHTML=''},4200)};
+nx.addEventListener('click',()=>{
+  if(cur===5&&!valid(5)){if(!st.dep)dep.classList.add('bad');if(!st.mun)mun.classList.add('bad');$('e6').textContent='Elige el departamento y el municipio.';return}
+  $('e6').textContent='';
+  if(cur===6){
+    const errs=[];
+    if(st.nombre.length<3){nombre.classList.add('bad');errs.push('tu nombre')}
+    if(!telOk()){tel.classList.add('bad');errs.push('un celular de 10 dígitos que empiece por 3')}
+    if(!st.ok){$('cbox').classList.add('bad');errs.push('la autorización de datos')}
+    if(errs.length){$('e7').textContent='Falta '+errs.join(', ')+'.';return}
+    $('e7').textContent='';
+  }
+  if(cur>=LAST){
+    const url=waUrl();
+    try{const w=window.open(url,'_blank');if(!w)location.href=url}catch(e){location.href=url}
+    if(cur===LAST){show(LAST+1,1);sparkle()}
+    return;
+  }
+  go(1);
+});
+upd();
+}
+</script>
+</body>
+</html>
