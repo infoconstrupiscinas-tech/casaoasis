@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="logo-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<meta name="description" content="Tú pones el lote, nosotros financiamos hasta el 70 % de tu casa al 0,5 % mensual. Calcula tu cuota en 2 minutos.">
+<meta name="description" content="Tú pones el lote, nosotros financiamos hasta el 70 % de tu casa al 0,65 % mensual. Calcula tu cuota en 2 minutos.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Te financiamos hasta el 70 % de tu casa · Diseño Constructora">
-<meta property="og:description" content="Tú pones el lote. Calcula tu cuota en 2 minutos: 0,5 % mensual, hasta 15 años.">
+<meta property="og:description" content="Tú pones el lote. Calcula tu cuota en 2 minutos: 0,65 % mensual, hasta 20 años.">
 <meta property="og:image" content="https://infoconstrupiscinas-tech.github.io/casaoasis/thumb.jpg">
 <meta property="og:url" content="https://infoconstrupiscinas-tech.github.io/casaoasis/">
 <title>Te financiamos hasta el 70 % de tu casa · Diseño Constructora Importaciones SAS</title>
@@ -143,6 +143,7 @@ h2{font-family:var(--serif);font-size:clamp(27px,7.4vw,36px);line-height:1.08;ma
 .seg button small{display:block;font-weight:600;font-size:11px;margin-top:1px}
 .seg button.sel{background:var(--navy);color:#fff;box-shadow:0 6px 16px -6px rgba(14,26,54,.6)}
 .seg button.sel small{color:var(--goldl)}
+#seg{grid-template-columns:repeat(5,1fr);gap:4px}#seg button{font-size:13px;padding:12px 2px}#seg button small{font-size:10px}
 .big{margin-top:16px;border-radius:24px;padding:22px 20px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#2a3f78 0%,transparent 55%),linear-gradient(160deg,#16264d,#0b1530);position:relative;overflow:hidden;box-shadow:0 20px 40px -20px rgba(14,26,54,.8)}
 .big::before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border:1px solid rgba(214,168,84,.25);border-radius:50%}
 .big::after{content:"";position:absolute;right:-10px;top:-10px;width:100px;height:100px;border:1px solid rgba(214,168,84,.18);border-radius:50%}
@@ -232,8 +233,8 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
     <p class="lede">Tú pones tu aporte por avance de obra. Durante la construcción solo pagas el interés; la cuota completa empieza cuando te entregamos las llaves. Diseño al gusto del cliente.</p>
     <div class="chips">
       <div class="chip"><b>50 – 70 %</b><span>lo financiamos</span></div>
-      <div class="chip"><b>0,5 %</b><span>mensual fijo</span></div>
-      <div class="chip"><b>15 años</b><span>plazo máximo</span></div>
+      <div class="chip"><b>0,65 %</b><span>mensual fijo</span></div>
+      <div class="chip"><b>20 años</b><span>plazo máximo</span></div>
     </div>
     <div class="ctaw"><button class="cta" id="go" type="button">Diseñar mi casa y ver mi cuota <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="finger" aria-hidden="true">👆</span></div>
     <div class="trust"><span>2 minutos</span><span>Sin costo</span><span>Aunque estés reportado</span></div>
@@ -294,10 +295,12 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
       <div class="seg" id="seg">
         <button type="button" data-n="60">5 años<small>60 cuotas</small></button>
         <button type="button" data-n="120">10 años<small>120 cuotas</small></button>
-        <button type="button" data-n="180" class="sel">15 años<small>180 cuotas</small></button>
+        <button type="button" data-n="180">15 años<small>180 cuotas</small></button>
+        <button type="button" data-n="204">17 años<small>204 cuotas</small></button>
+        <button type="button" data-n="240" class="sel">20 años<small>240 cuotas</small></button>
       </div>
       <div class="big">
-        <div class="l">Mientras construimos (solo interés)</div>
+        <div class="l">Tu primera cuota en obra (solo interés)</div>
         <div class="v num"><span id="ci">$0</span> <small>/ mes</small></div>
         <div class="s" id="csi"></div>
         <div class="rows num" style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.18)">
@@ -311,7 +314,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
           <div class="g"><span id="lf">Lo financiamos nosotros</span><b id="rf"></b></div>
         </div>
       </div>
-      <p class="fine">Tasa 0,5 % mensual (aprox. 6,17 % efectivo anual). Mientras se construye tu casa (12 a 16 meses) solo pagas el interés sobre lo financiado; la cuota completa (capital + interés) arranca cuando te entregamos las llaves. Casas desde 300 m². Tú escoges cuánto financiar: el 50 %, el 65 % o el 70 % del valor del contrato. Puedes abonar a capital cuando quieras. Cifras aproximadas en pesos colombianos; la propuesta final la confirma la constructora.</p>
+      <p class="fine">Tasa 0,65 % mensual (aprox. 8,08 % efectivo anual). Mientras se construye tu casa (12 a 16 meses) solo pagas el interés sobre lo ya invertido en tu obra, por etapas; la cuota completa (capital + interés) arranca cuando te entregamos las llaves. Casas desde 300 m². Tú escoges cuánto financiar: el 50 %, el 65 % o el 70 % del valor del contrato. Puedes abonar a capital cuando quieras. Cifras aproximadas en pesos colombianos; la propuesta final la confirma la constructora.</p>
     </section>
 
     <!-- 5 -->
@@ -404,11 +407,11 @@ const PORTA='https://infoconstrupiscinas-tech.github.io/casaoasis/portafolio.pdf
 const $=id=>document.getElementById(id);
 const cop=n=>'$'+Math.round(n).toLocaleString('es-CO');
 const mill=n=>'$'+(n/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+' M';
-const cuota=(m,n)=>m*.005/(1-Math.pow(1.005,-n));
+const cuota=(m,n)=>m*.0065/(1-Math.pow(1.0065,-n));
 const yrs=n=>{const a=Math.floor(n/12),b=n%12;return (a?a+(a>1?' años':' año'):'')+(a&&b?' y ':'')+(b?b+(b>1?' meses':' mes'):'')};
-const plan=(v,n)=>{const f=v*pf(v);let c=cuota(f,n);if(n===180&&c<MIN-1){return{n:120,c:cuota(f,120),fin:f,ap:v-f,min:true}}return{n,c,fin:f,ap:v-f}};
+const plan=(v,n)=>{const f=v*pf(v);let c=cuota(f,n);return{n,c,fin:f,ap:v-f}};
 
-const st={pct:70,lote:'',tipo:'',mi:-1,n:180,aporte:'',dep:'',mun:'',area:'',nombre:'',tel:'',hora:'Mañana',ok:false};
+const st={pct:70,lote:'',tipo:'',mi:-1,n:240,aporte:'',dep:'',mun:'',area:'',nombre:'',tel:'',hora:'Mañana',ok:false};
 try{Object.assign(st,JSON.parse(localStorage.getItem('oasis')||'{}'))}catch(e){}
 const save=()=>{['e6','e7'].forEach(k=>{const e=document.getElementById(k);if(e)e.textContent=''});try{localStorage.setItem('oasis',JSON.stringify(st))}catch(e){}};
 
@@ -462,11 +465,11 @@ const roll=to=>{cancelAnimationFrame(raf);const from=shown,t0=performance.now(),
 const model=()=>list()[st.mi]||list()[0];
 const calc=()=>{
   const m=model(),p=plan(m[1],st.n);
-  const interes=p.fin*.005;
+  const interes=p.fin*.0065;
   roll(p.c);
-  $('ci').textContent=cop(interes);
-  $('csi').textContent='Durante los '+OB+' de obra';
-  $('cs').textContent=p.n+' cuotas fijas · '+yrs(p.n)+(p.min?' · esta casa se financia a 5 o 10 años':'');
+  $('ci').textContent=cop(interes/3);
+  $('csi').textContent='Primera etapa de la obra. Sube por etapas hasta '+cop(interes)+' al final';
+  $('cs').textContent=p.n+' cuotas fijas · '+yrs(p.n)+'';
   $('rv').textContent=cop(m[1]);$('ra').textContent=cop(p.ap);$('rf').textContent=cop(p.fin);
   $('apx').textContent=mill(p.ap);
   const fp=Math.round(pf(m[1])*100);
@@ -510,16 +513,16 @@ const summary=()=>{
   $('sC').textContent=cop(p.c);$('sN').textContent=p.n+' cuotas\n'+yrs(p.n);
 };
 const waUrl=()=>{
-  const m=model(),p=plan(m[1],st.n),interes=p.fin*.005;
-  const pl=[60,120,180].map(n=>{const q=plan(m[1],n);return q.min?'• 15 años: no aplica para esta casa (solo 5 o 10 años)':'• '+yrs(q.n)+': '+q.n+' cuotas de '+cop(q.c)+' desde la entrega'});
+  const m=model(),p=plan(m[1],st.n),interes=p.fin*.0065;
+  const pl=[60,120,180,204,240].map(n=>{const q=plan(m[1],n);return '• '+yrs(q.n)+': '+q.n+' cuotas de '+cop(q.c)+' desde la entrega'});
   const msg=['Hola, quiero el estudio de financiación para construir en mi lote. 🏡','',
    '*COTIZACIÓN · COLECCIÓN OASIS 2027*','Diseño Constructora Importaciones SAS','',
    '*Cliente:* '+st.nombre,'*Celular:* '+st.tel,
    '*Lote:* '+st.lote,'*Ubicación:* '+st.mun+', '+st.dep+(st.area?' · lote de '+st.area+' m²':''),'',
    '*Casa:* '+tipoTxt()+' de '+m[0]+' m² — acabados de lujo, domótica y paneles solares incluidos','*Tiempo de obra:* '+OB+' (según trámites)','*Diseño:* al gusto del cliente','',
    '*Valor de la casa:* '+cop(m[1]),'*Aporte, por avance de obra ('+(100-Math.round(pf(m[1])*100))+' %):* '+cop(p.ap)+' — '+st.aporte,'*Financiamos nosotros ('+Math.round(pf(m[1])*100)+' %):* '+cop(p.fin),'',
-   '*Mientras se construye (solo interés, '+OB+'):* '+cop(interes)+'/mes','',
-   '*Cuotas completas desde la entrega, al 0,5 % mensual:*'].concat(pl,['*Plan elegido:* '+p.n+' cuotas de '+cop(p.c)+' desde la entrega','',
+   '*Mientras se construye (solo interés sobre lo invertido, por etapas):* desde '+cop(interes/3)+' hasta '+cop(interes)+'/mes','',
+   '*Cuotas completas desde la entrega, al 0,65 % mensual:*'].concat(pl,['*Plan elegido:* '+p.n+' cuotas de '+cop(p.c)+' desde la entrega','',
    '*De contado, sin financiación (10 % de descuento):* '+cop(m[1]*.9),'',
    '*Contactarme:* '+st.hora,'',
    '📄 *Portafolio completo (PDF):*',PORTA,'',
