@@ -273,7 +273,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
       <div class="pics" data-key="tipo">
         <button class="pic" type="button" data-v="c1"><img src="casa1piso.jpg" alt="Casa de un piso con piscina"><span class="from">desde $980 M</span><span class="ok"></span><span class="t"><b>Casa de 1 piso</b><small>Con piscina, jacuzzi y BBQ</small></span></button>
         <button class="pic" type="button" data-v="c2"><img src="casa.jpg" alt="Casa moderna de dos pisos"><span class="from">desde $980 M</span><span class="ok"></span><span class="t"><b>Casa de 2 pisos</b><small>Con piscina, jacuzzi y BBQ</small></span></button>
-        <button class="pic wide" type="button" data-v="e"><img src="edificio.jpg" alt="Edificio de locales y apartamentos"><span class="from">$3.399.000 por m²</span><span class="ok"></span><span class="t"><b>Edificio</b><small>Locales y apartamentos, con ascensor</small></span></button>
+        <button class="pic wide" type="button" data-v="e"><img src="edificio.jpg" alt="Edificio de locales y apartamentos"><span class="from">Locales y apartamentos</span><span class="ok"></span><span class="t"><b>Edificio</b><small>Locales y apartamentos, con ascensor</small></span></button>
       </div>
     </section>
 
@@ -445,8 +445,11 @@ const drawModels=()=>{
   $('models').innerHTML=L.map((m,i)=>`<button type="button" class="mdl${i===st.mi?' sel':''}" data-i="${i}"><div class="m2 num">${m[0].toLocaleString('es-CO')}<sup>m²</sup></div><div class="pr num">${mill(m[1])}</div><div class="tm">${st.tipo==='e'?'Todos los pisos':'Obra: '+OB}</div></button>`).join('');
   $('mhint').textContent=st.tipo==='e'?'Área total construida sumando todos los pisos. Precio llave en mano.':'Área total construida (si es de 2 pisos, suma los dos). Precio llave en mano.';
   $('incl').innerHTML=st.tipo==='e'
-   ?'<b>Incluye:</b> diseño, planos, estudio de suelos, cálculo estructural, licencia, estructura, redes, ascensor, locales y apartamentos con buenos acabados, fachada y zonas comunes. A $3.399.000 por m² de área total.'
+   ?'<b>Incluye:</b> diseño, planos, estudio de suelos, cálculo estructural, licencia, estructura, redes, ascensor, locales y apartamentos con buenos acabados, fachada y zonas comunes. ¿No ves tu medida? Escríbela en la última opción.'
    :'<b>Incluye:</b> casa '+(st.tipo==='c2'?'de 2 pisos':'de 1 piso')+' con acabados de lujo, domótica y paneles solares, piscina con iluminación, jacuzzi, zona BBQ de 15 m², pérgola para 2 carros y portón principal. Diseño al gusto del cliente, planos y licencia incluidos. Casas desde 250 m²; desde 300 m² a $3.399.000 por m².';
+  if(st.tipo==='e'){$('models').insertAdjacentHTML('beforeend',`<div class="mdl${st.mi===E.length?' sel':''}" data-i="${E.length}" style="grid-column:1/-1;cursor:pointer"><div class="tm" style="margin:0 0 6px;font-weight:700;color:inherit">Otra medida: ¿cuántos m² tiene tu edificio?</div><input id="cm" inputmode="numeric" maxlength="6" placeholder="Ej: 1.800" value="${st.cm||''}" style="width:100%;font-size:20px;font-weight:700;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line)"><div class="pr num" id="cmv" style="margin-top:8px">${st.cm>=200?mill(st.cm*M2):'Mínimo 200 m²'}</div></div>`);
+   const ci=$('cm');ci.addEventListener('input',()=>{ci.value=ci.value.replace(/[^\d]/g,'');st.cm=+ci.value||0;st.mi=E.length;$('models').querySelectorAll('.mdl').forEach(x=>x.classList.toggle('sel',+x.dataset.i===E.length));$('cmv').textContent=st.cm>=200?mill(st.cm*M2):'Mínimo 200 m²';save();upd()});
+   ci.addEventListener('focus',()=>{st.mi=E.length;$('models').querySelectorAll('.mdl').forEach(x=>x.classList.toggle('sel',+x.dataset.i===E.length));save();upd()});}
   $('models').querySelectorAll('.mdl').forEach(b=>b.addEventListener('click',()=>{
     st.mi=+b.dataset.i;save();$('models').querySelectorAll('.mdl').forEach(x=>x.classList.toggle('sel',x===b));upd();
   }));
@@ -464,7 +467,7 @@ $('seg').querySelectorAll('button').forEach(b=>{
 });
 let shown=0,raf=0;
 const roll=to=>{cancelAnimationFrame(raf);const from=shown,t0=performance.now(),d=650;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;$('cv').textContent=cop(shown);if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
-const model=()=>list()[st.mi]||list()[0];
+const model=()=>(st.tipo==='e'&&st.mi===E.length)?[+st.cm||0,(+st.cm||0)*M2]:(list()[st.mi]||list()[0]);
 const calc=()=>{
   const m=model(),p=plan(m[1],st.n);
   const interes=p.fin*.005;
@@ -536,7 +539,7 @@ const waUrl=()=>{
 const valid=i=>{
   if(i===0)return!!st.lote;
   if(i===1)return!!st.tipo;
-  if(i===2)return st.mi>=0;
+  if(i===2)return st.mi>=0&&!(st.tipo==='e'&&st.mi===E.length&&!((+st.cm||0)>=200));
   if(i===3)return true;
   if(i===4)return!!st.aporte;
   if(i===5)return!!(st.dep&&st.mun);
