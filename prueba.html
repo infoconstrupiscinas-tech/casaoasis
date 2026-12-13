@@ -219,6 +219,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script>window.WA_URL="https://script.google.com/macros/s/AKfycbwxCPpiGDZdwFpPsO1purE5i3RqOsjUFMXuZuNbVd8fjncFjaG4uU6riA86EJWA0Pf50A/exec";</script>
 <script src="cotizacion.js"></script>
 </head>
 <body>
@@ -376,7 +377,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
     <section class="step" data-name="Enviado" id="thanks">
       <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="m9 15 2 2 4-4"/></svg></div>
       <h2>¡Gracias, <span id="tn"></span>!</h2>
-      <p class="hint">Tu cotización detallada ya se descargó en tu celular. Envíala al ingeniero por WhatsApp para iniciar tu estudio.</p><button class="cta" id="redl" type="button" style="margin:6px 0 4px;background:#fff;color:var(--navy);border:1.5px solid var(--gold)">📄 Descargar de nuevo mi cotización</button>
+      <p class="hint">Tu cotización detallada ya se descargó y en unos segundos te llega también a tu WhatsApp. Si tienes preguntas, habla con el ingeniero.</p><button class="cta" id="redl" type="button" style="margin:6px 0 4px;background:#fff;color:var(--navy);border:1.5px solid var(--gold)">📄 Descargar de nuevo mi cotización</button>
       <div class="next">
         <div><i>1</i><span>Un asesor revisa tu proyecto y te escribe por WhatsApp.</span></div>
         <div><i>2</i><span>Te pedimos el certificado de tradición del lote (no mayor a 30 días).</span></div>
@@ -552,7 +553,7 @@ const nx=$('next');
 const upd=()=>{
   nx.disabled=cur!==6&&!valid(cur);
   nx.classList.toggle('wa',cur>LAST);
-  if(cur===LAST){nx.innerHTML='<span>📄 Descargar mi cotización (PDF)</span>'}else if(cur>LAST){nx.innerHTML=WAICON+'<span>Hablar con el ingeniero</span>'}
+  if(cur===LAST){nx.innerHTML='<span>📄 Recibir mi cotización (PDF + WhatsApp)</span>'}else if(cur>LAST){nx.innerHTML=WAICON+'<span>Hablar con el ingeniero</span>'}
   else nx.innerHTML='<span>'+(cur===6?'Ver mi proyecto':cur===3?'Me gusta esta cuota':'Continuar')+'</span>'+ARROW;
 };
 const show=(i,dir)=>{
