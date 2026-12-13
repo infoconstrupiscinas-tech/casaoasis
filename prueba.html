@@ -51,6 +51,7 @@ button{cursor:pointer;border:0;background:none}
 .brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--goldl);opacity:.9}
 #snd{z-index:2;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:12px;font-weight:600;padding:8px 12px;border-radius:99px}
 #snd svg{width:16px;height:16px}
+#sndcap{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(8,14,32,.82);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);cursor:pointer;text-align:center;color:#fff}#sndcap .pl{width:86px;height:86px;margin:0 auto 12px;border-radius:50%;background:rgba(199,154,75,.92);display:flex;align-items:center;justify-content:center;font-size:34px;padding-left:6px;box-shadow:0 0 0 10px rgba(199,154,75,.25);animation:sndp 1.6s ease-in-out infinite}#sndcap b{display:block;font-size:19px}#sndcap small{display:block;font-size:14px;opacity:.9;margin-top:4px}
 #snd.pulse{animation:sndp 1.6s ease-in-out infinite;background:rgba(199,154,75,.85);border-color:#c79a4b}@keyframes sndp{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .hero-body{position:relative;z-index:2;padding:0 22px max(26px,env(safe-area-inset-bottom));max-width:560px;margin:0 auto;width:100%}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
@@ -603,12 +604,16 @@ upd();
 initCot({st,model,plan,cop,M2,OB,yrs,pf,save});
 }
 </script>
-<script>(function(){var v=document.getElementById('vid'),b=document.getElementById('snd');if(!v||!b)return;v.addEventListener('error',function(){v.style.display='none'});var lbl=function(){b.querySelector('span').textContent=v.muted?'Toca para escuchar':'Silenciar';b.classList.toggle('pulse',v.muted)};
+<script>(function(){var v=document.getElementById('vid'),b=document.getElementById('snd');if(!v||!b)return;v.addEventListener('error',function(){v.style.display='none'});var lbl=function(){b.querySelector('span').textContent=v.muted?'Escuchar':'Silenciar';b.classList.toggle('pulse',v.muted)};
 var on=function(){v.muted=false;v.volume=1;var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play();lbl()});lbl()};
 b.addEventListener('click',function(e){e.stopPropagation();if(v.muted){on()}else{v.muted=true;lbl()}});
 /* Intenta sonar al abrir; si el navegador lo bloquea, suena con el primer toque en cualquier parte */
-try{v.muted=false;var p0=v.play();if(p0&&p0.catch)p0.catch(function(){v.muted=true;v.play();lbl()})}catch(e){v.muted=true}
+var cap=document.createElement('div');cap.id='sndcap';cap.innerHTML='<div><div class="pl">▶</div><b>Toca para ver el video</b><small>Escucha cómo financiamos tu casa 🔊</small></div>';
+var hcap=document.getElementById('hero');
+var showCap=function(){if(!document.getElementById('sndcap')&&hcap&&!hcap.classList.contains('out'))hcap.appendChild(cap)};
+cap.addEventListener('click',function(e){e.stopPropagation();cap.remove();on()});
+try{v.muted=false;var p0=v.play();if(p0&&p0.catch)p0.catch(function(){v.muted=true;v.play();lbl();showCap()})}catch(e){v.muted=true;showCap()}
 lbl();
-var first=function(e){if(e&&e.target&&b.contains(e.target))return;['pointerdown','touchstart','keydown','click'].forEach(function(t){document.removeEventListener(t,first,true)});var h0=document.getElementById('hero');if(v.muted&&!(h0&&h0.classList.contains('out')))on()};
+var first=function(e){if(e&&e.target&&(b.contains(e.target)||cap.contains(e.target)))return;if(cap.parentNode)cap.remove();['pointerdown','touchstart','keydown','click'].forEach(function(t){document.removeEventListener(t,first,true)});var h0=document.getElementById('hero');if(v.muted&&!(h0&&h0.classList.contains('out')))on()};
 ['pointerdown','touchstart','keydown','click'].forEach(function(t){document.addEventListener(t,first,true)});var h=document.getElementById('hero');new MutationObserver(function(){if(h.classList.contains('out')){v.muted=true;v.pause()}}).observe(h,{attributes:true,attributeFilter:['class']})})();</script></body>
 </html>
