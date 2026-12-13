@@ -47,7 +47,7 @@ async function cotPDF(){
   y+=2;h2('Datos del cliente');
   rows([['Nombre',st.nombre],['Celular / WhatsApp','+57 '+st.tel],['Ubicación del lote',st.mun+', '+st.dep],['Estado del lote',st.lote||'-'],['Tamaño del lote',st.area?st.area+' m2':'Por confirmar']]);
   h2('Descripción del proyecto');
-  rows([['Tipo de proyecto',tipoLargo()],[isE()?'Área total construida (todos los pisos)':'Área total construida',area.toLocaleString('es-CO')+' m2'],['Precio por m2',area===250&&!isE()?'Precio especial casa base':cop(M2)],['Tiempo de obra',isE()?'Según diseño y número de pisos':OB],['VALOR TOTAL DEL PROYECTO',cop(val),'hl']]);
+  rows([['Tipo de proyecto',tipoLargo()],[isE()?'Área total construida (todos los pisos)':'Área total construida',area.toLocaleString('es-CO')+' m2'],...(isE()?[]:[['Precio por m2',area===250?'Precio especial casa base':cop(M2)]]),['Tiempo de obra',isE()?'Según diseño y número de pisos':OB],['VALOR TOTAL DEL PROYECTO',cop(val),'hl']]);
   doc.setFillColor(...LT);doc.setDrawColor(...GD);doc.roundedRect(L,y-4,CW,13,2,2,'FD');font(8,'bold',GD);T('VALOR EN LETRAS',L+3,y+.5);font(8.6,'bold',NV);T(doc.splitTextToSize(letras(val),CW-6),L+3,y+5);y+=16;
   h2('Qué incluye');
   bul(isE()?['Diseño arquitectónico a la medida, planos, estudio de suelos, cálculo estructural y licencia de construcción.','Estructura sismorresistente, redes eléctricas, hidrosanitarias y de gas.','Locales comerciales y apartamentos con buenos acabados: pisos, baños completos, cocinas y carpintería.','Ascensor, escaleras, fachada y zonas comunes.','Dirección de obra, interventoría y entrega llave en mano.']
@@ -88,7 +88,7 @@ async function cotPDF(){
   /* 5. Condiciones y aceptación */
   newPage('Condiciones y aceptación');
   h2('Condiciones de la cotización');
-  bul(['Valores en pesos colombianos. No incluyen el valor del lote.','Precio por metro cuadrado de área total construida: '+cop(M2)+(isE()?'.':' (casas desde 250 m2; la casa de 1 o de 2 pisos tiene el mismo precio por m2).'),'Financiación hasta el '+fp+' % del valor, a 5, 10 o 15 años, con tasa del 0,5 % mensual. Sujeta al estudio del cliente y a la constitución de la garantía.','Mientras se construye no se pagan cuotas ni intereses. Las cuotas inician con la entrega.','Cotización válida por 30 días, hasta el '+vence+'. La propuesta definitiva se confirma después del estudio del lote y del diseño.']);
+  bul(['Valores en pesos colombianos. No incluyen el valor del lote.',...(isE()?['Área total construida del edificio: '+area.toLocaleString('es-CO')+' m2, sumando todos los pisos.']:['Precio por metro cuadrado de área total construida: '+cop(M2)+' (casas desde 250 m2; la casa de 1 o de 2 pisos tiene el mismo precio por m2).']),'Financiación hasta el '+fp+' % del valor, a 5, 10 o 15 años, con tasa del 0,5 % mensual. Sujeta al estudio del cliente y a la constitución de la garantía.','Mientras se construye no se pagan cuotas ni intereses. Las cuotas inician con la entrega.','Cotización válida por 30 días, hasta el '+vence+'. La propuesta definitiva se confirma después del estudio del lote y del diseño.']);
   h2('Tu asesor');
   rows([['Ingeniero a cargo','Ing. Diego Parra'],['WhatsApp','+57 300 399 4556'],['Oficina','Av. Cra. 45 # 108A-50, piso 6, Edificio Bosch, Bogotá'],['Portafolio','infoconstrupiscinas-tech.github.io/casaoasis']]);
   y+=6;h2('Aceptación');
