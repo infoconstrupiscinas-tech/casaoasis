@@ -102,7 +102,7 @@ async function cotPDF(){
 function fin(doc,fn,num,area,val,fp){
   doc.save(fn);
   if(window.WA_URL&&st.waCot!==num){try{const b64=doc.output('datauristring').split(',')[1];
-   const res=[tipoLargo(),'Área: '+area+' m2','Valor: '+cop(val),'Financiación: '+fp+' % a '+(st.n/12)+' años','Lote: '+st.mun+', '+st.dep+' ('+(st.lote||'-')+')'].join('\n');
+   const res=[tipoLargo(),'Cédula: '+(st.cedula||'-'),'Área: '+area+' m2','Valor: '+cop(val),'Financiación: '+fp+' % a '+(st.n/12)+' años','Lote: '+st.mun+', '+st.dep+' ('+(st.lote||'-')+')','🎁 Bono de bienvenida: $100.000.000 abonados a los intereses de tu crédito, descontados mes a mes desde tu primera cuota.'].join('\n');
    fetch(window.WA_URL,{method:'POST',body:JSON.stringify({tel:st.tel,nombre:st.nombre,cot:num,file:fn,pdf:b64,resumen:res})}).then(r=>r.json()).then(j=>{if(j&&j.ok){st.waCot=num;save()}}).catch(()=>{});
   }catch(e){}}
   return fn;
