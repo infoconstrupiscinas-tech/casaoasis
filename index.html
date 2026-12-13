@@ -209,16 +209,18 @@ h2{font-family:var(--serif);font-size:clamp(27px,7.4vw,36px);line-height:1.08;ma
 .next{margin-top:18px;text-align:left;display:grid;gap:10px}
 .next div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;font-size:14px;line-height:1.4}
 .next i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:13px}
-.bono-card{margin:14px auto 18px;max-width:360px;background:linear-gradient(160deg,#fffdf4,#fff);border:2px solid #d4af37;border-radius:18px;padding:22px 18px;box-shadow:0 16px 40px rgba(199,154,75,.35);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
-.bono-badge{font-size:34px;margin-bottom:4px}
-.bono-label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a6d1f}
-.bono-amount{font-size:34px;font-weight:800;color:#0e1a36;margin:4px 0}
-.bono-sub{font-size:12.5px;color:#5b6b61;line-height:1.5}
-.boom{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%) scale(.3);font-size:58px;font-weight:900;color:#d4af37;text-shadow:0 0 18px rgba(212,175,55,.9),0 4px 0 #7a5c10;z-index:9999;opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.17,.89,.32,1.49),opacity .35s}
-.boom.on{opacity:1;transform:translate(-50%,-50%) scale(1.15)}
+@keyframes popSoft{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.bono-card{position:relative;margin:14px auto 18px;max-width:360px;background:linear-gradient(160deg,#fffdf8,#fff);border:1px solid #e3d2a0;border-radius:18px;padding:26px 20px;box-shadow:0 10px 30px -8px rgba(199,154,75,.22);animation:popSoft .5s cubic-bezier(.16,1,.3,1)}
+.bono-badge{width:38px;height:38px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.bono-badge svg{width:100%;height:100%}
+.bono-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a6873f}
+.bono-amount{font-family:var(--serif);font-size:32px;font-weight:700;color:#0e1a36;margin:6px 0;letter-spacing:.01em}
+.bono-sub{font-size:12.5px;color:#6b7280;line-height:1.55;max-width:280px;margin:0 auto}
+.burst{position:fixed;top:50%;left:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle,rgba(212,175,55,.5),rgba(212,175,55,0) 72%);z-index:9999;opacity:0;pointer-events:none;transition:transform 1.1s cubic-bezier(.16,1,.3,1),opacity 1.1s ease-out}
+.burst.on{opacity:1;transform:translate(-50%,-50%) scale(46)}
 .sparks{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
-.sparks i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+.sparks i{position:absolute;top:-8px;width:4px;height:4px;border-radius:50%;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(100vh);opacity:0}}
 footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;padding:22px 10px 0}
 @media (min-width:900px){
   #hero{flex-direction:row;align-items:flex-end}
@@ -394,8 +396,8 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
       <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="m9 15 2 2 4-4"/></svg></div>
       <h2>¡Gracias, <span id="tn"></span>!</h2>
       <div class="bono-card" id="bonoCard">
-        <div class="bono-badge">🎉</div>
-        <div class="bono-label">¡Ganaste un bono de bienvenida!</div>
+        <div class="bono-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#c79a4b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8.5" width="18" height="12" rx="1.3"/><path d="M3 12.5h18M12 8.5v12"/><path d="M12 8.5c-1.6-3.3-5.4-4.3-5.4-.6 0 .9.8 1.6 1.7 1.6M12 8.5c1.6-3.3 5.4-4.3 5.4-.6 0 .9-.8 1.6-1.7 1.6"/></svg></div>
+        <div class="bono-label">Bono de bienvenida</div>
         <div class="bono-amount">$100.000.000</div>
         <div class="bono-sub">Abonados a los intereses de tu crédito, descontados mes a mes desde tu primera cuota.</div>
       </div>
@@ -596,8 +598,8 @@ const show=(i,dir)=>{
 };
 const go=d=>{const t=cur+d;if(t<0||t>=steps.length)return;show(t,d)};
 $('back').addEventListener('click',()=>go(-1));
-const boom=()=>{const b=document.createElement('div');b.className='boom';b.textContent='¡PUM!';document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add('on'));setTimeout(()=>{b.style.opacity='0';b.style.transform='translate(-50%,-50%) scale(1.6)'},650);setTimeout(()=>b.remove(),1050)};
-const sparkle=()=>{boom();const box=$('sparks'),c=['#d6a854','#f1d9a3','#0e1a36','#ffffff','#b8873a'];for(let i=0;i<160;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'vw';e.style.background=c[i%c.length];e.style.animationDuration=(1.4+Math.random()*1.8)+'s';e.style.animationDelay=Math.random()*.5+'s';e.style.transform='rotate('+Math.random()*180+'deg)';box.appendChild(e)}setTimeout(()=>{box.innerHTML=''},4600)};
+const burst=()=>{const b=document.createElement('div');b.className='burst';document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add('on'));setTimeout(()=>b.remove(),1200)};
+const sparkle=()=>{burst();const box=$('sparks'),c=['#d6a854','#f1d9a3','#ffffff'];for(let i=0;i<34;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'vw';e.style.background=c[i%c.length];e.style.animationDuration=(2.6+Math.random()*2)+'s';e.style.animationDelay=Math.random()*.6+'s';box.appendChild(e)}setTimeout(()=>{box.innerHTML=''},5200)};
 nx.addEventListener('click',()=>{
   if(cur===5&&!valid(5)){if(!st.dep)dep.classList.add('bad');if(!st.mun)mun.classList.add('bad');$('e6').textContent='Elige el departamento y el municipio.';return}
   $('e6').textContent='';
