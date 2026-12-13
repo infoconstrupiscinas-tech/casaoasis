@@ -96,7 +96,12 @@ async function cotPDF(){
   y+=20;doc.setDrawColor(...NV);doc.setLineWidth(.3);doc.line(L,y,L+70,y);doc.line(R-70,y,R,y);font(8.5,'bold',NV);T(st.nombre,L,y+5);T('Diseño Constructora Importaciones SAS',R-70,y+5);font(8,'normal',GR);T('El cliente',L,y+9.5);T('NIT 900.922.710-2',R-70,y+9.5);
   foot();
   const fn='Cotizacion '+num+' - '+(st.nombre||'cliente').replace(/[^\wÁÉÍÓÚáéíóúÑñ ]/g,'').trim()+'.pdf';
-  doc.save(fn);return fn;
+  doc.save(fn);
+  if(window.WA_URL&&st.waCot!==num){try{const b64=doc.output('datauristring').split(',')[1];
+   const res=[tipoLargo(),'Área: '+area+' m2','Valor: '+cop(val),'Financiación: '+fp+' % a '+(st.n/12)+' años','Lote: '+st.mun+', '+st.dep+' ('+(st.lote||'-')+')'].join('\n');
+   fetch(window.WA_URL,{method:'POST',body:JSON.stringify({tel:st.tel,nombre:st.nombre,cot:num,file:fn,pdf:b64,resumen:res})}).then(r=>r.json()).then(j=>{if(j&&j.ok){st.waCot=num;save()}}).catch(()=>{});
+  }catch(e){}}
+  return fn;
 }
 
 window.cotPDF=cotPDF;};
