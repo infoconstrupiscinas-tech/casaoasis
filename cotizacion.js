@@ -12,6 +12,7 @@ const isE=()=>st.tipo==='e';
 const tipoLargo=()=>isE()?'Edificio de locales y apartamentos':(st.tipo==='c2'?'Casa de dos pisos':'Casa de un piso')+' con piscina, jacuzzi y BBQ';
 
 async function cotPDF(){
+  if(!isE()&&window.cotCasa){const r=await window.cotCasa(S,{cotNum,tipoLargo});return fin(r.doc,r.fn,r.num,r.area,r.val,r.fp)}
   await IMGS;
   const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
   const NV=[14,26,54],GD=[199,154,75],GR=[95,104,122],LT=[246,242,232];
@@ -96,6 +97,9 @@ async function cotPDF(){
   y+=20;doc.setDrawColor(...NV);doc.setLineWidth(.3);doc.line(L,y,L+70,y);doc.line(R-70,y,R,y);font(8.5,'bold',NV);T(st.nombre,L,y+5);T('Diseño Constructora Importaciones SAS',R-70,y+5);font(8,'normal',GR);T('El cliente',L,y+9.5);T('NIT 900.922.710-2',R-70,y+9.5);
   foot();
   const fn='Cotizacion '+num+' - '+(st.nombre||'cliente').replace(/[^\wÁÉÍÓÚáéíóúÑñ ]/g,'').trim()+'.pdf';
+  return fin(doc,fn,num,area,val,fp);
+}
+function fin(doc,fn,num,area,val,fp){
   doc.save(fn);
   if(window.WA_URL&&st.waCot!==num){try{const b64=doc.output('datauristring').split(',')[1];
    const res=[tipoLargo(),'Área: '+area+' m2','Valor: '+cop(val),'Financiación: '+fp+' % a '+(st.n/12)+' años','Lote: '+st.mun+', '+st.dep+' ('+(st.lote||'-')+')'].join('\n');
