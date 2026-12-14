@@ -3,7 +3,7 @@ window.cotCasa = async function (S, X) {
   const { st, model, plan, cop, pf } = S;
   const m = model(), AREA = m[0], V = m[1];
   const FP = pf(V), fi = V * FP, AP = V - fi, PCT = Math.round(FP * 100), APCT = 100 - PCT;
-  const R = 0.005, EA = '6,17 %', RB = Math.pow(1.1266, 1 / 12) - 1, BANCO = '12,66 %';
+  const R = 0.0065, EA = '8,08 %', RB = Math.pow(1.1266, 1 / 12) - 1, BANCO = '12,66 %';
   const N = st.n, PLZ = [60, 120, 180];
   const c1 = st.tipo !== 'c2', NIVEL = c1 ? 'de un nivel' : 'de dos niveles';
   const MO = c1 ? 14 : 16;
@@ -51,7 +51,7 @@ h1,h2,h3,th,b,strong{font-family:'Poppins','Inter',sans-serif}
 table.plain td{background:transparent!important;border:none!important;padding:5px 0!important;text-align:left}
 `;
   const LOGO = 'logo-icon.png', IM = n => 'cot/' + n;
-  const F = [['Financiamos', 'hasta el ' + PCT + ' %'], ['0,5 %', 'mensual fijo'], ['5, 10 o 15 años', 'tú escoges'], ['$0 en obra', 'sin cuotas mientras construimos']];
+  const F = [['Financiamos', 'hasta el ' + PCT + ' %'], ['0,65 %', 'mensual fijo'], ['5, 10 o 15 años', 'tú escoges'], ['$0 en obra', 'sin cuotas mientras construimos']];
   const FC = [['Calidad', 'en cada detalle'], ['Acabados', 'de lujo'], ['Domótica', 'y paneles solares'], ['Diseño', 'a tu gusto']];
   const FR = [['Pólizas', 'anticipo y cumplimiento'], ['Garantía', 'lote u otra propiedad'], ['Compromiso', 'y confianza'], ['Obra', '12 a 16 meses']];
   const foot = it => '<div class="foot">' + it.map(([a, b]) => `<div><i></i><p>${a}<span>${b}</span></p></div>`).join('') + '<div class="ftri"></div></div>';
@@ -142,7 +142,7 @@ ${col('Tecnología y ahorro', ['Paneles solares incluidos, para pagar menos luz'
 <div class="card dk" style="margin-top:16px;padding:14px 18px"><h3>Mientras construimos: $0 de cuota</h3><p style="font-size:14px">Durante los ${MO} meses de obra <b style="color:#c79a4b">no pagas cuotas ni intereses</b> sobre lo que te financiamos. Solo vas pagando tu aporte por avance de obra.</p></div></div>
 <div><h3 style="margin-bottom:6px">Desde la entrega (mes ${MO + 1}): tu cuota fija</h3>
 <table><tr><th>Plazo</th><th>Cuotas</th><th>Cuota mensual</th></tr>${prow}</table>
-<div class="card" style="margin-top:14px;padding:12px 16px"><p><b>Tasa fija del 0,5 % mensual</b> (≈ ${EA} efectivo anual), más baja que la de los bancos para vivienda No VIS.</p><p style="margin-top:6px">Tu aporte de ${cop(AP)} lo pagas así: 30 % del valor al firmar el contrato y el resto por avance de obra.</p></div></div>
+<div class="card" style="margin-top:14px;padding:12px 16px"><p><b>Tasa fija del 0,65 % mensual</b> (≈ ${EA} efectivo anual), más baja que la de los bancos para vivienda No VIS.</p><p style="margin-top:6px">Tu aporte de ${cop(AP)} lo pagas así: 30 % del valor al firmar el contrato y el resto por avance de obra.</p></div></div>
 </div>${foot(F)}</div>`);
 
   // 11. Tus pagos mes a mes
@@ -153,7 +153,7 @@ ${col('Tecnología y ahorro', ['Paneles solares incluidos, para pagar menos luz'
 <div><h3 style="margin-bottom:4px">Durante la construcción: solo tu aporte</h3><table style="font-size:13.5px"><tr><th>Momento</th><th>Pagas</th></tr>${aps.map(([a, b]) => `<tr><td>${a}</td><td class="hl">${cop(b)}</td></tr>`).join('')}<tr><td><b>Total de tu aporte</b></td><td><b>${cop(AP)}</b></td></tr><tr><td><b>Cuota del crédito en obra</b></td><td><b style="color:#3c8a5a">$0</b></td></tr></table></div>
 <div><h3 style="margin-bottom:4px">Desde la entrega de tu casa (mes ${MO + 1})</h3>
 <table><tr><th>Plazo</th><th>N.º de cuotas</th><th>Cuota fija mensual</th><th>Total que pagas*</th></tr>${prow2}</table>
-<div class="card dk" style="margin-top:10px;padding:10px 14px"><h3 style="margin-bottom:4px">Así de simple</h3><p style="font-size:13px;line-height:1.45">Mientras construimos tu casa <b style="color:#c79a4b">no pagas cuotas ni intereses</b> del crédito. Cuando te entregamos la casa empieza tu cuota fija (capital + interés al 0,5 % mensual), que no sube. Puedes abonar a capital o pagar todo cuando quieras, sin multa.</p></div>
+<div class="card dk" style="margin-top:10px;padding:10px 14px"><h3 style="margin-bottom:4px">Así de simple</h3><p style="font-size:13px;line-height:1.45">Mientras construimos tu casa <b style="color:#c79a4b">no pagas cuotas ni intereses</b> del crédito. Cuando te entregamos la casa empieza tu cuota fija (capital + interés al 0,65 % mensual), que no sube. Puedes abonar a capital o pagar todo cuando quieras, sin multa.</p></div>
 <p class="note">* Total = tu aporte (${cop(AP)}) + todas las cuotas fijas. Valores aproximados en pesos colombianos.</p></div>
 </div>${foot(F)}</div>`);
 
@@ -164,7 +164,7 @@ ${col('Tecnología y ahorro', ['Paneles solares incluidos, para pagar menos luz'
   const tot = PLZ.map(n => `<tr><td>${anos(n)}</td><td class="hl">${cop(cq(fi, n) * n)}</td><td>${cop(ob_b + cb(n) * n)}</td><td><b style="color:#3c8a5a">${cop(ob_b + cb(n) * n - cq(fi, n) * n)}</b></td></tr>`).join('');
   P.push(`<div class="pg">${hdr('Simulación: nosotros vs. el banco', 'El banco más barato de Colombia · financiando ' + cop(fi))}
 <div class="body" style="display:grid;grid-template-columns:1.45fr 1fr;gap:18px">
-<div><table style="font-size:14px"><tr><th>Cuota mensual</th><th>Con nosotros<br>0,5 % mes</th><th>Banco más barato<br>${BANCO} E.A.</th><th>Ahorras al mes</th><th>Ahorras en total</th></tr>${rk}</table>
+<div><table style="font-size:14px"><tr><th>Cuota mensual</th><th>Con nosotros<br>0,65 % mes</th><th>Banco más barato<br>${BANCO} E.A.</th><th>Ahorras al mes</th><th>Ahorras en total</th></tr>${rk}</table>
 <p class="note">Banco: tasa de vivienda No VIS más baja reportada a la Superfinanciera (FNA, ${BANCO} E.A., noviembre de 2026), con el mismo monto y los mismos plazos; en un crédito de construcción el banco cobra intereses durante la obra. Las tasas de los bancos cambian; valores aproximados.</p></div>
 <div><h3 style="margin-bottom:6px">Total que pagas por la financiación</h3>
 <table style="font-size:13.5px"><tr><th>Plazo</th><th>Nosotros</th><th>Banco</th><th>Ahorras</th></tr>${tot}</table>
@@ -198,47 +198,47 @@ ${col('Tecnología y ahorro', ['Paneles solares incluidos, para pagar menos luz'
 <tr><td><b>Total de contado</b></td><td>100 %</td><td><b>${cop(CT)}</b></td></tr></table></div>
 </div>${foot(FR)}</div>`);
 
-  // 15. Garantía hipotecaria
-  const opc = [['El lote donde construimos', 'Hipoteca de primer grado sobre el mismo lote.'], ['Otro lote o terreno tuyo', 'En cualquier ciudad, a tu nombre.'], ['Otra casa o apartamento', 'Una propiedad tuya distinta al lote.'], ['Un local, oficina o finca', 'Cualquier inmueble a tu nombre.'], ['Varias propiedades sumadas', 'Si una sola no alcanza, sumamos dos o más hasta cubrir lo financiado.']];
-  const lv = Math.round(fi * .55 / 1e7) * 1e7;
-  P.push(`<div class="pg">${hdr('Garantía hipotecaria', 'No tiene que ser tu lote')}
+  // 15. Garantía: fiducia (recomendada) o hipoteca
+  const opc = [['El lote donde construimos', 'Va a la fiducia junto con la casa que construimos.'], ['Otro lote o terreno tuyo', 'En cualquier ciudad, a tu nombre.'], ['Otra casa o apartamento', 'Una propiedad tuya o de un familiar.'], ['Un local, oficina o finca', 'Cualquier inmueble libre de embargos.'], ['Varias propiedades sumadas', 'Si una sola no alcanza, sumamos dos o más hasta cubrir lo financiado.']];
+  P.push(`<div class="pg">${hdr('Garantía con fiducia', 'La opción más segura para los dos')}
 <div class="body" style="display:grid;grid-template-columns:1.6fr 1fr;gap:22px">
-<div><p style="font-size:15px;line-height:1.45;margin-bottom:10px">La financiación se respalda con <b>hipoteca de primer grado</b> a favor de la constructora. Puede ser sobre <b>cualquiera de estas opciones, o varias juntas</b>; lo importante es que el avalúo comercial <b>sume el valor financiado</b>.</p>
+<div><p style="font-size:15px;line-height:1.45;margin-bottom:10px">La financiación se respalda con una <b>fiducia en garantía</b>: el inmueble se entrega a una <b>fiduciaria vigilada por la Superintendencia Financiera</b>, que lo administra como garantía de tu crédito. Tú sigues usándolo y <b>cuando terminas de pagar vuelve a tu nombre</b>. Puede ser cualquiera de estas opciones, o varias juntas, siempre que el avalúo <b>sume el valor financiado</b>:</p>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">${opc.map(([a, b], i) => `<div class="card" style="padding:10px 14px"><p style="font-family:Poppins;color:#c79a4b;font-size:20px;line-height:1;font-weight:700">${i + 1}</p><h3 style="font-size:14.5px;margin:3px 0">${a}</h3><p style="font-size:13px;line-height:1.3">${b}</p></div>`).join('')}</div></div>
-<div><h3 style="margin-bottom:6px">Valor que debe cubrir la hipoteca</h3>
+<div><h3 style="margin-bottom:6px">Valor que debe cubrir la garantía</h3>
 <table><tr><th>Opción</th><th>Avalúo mínimo</th></tr>${[.6, .5].map(p => `<tr class="${Math.round(p * 100) === PCT ? 'sel' : ''}"><td><b>Financias ${Math.round(p * 100)} %</b></td><td class="hl">${cop(V * p)}</td></tr>`).join('')}</table>
-<div class="card dk" style="margin-top:12px;padding:12px 16px"><p style="font-size:14px;line-height:1.45"><b style="color:#c79a4b">Ejemplo con el ${PCT} %:</b> si tu lote vale ${mill(lv)}, se completa con otra propiedad de ${mill(fi - lv)} o más, para sumar ${cop(fi)}.</p></div>
-<p class="note">Las propiedades deben estar libres de embargos y a paz y salvo. Además: pagaré con carta de instrucciones, seguro de vida del deudor y seguro de la vivienda. La hipoteca se levanta cuando terminas de pagar.</p></div>
+<div class="card dk" style="margin-top:12px;padding:12px 16px"><p style="font-size:14px;line-height:1.45"><b style="color:#c79a4b">¿Por qué fiducia?</b> Un tercero vigilado protege el inmueble: nadie lo puede vender ni embargar mientras dura el crédito, y al pagar vuelve a ti.</p></div>
+<p class="note">Alternativa: hipoteca de primer grado a favor de la constructora (ver Tipos de garantía). Las propiedades deben estar libres de embargos y a paz y salvo. Además: pagaré con carta de instrucciones, seguro de vida del deudor y seguro de la vivienda.</p></div>
 </div>${foot(FR)}</div>`);
 
-  // 15b. Más formas de pagar el aporte
+  
+// 15b. Más formas de pagar el aporte
   const fp6 = [['De contado', '10 % de descuento. Pagas por avance de obra: 30 % al iniciar, 30 %, 35 % y 5 % a la entrega.'], ['Financiado al 60 % o 50 %', 'Tu aporte sin intereses: 30 % al firmar y el resto por avance. El crédito empieza con la entrega.'], ['Tu aporte con un banco o leasing', 'Si tu banco te presta para el aporte, desembolsa directo a la constructora por avance de obra.'], ['Cesantías y ahorros', 'Puedes usar tus cesantías, ahorros o subsidios para pagar tu aporte (según las reglas de tu fondo).'], ['Permuta parcial', 'Recibimos un vehículo, lote u otro inmueble como parte de tu aporte, previo avalúo y aprobación de la constructora.'], ['Abonos y pago anticipado', 'Abonos a capital o pago total cuando quieras, sin multa. Puedes bajar la cuota o el plazo.']];
   P.push(`<div class="pg">${hdr('Formas de pago y negociación', 'Todas las opciones para trabajar con nosotros')}
 <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:start">${fp6.map(([a, b], i) => `<div class="card${i === 1 ? ' dk' : ''}" style="padding:12px 16px"><p style="font-family:Poppins;color:#c79a4b;font-size:20px;line-height:1;font-weight:700">${i + 1}</p><h3 style="font-size:15px;margin:4px 0 4px">${a}</h3><p style="font-size:14px;line-height:1.4">${b}</p></div>`).join('')}</div>
 <p class="note" style="position:absolute;left:40px;right:40px;bottom:84px">Puedes combinar opciones (por ejemplo: cesantías + permuta + financiación). Toda opción queda sujeta al estudio y aprobación de la constructora y se fija en el contrato.</p>${foot(FR)}</div>`);
 
   // 15c. Si el lote no está a tu nombre
-  const lt = [['Lo estás comprando (promesa de compraventa)', 'Adelantamos el diseño y la licencia. La obra inicia cuando el lote esté escriturado a tu nombre, o antes si das otra propiedad en garantía.'], ['Es de un familiar (padres, pareja, hermanos)', 'El propietario firma como codeudor y constituye la hipoteca a favor de la constructora sobre su inmueble.'], ['Está en sucesión o tiene varios dueños', 'Todos los propietarios firman la hipoteca. Si la sucesión no ha terminado, adelantamos el diseño mientras se legaliza, o se usa otra garantía.'], ['Tiene una deuda o hipoteca con un banco', 'Se cancela esa deuda antes de iniciar, se acepta hipoteca de segundo grado si el valor libre alcanza, o se da otra propiedad en garantía.'], ['Está a nombre de una empresa', 'La empresa firma como deudora solidaria y constituye la hipoteca; su representante legal firma el pagaré.'], ['Es de posesión, sin escritura', 'No se puede hipotecar. Trabajamos con otra propiedad en garantía mientras legalizas el lote.']];
+  const lt = [['Lo estás comprando (promesa de compraventa)', 'Adelantamos el diseño y la licencia. La obra inicia cuando el lote esté escriturado a tu nombre, o antes si das otra propiedad en garantía.'], ['Es de un familiar (padres, pareja, hermanos)', 'El propietario firma como codeudor y entrega su inmueble a la fiducia en garantía (o constituye la hipoteca).'], ['Está en sucesión o tiene varios dueños', 'Todos los propietarios firman la hipoteca. Si la sucesión no ha terminado, adelantamos el diseño mientras se legaliza, o se usa otra garantía.'], ['Tiene una deuda o hipoteca con un banco', 'Se cancela esa deuda antes de iniciar, se acepta hipoteca de segundo grado si el valor libre alcanza, o se da otra propiedad en garantía.'], ['Está a nombre de una empresa', 'La empresa firma como deudora solidaria y aporta el inmueble a la fiducia (o constituye la hipoteca); su representante legal firma el pagaré.'], ['Es de posesión, sin escritura', 'No se puede hipotecar. Trabajamos con otra propiedad en garantía mientras legalizas el lote.']];
   P.push(`<div class="pg">${hdr('¿El lote no está a tu nombre?', 'Igual podemos trabajar contigo')}
 <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:start">${lt.map(([a, b]) => `<div class="card" style="padding:11px 15px"><h3 style="font-size:14.5px;margin-bottom:4px;text-transform:none;letter-spacing:0">${a}</h3><p style="font-size:13.5px;line-height:1.38">${b}</p></div>`).join('')}</div>
 <p class="note" style="position:absolute;left:40px;right:40px;bottom:84px">En todos los casos hacemos <b>estudio de títulos</b> del inmueble que queda en garantía. Lo importante es que la garantía esté a nombre de quien firma y cubra lo financiado.</p>${foot(FR)}</div>`);
 
   // 15d. Tipos de garantía
-  const gt = [['Hipoteca abierta de 1.er grado sobre el lote donde construimos', 'Garantía principal', 'La casa que construimos también queda dentro de la hipoteca'], ['Hipoteca de 1.er grado sobre otra propiedad', 'Tuya o de un familiar', 'Avalúo igual o mayor a lo financiado'], ['Hipoteca de 2.º grado', 'Si la propiedad ya tiene una hipoteca', 'Avalúo menos la deuda anterior ≥ 130 % de lo financiado'], ['Hipoteca de 3.er grado', 'Solo como garantía adicional', 'Nunca como única garantía'], ['Varias propiedades sumadas', 'Si una sola no alcanza', 'La suma de avalúos cubre lo financiado'], ['Codeudor o fiador solidario', 'Complemento', 'Con ingresos o propiedades demostrables'], ['Prenda sobre vehículo o CDT', 'Complemento', 'Garantía mobiliaria registrada'], ['Fiducia en garantía', 'Lotes en proyectos o sociedades', 'Certificado de garantía a favor de la constructora']];
-  P.push(`<div class="pg">${hdr('Tipos de garantía', 'Primer, segundo y tercer grado')}
+  const gt = [['Fiducia en garantía sobre el lote y la casa (u otra propiedad)', '⭐ La más recomendada', 'Fiduciaria vigilada por la Superfinanciera; vuelve a tu nombre al terminar de pagar'], ['Hipoteca abierta de 1.er grado sobre el lote donde construimos', 'Alternativa', 'La casa que construimos también queda dentro de la hipoteca'], ['Hipoteca de 1.er grado sobre otra propiedad', 'Tuya o de un familiar', 'Avalúo igual o mayor a lo financiado'], ['Hipoteca de 2.º grado', 'Si la propiedad ya tiene una hipoteca', 'Avalúo menos la deuda anterior ≥ 130 % de lo financiado'], ['Hipoteca de 3.er grado', 'Solo como garantía adicional', 'Nunca como única garantía'], ['Varias propiedades sumadas', 'Si una sola no alcanza', 'La suma de avalúos cubre lo financiado'], ['Codeudor o fiador solidario', 'Complemento', 'Con ingresos o propiedades demostrables'], ['Prenda sobre vehículo o CDT', 'Complemento', 'Garantía mobiliaria registrada']];
+  P.push(`<div class="pg">${hdr('Tipos de garantía', 'Fiducia o hipoteca de primer, segundo y tercer grado')}
 <div class="body"><table style="font-size:13.5px"><tr><th>Garantía</th><th style="text-align:left">Cuándo se usa</th><th style="text-align:left">Condición</th></tr>${gt.map(([a, b, c]) => `<tr><td><b>${a}</b></td><td style="text-align:left">${b}</td><td style="text-align:left">${c}</td></tr>`).join('')}</table>
 <p class="note">Siempre, además de la garantía: pagaré con carta de instrucciones, seguro de vida del deudor y seguro de incendio y terremoto de la casa a favor de la constructora. Los avalúos y el estudio de títulos los hace un perito y abogado escogidos por la constructora.</p></div>${foot(FR)}</div>`);
 
   // 15e. Así quedamos protegidos los dos
   P.push(`<div class="pg">${hdr('Cómo se firma la negociación', 'Así quedamos protegidos los dos')}
 <div class="body" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-content:start">
-${col('Documentos que se firman', ['Contrato de obra y financiación, con planos, especificaciones y cronograma', 'Escritura de hipoteca, registrada antes de iniciar la obra', 'Pagaré con carta de instrucciones', 'Actas de avance de obra firmadas por las dos partes', 'Acta de entrega de la casa'], 13)}
-${col('Tu protección como cliente', ['Pólizas de anticipo, cumplimiento y estabilidad de la obra', 'Pagas solo por avance real de obra', 'Cámaras y reporte semanal', 'Precio fijo en el contrato', 'La hipoteca se levanta cuando terminas de pagar'], 13)}
-<div class="card dk" style="padding:12px 16px"><h3 style="margin-bottom:4px">Protección de la financiación</h3>${ul(['Hipoteca registrada antes de empezar', 'Seguros de vida y de la casa a favor de la constructora', 'Si no se paga una etapa del aporte, la obra se suspende hasta ponerse al día', 'Cláusula aceleratoria: con 3 cuotas vencidas se puede cobrar todo el saldo', 'Intereses de mora a la tasa máxima legal y reporte en centrales de riesgo'], 13)}</div>
+${col('Documentos que se firman', ['Contrato de obra y financiación, con planos, especificaciones y cronograma', 'Contrato de fiducia en garantía (o escritura de hipoteca), firmado y registrado antes de iniciar la obra', 'Pagaré con carta de instrucciones', 'Actas de avance de obra firmadas por las dos partes', 'Acta de entrega de la casa'], 13)}
+${col('Tu protección como cliente', ['Pólizas de anticipo, cumplimiento y estabilidad de la obra', 'Pagas solo por avance real de obra', 'Cámaras y reporte semanal', 'Precio fijo en el contrato', 'Al terminar de pagar, la fiducia te devuelve el inmueble a tu nombre'], 13)}
+<div class="card dk" style="padding:12px 16px"><h3 style="margin-bottom:4px">Protección de la financiación</h3>${ul(['Fiducia en garantía (o hipoteca) constituida antes de empezar', 'Seguros de vida y de la casa a favor de la constructora', 'Si no se paga una etapa del aporte, la obra se suspende hasta ponerse al día', 'Cláusula aceleratoria: con 3 cuotas vencidas se puede cobrar todo el saldo', 'Intereses de mora a la tasa máxima legal y reporte en centrales de riesgo'], 13)}</div>
 </div><p class="note" style="position:absolute;left:40px;right:40px;bottom:84px">Las condiciones definitivas quedan en el contrato, revisado por los abogados de las dos partes.</p>${foot(FR)}</div>`);
 
   // 16. Cómo se contrata
-  const pasos = [['Cita virtual', 'Revisamos tu proyecto y tus dudas. Agenda en infoconstrupiscinas-tech.github.io/casaoasis/agenda.html'], ['Estudio de tu caso', 'Revisamos tus ingresos y los documentos del lote o de la garantía.'], ['Avalúo', 'De la propiedad que das en garantía (tu lote u otra).'], ['Firma del contrato', 'Contrato de obra con pólizas, pagaré, hipoteca de primer grado y seguros.'], ['Diseño definitivo', 'Con nuestro arquitecto, a tu gusto: planos, suelos y topografía.'], ['Licencia', 'Radicamos y gestionamos la licencia de construcción.'], ['Obra', 'Pagas tu aporte por avance de obra. Mientras construimos no pagas cuotas del crédito.'], ['Entrega', 'Recibes tu casa a satisfacción y empieza tu cuota fija.']];
+  const pasos = [['Cita virtual', 'Revisamos tu proyecto y tus dudas. Agenda en infoconstrupiscinas-tech.github.io/casaoasis/agenda.html'], ['Estudio de tu caso', 'Revisamos tus ingresos y los documentos del lote o de la garantía.'], ['Avalúo', 'De la propiedad que das en garantía (tu lote u otra).'], ['Firma del contrato', 'Contrato de obra con pólizas, pagaré, fiducia en garantía (o hipoteca) y seguros.'], ['Diseño definitivo', 'Con nuestro arquitecto, a tu gusto: planos, suelos y topografía.'], ['Licencia', 'Radicamos y gestionamos la licencia de construcción.'], ['Obra', 'Pagas tu aporte por avance de obra. Mientras construimos no pagas cuotas del crédito.'], ['Entrega', 'Recibes tu casa a satisfacción y empieza tu cuota fija.']];
   P.push(`<div class="pg">${hdr('Cómo se contrata', '8 pasos para tener tu casa')}
 <div class="body" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-content:start">${pasos.map(([a, b], i) => `<div class="card" style="padding:10px 14px"><p style="font-family:Poppins;color:#c79a4b;font-size:22px;line-height:1;font-weight:700">${String(i + 1).padStart(2, '0')}</p><h3 style="margin:4px 0 3px;font-size:15px">${a}</h3><p style="font-size:14px;line-height:1.35">${b}</p></div>`).join('')}</div>${foot(FR)}</div>`);
 
@@ -246,7 +246,7 @@ ${col('Tu protección como cliente', ['Pólizas de anticipo, cumplimiento y esta
   P.push(`<div class="pg">${hdr('Garantías y documentos', 'Respaldo para ti y para nosotros')}
 <div class="body" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-content:start">
 ${col('Te respaldamos', ['Póliza de anticipo', 'Póliza de cumplimiento', 'Póliza de estabilidad de la obra', 'Contrato de obra firmado', 'Cámaras y seguimiento semanal'], 13.5)}
-${col('Garantía de la financiación', ['Hipoteca de primer grado sobre el lote, otro lote, otra casa o cualquier propiedad tuya', 'Puedes sumar varias propiedades: su avalúo debe cubrir lo financiado', 'Pagaré con carta de instrucciones', 'Seguro de vida del deudor', 'Seguro de la vivienda mientras haya saldo', 'Estar reportado no te impide financiar'], 13.5)}
+${col('Garantía de la financiación', ['Fiducia en garantía (recomendada) o hipoteca sobre el lote, otro lote, otra casa o cualquier propiedad tuya', 'Puedes sumar varias propiedades: su avalúo debe cubrir lo financiado', 'Pagaré con carta de instrucciones', 'Seguro de vida del deudor', 'Seguro de la vivienda mientras haya saldo', 'Estar reportado no te impide financiar'], 13.5)}
 ${col('Documentos que necesitas', ['Certificado de tradición (máx. 30 días), sin embargos', 'Escritura del lote', 'Paz y salvo de predial', 'Uso del suelo y disponibilidad de servicios', 'Cédula de los propietarios', 'Soportes de ingresos (desde $20 millones al mes, puedes sumar los de tu familia)'], 13.5)}
 </div>${foot(FR)}</div>`);
 
@@ -266,7 +266,7 @@ ${LUGAR ? `<tr><td style="color:#45506c">Lote en</td><td>${LUGAR}</td></tr>` : '
 <tr><td style="color:#45506c">Valor del proyecto</td><td><b>${cop(V)}</b></td></tr>
 <tr><td style="color:#45506c">De contado (−10 %)</td><td>${cop(CT)}</td></tr>
 <tr><td style="color:#45506c">Financiado al ${PCT} %</td><td>${cop(fi)} · ${N} cuotas de ${cop(cq(fi, N))}</td></tr>
-<tr><td style="color:#45506c">Garantía hipotecaria</td><td>${cop(fi)} (lote u otras propiedades)</td></tr>
+<tr><td style="color:#45506c">Garantía</td><td>${cop(fi)} · fiducia en garantía (o hipoteca)</td></tr>
 <tr><td style="color:#45506c">Tiempo de entrega</td><td>${MO} meses aprox. (12 a 16)</td></tr>
 <tr><td style="color:#45506c">Validez</td><td>30 días desde el ${FECHA}</td></tr></table>
 <p style="margin-top:14px;font-size:14px">Opción escogida: &nbsp;☐ Contado &nbsp;☐ 60 % &nbsp;☐ 50 % &nbsp;&nbsp; Plazo: ☐ 5 &nbsp;☐ 10 &nbsp;☐ 15 años</p></div>
@@ -299,14 +299,16 @@ ${LUGAR ? `<tr><td style="color:#45506c">Lote en</td><td>${LUGAR}</td></tr>` : '
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ orientation: 'l', unit: 'px', format: [1152, 648], hotfixes: ['px_scaling'], compress: true });
     const pgs = [...d.querySelectorAll('.pg')];
+    let POR = '';
     for (let i = 0; i < pgs.length; i++) {
       msg(`Preparando tu cotización… ${i + 1} de ${pgs.length}`);
       const cv = await w.html2canvas(pgs[i], { scale: 1.25, useCORS: true, backgroundColor: '#ffffff', logging: false, width: 1152, height: 648, windowWidth: 1152, windowHeight: 648, scrollX: 0, scrollY: 0 });
       if (i) doc.addPage([1152, 648], 'l');
-      doc.addImage(cv.toDataURL('image/jpeg', .8), 'JPEG', 0, 0, 1152, 648, undefined, 'FAST');
+      const jp = cv.toDataURL('image/jpeg', .8); if (!i) POR = jp;
+      doc.addImage(jp, 'JPEG', 0, 0, 1152, 648, undefined, 'FAST');
       cv.width = cv.height = 0;
     }
     const fn = 'Cotizacion ' + NUM + ' - ' + (CLI || 'cliente').replace(/[^\wÁÉÍÓÚáéíóúÑñ ]/g, '').trim() + '.pdf';
-    return { doc, fn, num: NUM, area: AREA, val: V, fp: PCT };
+    return { doc, fn, num: NUM, area: AREA, val: V, fp: PCT, por: POR };
   } finally { fr.remove(); ov.remove(); }
 };
