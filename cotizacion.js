@@ -84,7 +84,7 @@ async function cotPDF(){
   h2('Cómo contratar, paso a paso');
   [['Estudio del proyecto','Revisamos tu lote y tu capacidad de pago. Nos envías el certificado de tradición (no mayor a 30 días).'],['Diseño a tu gusto','Ajustamos el diseño arquitectónico y te entregamos la propuesta final con planos.'],['Firma y garantía','Firmas el contrato, pagas el anticipo y se constituye la garantía (fiducia en garantía, la más recomendada, o hipoteca).'],['Licencia y obra','Tramitamos la licencia y construimos. Te enviamos el avance de la obra.'],['Entrega','Recibes las llaves y empiezas a pagar tus cuotas fijas.']].forEach((s,i)=>{doc.setFillColor(...GD);doc.circle(L+4,y-1.3,3.6,'F');font(9,'bold',NV);T(String(i+1),L+4,y,{align:'center'});font(9.5,'bold',NV);T(s[0],L+11,y);font(8.8,'normal',[45,50,62]);const ls=doc.splitTextToSize(s[1],CW-11);T(ls,L+11,y+4.6);y+=6+ls.length*3.8});
   y+=2;h2('Garantías y seguridad');
-  bul(['Fiducia en garantía (recomendada) o hipoteca sobre el lote o sobre otra propiedad del cliente cuyo avalúo cubra el monto financiado.','Pólizas de buen manejo del anticipo y de cumplimiento, con aseguradoras reconocidas.','Contrato de obra con cronograma, especificaciones y entrega llave en mano.']);
+  bul(['Fiducia en garantía con Alianza Fiduciaria (recomendada) o hipoteca sobre el lote o sobre otra propiedad del cliente cuyo avalúo cubra el monto financiado.','Pólizas de buen manejo del anticipo y de cumplimiento, con aseguradoras reconocidas.','Contrato de obra con cronograma, especificaciones y entrega llave en mano.']);
 
   /* 5. Condiciones y aceptación */
   newPage('Condiciones y aceptación');
