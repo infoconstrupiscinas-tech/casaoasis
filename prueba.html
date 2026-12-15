@@ -546,19 +546,11 @@ const summary=()=>{
 const waUrl=()=>{
   const m=model(),p=plan(m[1],st.n),interes=p.fin*.0065;
   const pl=[60,120,180].map(n=>{const q=plan(m[1],n);return '• '+yrs(q.n)+': '+q.n+' cuotas de '+cop(q.c)+' desde la entrega'});
-  const msg=['Hola, ya descargué mi cotización '+(st.cot||'')+' y quiero el estudio de financiación. 🏠','',
-   '*COTIZACIÓN · COLECCIÓN OASIS 2027*','Diseño Constructora Importaciones SAS','',
-   '*Cliente:* '+st.nombre,'*Celular:* '+st.tel,
-   '*Lote:* '+st.lote,'*Ubicación:* '+st.mun+', '+st.dep+(st.area?' · lote de '+st.area+' m²':''),'',
-   '*Proyecto:* '+tipoTxt()+' de '+m[0]+' m²','*Tiempo de obra:* '+(st.tipo==='e'?'según diseño':OB+' (según trámites)'),'*Diseño:* al gusto del cliente','',
-   '*Valor de la casa:* '+cop(m[1]),'*Aporte sin intereses, por avance de obra ('+(100-Math.round(pf(m[1])*100))+' %):* '+cop(p.ap)+' — '+st.aporte,'*Financiamos nosotros ('+Math.round(pf(m[1])*100)+' %):* '+cop(p.fin),'',
-   '*Mientras se construye:* sin cuotas ni intereses; el crédito empieza con la entrega','',
-   '*Cuotas completas desde la entrega, al 0,65 % mensual:*'].concat(pl,['*Plan elegido:* '+p.n+' cuotas de '+cop(p.c)+' desde la entrega','',
-   '🎁 *Subsidio de bienvenida:* $20.000.000 abonados a los intereses de tu crédito, descontados mes a mes desde tu primera cuota.','',
-   (st.tipo==='e'?'':'*De contado, sin financiación (10 % de descuento):* '+cop(m[1]*.9)),'',
-   '*Contactarme:* '+st.hora,'',
-   '📄 *Portafolio completo (PDF):*',PORTA,'',
-   'Valores aproximados en pesos colombianos; la propuesta final la confirma la constructora.']).join('\n');
+  const msg=['Hola ingeniero Diego, soy '+st.nombre+'.','Hice mi cotización '+(st.cot||'')+' en el simulador:','',
+   '- '+tipoTxt()+' de '+m[0]+' m² en '+st.mun+', '+st.dep,
+   '- Valor: '+cop(m[1])+', financiado el '+Math.round(pf(m[1])*100)+' % a '+yrs(p.n),
+   '- Cuota: '+cop(p.c)+' al mes desde la entrega','',
+   'Quiero agendar una reunión para el estudio de financiación.'].join('\n');
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 };
 
