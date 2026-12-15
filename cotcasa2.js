@@ -305,7 +305,7 @@ ${LUGAR ? `<tr><td style="color:#45506c">Lote en</td><td>${LUGAR}</td></tr>` : '
       msg(`📲 Enviando tu cotización a tu WhatsApp… ${Math.round((i + 1) / pgs.length * 100)} %`);
       const cv = await w.html2canvas(pgs[i], { scale: 1, useCORS: true, backgroundColor: '#ffffff', logging: false, width: 1152, height: 648, windowWidth: 1152, windowHeight: 648, scrollX: 0, scrollY: 0 });
       if (i) doc.addPage([1152, 648], 'l');
-      const jp = cv.toDataURL('image/jpeg', .8); if (!i) POR = jp;
+      const jp = cv.toDataURL('image/jpeg', i ? .6 : .8); if (!i) POR = jp;
       doc.addImage(jp, 'JPEG', 0, 0, 1152, 648, undefined, 'FAST');
       cv.width = cv.height = 0;
     }
