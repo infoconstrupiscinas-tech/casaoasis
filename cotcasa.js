@@ -140,7 +140,7 @@ ${col('Tecnología y ahorro', ['Paneles solares incluidos, para pagar menos luz'
 <tr><td>Tu aporte (${APCT} %), sin intereses</td><td>${cop(AP)}</td></tr>
 <tr><td>Te financiamos (${PCT} %)</td><td><b>${cop(fi)}</b></td></tr></table>
 <div class="card dk" style="margin-top:16px;padding:14px 18px"><h3>Mientras construimos: $0 de cuota</h3><p style="font-size:14px">Durante los ${MO} meses de obra <b style="color:#c79a4b">no pagas cuotas ni intereses</b> sobre lo que te financiamos. Solo vas pagando tu aporte por avance de obra.</p></div>
-<div class="card" style="margin-top:10px;padding:10px 16px;border:2px solid #c79a4b"><p style="font-size:13.5px;line-height:1.4"><b style="color:#b0812f">🎁 Subsidio de bienvenida: $25.000.000</b> por registrarte con tu cédula en el simulador. Se abona a los intereses de tu crédito, descontado mes a mes desde tu primera cuota.</p></div></div>
+<div class="card" style="margin-top:10px;padding:10px 16px;border:2px solid #c79a4b"><p style="font-size:13.5px;line-height:1.4"><b style="color:#b0812f">🎁 Subsidio de bienvenida: $20.000.000</b> por registrarte con tu cédula en el simulador. Se abona a los intereses de tu crédito, descontado mes a mes desde tu primera cuota.</p></div></div>
 <div><h3 style="margin-bottom:6px">Desde la entrega (mes ${MO + 1}): tu cuota fija</h3>
 <table><tr><th>Plazo</th><th>Cuotas</th><th>Cuota mensual</th></tr>${prow}</table>
 <div class="card" style="margin-top:14px;padding:12px 16px"><p><b>Tasa fija del 0,65 % mensual</b> (≈ ${EA} efectivo anual), más baja que la de los bancos para vivienda No VIS.</p><p style="margin-top:6px">Tu aporte de ${cop(AP)} lo pagas así: 30 % del valor al firmar el contrato y el resto por avance de obra.</p></div></div>
