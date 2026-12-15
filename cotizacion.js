@@ -1,3 +1,6 @@
+/* Píxel de Meta - Simulador Oasis */
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+try{fbq('init','1426426882650486');fbq('track','PageView');}catch(e){}
 window.initCot=function(S){const {st,model,plan,cop,M2,OB,yrs,pf,save}=S;
 /* ===== Cotización PDF ===== */
 const IMG={};
@@ -100,6 +103,7 @@ async function cotPDF(){
   return fin(doc,fn,num,area,val,fp);
 }
 function fin(doc,fn,num,area,val,fp,por){
+  try{if(window.fbq&&st.fbLead!==num){st.fbLead=num;fbq('track','Lead',{content_name:'Cotizacion simulador',content_category:String(area||'')});}}catch(e){}
   if(window.WA_URL&&st.waCot!==num){try{const b64=doc.output('datauristring').split(',')[1];
    const res=[tipoLargo(),'Área: '+area+' m2','Valor: '+cop(val),'Financiación: '+fp+' % a '+(st.n/12)+' años','Lote: '+st.mun+', '+st.dep+' ('+(st.lote||'-')+')'].join('\n');
    fetch(window.WA_URL,{method:'POST',keepalive:false,body:JSON.stringify({tel:st.tel,nombre:st.nombre,cot:num,file:fn,pdf:b64,portada:(por||'').split(',')[1]||'',resumen:res})}).then(r=>r.json()).then(j=>{if(j&&j.ok){st.waCot=num;save()}}).catch(()=>{});
