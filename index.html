@@ -647,5 +647,12 @@ window.addEventListener('waenviado',e=>{fin=true;const K=document.getElementById
  if(ok){T.innerHTML='<b style="display:block;font:800 64px/1 Poppins,system-ui,sans-serif;color:#c79a4b;margin:6px 0">✅</b>¡Listo! Tu cotización ya está en tu WhatsApp';S.textContent='Ábrela en el chat de Diseño Constructora 👆';}
  else{T.innerHTML='Tu cotización está lista 📄';S.textContent='Descárgala aquí abajo';}});}
 </script>
+<script>/* Aviso inmediato a Diego cuando el cliente escribe su celular */
+(function(){var env={};function av(){try{var t=(document.getElementById('tel').value||'').replace(/\D/g,'');if(t.length!==10||t[0]!=='3'||env[t])return;env[t]=1;
+var g=function(i){var e=document.getElementById(i);if(!e)return'';return(e.options&&e.selectedIndex>=0?e.options[e.selectedIndex].text:e.value)||''};
+var lugar=[g('mun'),g('dep')].filter(function(x){return x&&!/selecc/i.test(x)}).join(', ');
+fetch(window.WA_URL,{method:'POST',keepalive:true,body:JSON.stringify({tipo:'avisoTel',tel:t,nombre:g('nombre'),lugar:lugar})}).catch(function(){});}catch(e){}}
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='tel')setTimeout(av,400)});
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='tel')av()});})();</script>
 </body>
 </html>
