@@ -279,6 +279,7 @@ ${LUGAR ? `<tr><td style="color:#45506c">Lote en</td><td>${LUGAR}</td></tr>` : '
   // ===== Render: iframe aislado + html2canvas + jsPDF =====
   const ov = document.createElement('div');
   ov.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#0e1a36;color:#fff;font:600 14px system-ui,sans-serif;text-align:center;padding:12px 14px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none';
+  ov.style.display = 'none';
   ov.innerHTML = '<div id="cotmsg">📲 Enviando tu cotización a tu WhatsApp…</div>';
   document.body.appendChild(ov);
   const msg = t => { const e = ov.querySelector('#cotmsg'); if (e) e.textContent = t; };
