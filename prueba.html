@@ -232,8 +232,8 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script>window.WA_URL="https://script.google.com/macros/s/AKfycbwxCPpiGDZdwFpPsO1purE5i3RqOsjUFMXuZuNbVd8fjncFjaG4uU6riA86EJWA0Pf50A/exec";</script>
 <script src="cotizacion.js"></script>
-<script src="cotcasa.js"></script>
-</head>
+<script src="cotcasa2.js"></script>
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;700&display=swap" media="print" onload="this.media='all'"><link rel="preload" as="image" href="cot/portada_nueva_g.jpg"><link rel="preload" as="image" href="cot/r_aerea.jpg"><link rel="preload" as="image" href="cot/r_fachada.jpg"><link rel="preload" as="image" href="cot/r_piscina.jpg"><link rel="preload" as="image" href="cot/r_bbq.jpg"><link rel="preload" as="image" href="cot/r_cocina.jpg"><link rel="preload" as="image" href="cot/r_sala.jpg"><link rel="preload" as="image" href="cot/r_alcoba.jpg"><link rel="preload" as="image" href="cot/r_habitacion.jpg"><link rel="preload" as="image" href="logo-icon.png"></head>
 <body>
 
 <section id="hero" aria-label="Bienvenida">
@@ -401,7 +401,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
         <div class="bono-amount">$20.000.000</div>
         <div class="bono-sub">Abonados a los intereses de tu crédito, descontados mes a mes desde tu primera cuota.</div>
       </div>
-      <p class="hint">Tu cotización detallada ya se descargó y en unos segundos te llega también a tu WhatsApp. Si tienes preguntas, habla con el ingeniero.</p><button class="cta" id="redl" type="button" style="margin:6px 0 4px;background:#fff;color:var(--navy);border:1.5px solid var(--gold)">📄 Descargar de nuevo mi cotización</button>
+      <p class="hint">En unos segundos te llega tu cotización detallada a tu WhatsApp y se descarga en tu celular. Si tienes preguntas, habla con el ingeniero.</p><button class="cta" id="redl" type="button" style="margin:6px 0 4px;background:#fff;color:var(--navy);border:1.5px solid var(--gold)">📄 Descargar de nuevo mi cotización</button>
       <div class="next">
         <div><i>1</i><span>Un asesor revisa tu proyecto y te escribe por WhatsApp.</span></div>
         <div><i>2</i><span>Te pedimos el certificado de tradición del lote (no mayor a 30 días).</span></div>
@@ -614,7 +614,7 @@ nx.addEventListener('click',()=>{
   }
   if(cur===LAST){
     nx.disabled=true;nx.innerHTML='<span>Preparando tu PDF…</span>';
-    let dn=false;const fin2=()=>{if(dn)return;dn=true;show(LAST+1,1)};setTimeout(fin2,15000);try{Promise.resolve(cotPDF()).then(fin2).catch(fin2)}catch(e){fin2()}
+    show(LAST+1,1);setTimeout(()=>{try{Promise.resolve(cotPDF()).catch(()=>{})}catch(e){}},300);
     return;
   }
   if(cur>LAST){
