@@ -106,7 +106,7 @@ function fin(doc,fn,num,area,val,fp,por){
   try{if(window.fbq&&st.fbLead!==num){st.fbLead=num;fbq('track','Lead',{content_name:'Cotizacion simulador',content_category:String(area||'')});}}catch(e){}
   if(window.WA_URL&&st.waCot!==num){try{const b64=doc.output('datauristring').split(',')[1];
    const res=[tipoLargo(),'Área: '+area+' m2','Valor: '+cop(val),'Financiación: '+fp+' % a '+(st.n/12)+' años','Lote: '+st.mun+', '+st.dep+' ('+(st.lote||'-')+')'].join('\n');
-   fetch(window.WA_URL,{method:'POST',keepalive:false,body:JSON.stringify({tel:st.tel,nombre:st.nombre,cot:num,file:fn,pdf:b64,portada:(por||'').split(',')[1]||'',resumen:res})}).then(r=>r.json()).then(j=>{if(j&&j.ok){st.waCot=num;save()}}).catch(()=>{});
+   fetch(window.WA_URL,{method:'POST',keepalive:false,body:JSON.stringify({tel:st.tel,nombre:st.nombre,cot:num,file:fn,pdf:b64,portada:(por||'').split(',')[1]||'',resumen:res})}).then(r=>r.json()).then(j=>{if(j&&j.ok){st.waCot=num;save()}try{window.dispatchEvent(new CustomEvent('waenviado',{detail:{ok:!!(j&&j.ok)}}))}catch(e){}}).catch(()=>{try{window.dispatchEvent(new CustomEvent('waenviado',{detail:{ok:false}}))}catch(e){}});
   }catch(e){}}
   window._cot={doc,fn};try{window.dispatchEvent(new Event('cotlista'))}catch(e){}
   if(window._dlNow){try{doc.save(fn)}catch(e){}}
