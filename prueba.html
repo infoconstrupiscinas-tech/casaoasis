@@ -231,7 +231,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
 </style>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script>window.WA_URL="https://script.google.com/macros/s/AKfycbwxCPpiGDZdwFpPsO1purE5i3RqOsjUFMXuZuNbVd8fjncFjaG4uU6riA86EJWA0Pf50A/exec";</script>
-<script src="cotizacion.js"></script>
+<script src="cotizacion2.js"></script>
 <script src="cotcasa2.js"></script>
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;700&display=swap" media="print" onload="this.media='all'"><link rel="preload" as="image" href="cot/portada_nueva_g.jpg"><link rel="preload" as="image" href="cot/r_aerea.jpg"><link rel="preload" as="image" href="cot/r_fachada.jpg"><link rel="preload" as="image" href="cot/r_piscina.jpg"><link rel="preload" as="image" href="cot/r_bbq.jpg"><link rel="preload" as="image" href="cot/r_cocina.jpg"><link rel="preload" as="image" href="cot/r_sala.jpg"><link rel="preload" as="image" href="cot/r_alcoba.jpg"><link rel="preload" as="image" href="cot/r_habitacion.jpg"><link rel="preload" as="image" href="logo-icon.png"></head>
 <body>
@@ -401,7 +401,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
         <div class="bono-amount">$20.000.000</div>
         <div class="bono-sub">Abonados a los intereses de tu crédito, descontados mes a mes desde tu primera cuota.</div>
       </div>
-      <p class="hint">En unos segundos te llega tu cotización detallada a tu WhatsApp y se descarga en tu celular. Si tienes preguntas, habla con el ingeniero.</p><button class="cta" id="redl" type="button" style="margin:6px 0 4px;background:#fff;color:var(--navy);border:1.5px solid var(--gold)">📄 Descargar de nuevo mi cotización</button>
+      <p class="hint">En unos segundos te llega tu cotización detallada a tu WhatsApp. Cuando esté lista, tócala abajo para descargarla. Si tienes preguntas, habla con el ingeniero.</p><button class="cta" id="redl" type="button" style="margin:6px 0 4px;background:#fff;color:var(--navy);border:1.5px solid var(--gold)">📄 Descargar de nuevo mi cotización</button>
       <div class="next">
         <div><i>1</i><span>Un asesor revisa tu proyecto y te escribe por WhatsApp.</span></div>
         <div><i>2</i><span>Te pedimos el certificado de tradición del lote (no mayor a 30 días).</span></div>
@@ -624,7 +624,9 @@ nx.addEventListener('click',()=>{
   }
   go(1);
 });
-document.getElementById('redl').addEventListener('click',()=>cotPDF());
+(function(){const b=document.getElementById('redl');b.disabled=true;b.innerHTML='⏳ Preparando tu cotización…';
+window.addEventListener('cotlista',()=>{b.disabled=false;b.style.background='var(--gold,#c79a4b)';b.style.color='#fff';b.innerHTML='📄 Descargar mi cotización';});
+b.addEventListener('click',()=>{if(window._cot){try{window._cot.doc.save(window._cot.fn)}catch(e){}}else{window._dlNow=true}});})();
 upd();
 initCot({st,model,plan,cop,M2,OB,yrs,pf,save});
 }
