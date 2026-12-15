@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abriendo WhatsApp…</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b2545;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}a{display:inline-block;margin-top:18px;background:#25d366;color:#fff;padding:14px 22px;border-radius:30px;text-decoration:none;font-weight:700}</style></head>
+<body><div><div>Abriendo el chat del cliente…</div><a id="b" href="#">Abrir WhatsApp</a></div>
+<script>var q=new URLSearchParams(location.search),t=(q.get('t')||'').replace(/\D/g,''),n=(q.get('n')||'').split(' ')[0],c=q.get('c')||'';
+var m='Hola '+n+' 👋, le saluda el Ing. Diego Parra, de Diseño Constructora Importaciones. ';
+if(c)m+='Gracias por cotizar su casa en nuestro simulador.\n\n📄 Aquí está su cotización:\nhttps://drive.google.com/file/d/'+c+'/view\n\n🏡 Y nuestro portafolio Colección Oasis 2027:\nhttps://infoconstrupiscinas-tech.github.io/casaoasis/portafolio.html';
+else m+='Vi que le interesa construir su casa en su propio lote.\n\n🏡 Nuestro portafolio Colección Oasis 2027:\nhttps://infoconstrupiscinas-tech.github.io/casaoasis/portafolio.html\n\n🧮 Diseñe su casa y vea su cuota en 1 minuto:\nhttps://infoconstrupiscinas-tech.github.io/casaoasis/';
+m+='\n\n¿En qué ciudad o municipio está su lote? Así le preparo la propuesta.';
+var u='https://wa.me/'+t+'?text='+encodeURIComponent(m);document.getElementById('b').href=u;if(t)location.replace(u);</script></body></html>
