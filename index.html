@@ -231,9 +231,9 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
 </style>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script>window.WA_URL="https://script.google.com/macros/s/AKfycbwxCPpiGDZdwFpPsO1purE5i3RqOsjUFMXuZuNbVd8fjncFjaG4uU6riA86EJWA0Pf50A/exec";</script>
-<script src="cotizacion.js"></script>
-<script src="cotcasa.js"></script>
-</head>
+<script src="cotizacion2.js"></script>
+<script src="cotcasa2.js"></script>
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;700&display=swap" media="print" onload="this.media='all'"><link rel="preload" as="image" href="cot/portada_nueva_g.jpg"><link rel="preload" as="image" href="cot/r_aerea.jpg"><link rel="preload" as="image" href="cot/r_fachada.jpg"><link rel="preload" as="image" href="cot/r_piscina.jpg"><link rel="preload" as="image" href="cot/r_bbq.jpg"><link rel="preload" as="image" href="cot/r_cocina.jpg"><link rel="preload" as="image" href="cot/r_sala.jpg"><link rel="preload" as="image" href="cot/r_alcoba.jpg"><link rel="preload" as="image" href="cot/r_habitacion.jpg"><link rel="preload" as="image" href="logo-icon.png"></head>
 <body>
 
 <section id="hero" aria-label="Bienvenida">
@@ -359,9 +359,9 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
       <h2>¿A quién le enviamos el estudio?</h2>
       <p class="hint">Un asesor te escribe por WhatsApp. Sin llamadas a deshoras.</p>
       <label class="fld"><span>Nombre completo</span><input id="nombre" autocomplete="name" placeholder="Tu nombre" maxlength="60"></label>
-      <label class="fld"><span>Número de cédula</span><input id="cedula" inputmode="numeric" autocomplete="off" placeholder="Ej: 1012345678" maxlength="12"></label>
+      <label class="fld" style="display:none"><span>Número de cédula</span><input id="cedula" inputmode="numeric" autocomplete="off" placeholder="Ej: 1012345678" maxlength="12"></label>
       <label class="fld"><span>Celular (WhatsApp)</span><span class="ph"><span class="cc">+57</span><input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="300 000 0000" maxlength="12"></span></label>
-      <div class="fld"><span>¿Cuándo te contactamos?</span>
+      <div class="fld" style="display:none"><span>¿Cuándo te contactamos?</span>
         <div class="pills" id="hora"><button type="button" class="pill sel" data-v="Mañana">Mañana</button><button type="button" class="pill" data-v="Tarde">Tarde</button><button type="button" class="pill" data-v="Solo por WhatsApp">Solo WhatsApp</button></div>
       </div>
       <label class="consent" id="cbox"><input type="checkbox" id="ok"><span>Autorizo a Diseño Constructora Importaciones SAS a tratar mis datos para contactarme sobre este proyecto, según su <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> (Ley 1581 de 2012).</span></label>
@@ -395,13 +395,19 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
     <section class="step" data-name="Enviado" id="thanks">
       <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="m9 15 2 2 4-4"/></svg></div>
       <h2>¡Gracias, <span id="tn"></span>!</h2>
-      <div class="bono-card" id="bonoCard">
+      <div class="bono-card" id="bonoCard" style="display:none">
         <div class="bono-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#c79a4b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8.5" width="18" height="12" rx="1.3"/><path d="M3 12.5h18M12 8.5v12"/><path d="M12 8.5c-1.6-3.3-5.4-4.3-5.4-.6 0 .9.8 1.6 1.7 1.6M12 8.5c1.6-3.3 5.4-4.3 5.4-.6 0 .9-.8 1.6-1.7 1.6"/></svg></div>
         <div class="bono-label">Subsidio de bienvenida</div>
         <div class="bono-amount">$20.000.000</div>
         <div class="bono-sub">Abonados a los intereses de tu crédito, descontados mes a mes desde tu primera cuota.</div>
       </div>
-      <p class="hint">Tu cotización detallada ya se descargó y en unos segundos te llega también a tu WhatsApp. Si tienes preguntas, habla con el ingeniero.</p><button class="cta" id="redl" type="button" style="margin:6px 0 4px;background:#fff;color:var(--navy);border:1.5px solid var(--gold)">📄 Descargar de nuevo mi cotización</button>
+      <div id="conteo" style="background:#0e1a36;color:#fff;border-radius:18px;padding:18px 14px;margin:10px 0 12px;box-shadow:0 10px 28px rgba(14,26,54,.25)">
+        <div id="cTit" style="font:700 19px/1.3 Poppins,system-ui,sans-serif">Espera <b id="cNum" style="display:block;font:800 88px/1 Poppins,system-ui,sans-serif;color:#c79a4b;margin:8px 0">100</b>segundos y te enviamos tu cotización a tu WhatsApp 📲</div>
+        <div style="height:10px;background:rgba(255,255,255,.15);border-radius:9px;margin-top:14px;overflow:hidden"><div id="cBar" style="height:100%;width:0;background:#c79a4b;border-radius:9px;transition:width .3s"></div></div>
+        <div id="cBono" style="display:none;margin-top:14px;background:linear-gradient(135deg,#c79a4b,#e8c98a);color:#0e1a36;border-radius:14px;padding:12px 10px;font:700 16px/1.35 Poppins,system-ui,sans-serif">🎉 ¡Felicitaciones! Acabas de ganar<b style="display:block;font:800 30px/1.15 Poppins,system-ui,sans-serif;margin:4px 0">$25.000.000</b>de subsidio de la constructora</div>
+        <div id="cSub" style="font:500 14px system-ui,sans-serif;opacity:.85;margin-top:10px">No cierres esta página 🙏</div>
+      </div>
+      <p class="hint">Cuando esté lista, también la puedes descargar aquí abajo. Si tienes preguntas, habla con el ingeniero.</p><button class="cta" id="redl" type="button" style="margin:6px 0 4px;background:#fff;color:var(--navy);border:1.5px solid var(--gold)">📄 Descargar de nuevo mi cotización</button>
       <div class="next">
         <div><i>1</i><span>Un asesor revisa tu proyecto y te escribe por WhatsApp.</span></div>
         <div><i>2</i><span>Te pedimos el certificado de tradición del lote (no mayor a 30 días).</span></div>
@@ -436,8 +442,8 @@ const cuota=(m,n)=>m*.0065/(1-Math.pow(1.0065,-n));
 const yrs=n=>{const a=Math.floor(n/12),b=n%12;return (a?a+(a>1?' años':' año'):'')+(a&&b?' y ':'')+(b?b+(b>1?' meses':' mes'):'')};
 const plan=(v,n)=>{const f=v*pf(v);let c=cuota(f,n);return{n,c,fin:f,ap:v-f}};
 
-const st={pct:60,lote:'',tipo:'',mi:-1,n:180,aporte:'',dep:'',mun:'',area:'',nombre:'',cedula:'',tel:'',hora:'Mañana',ok:false};
-try{Object.assign(st,JSON.parse(localStorage.getItem('oasis3')||'{}'))}catch(e){}
+const st={pct:60,lote:'',tipo:'',mi:-1,n:180,aporte:'Lo revisa con el asesor',dep:'',mun:'',area:'',nombre:'',cedula:'',tel:'',hora:'Mañana',ok:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem('oasis3')||'{}'))}catch(e){}st.aporte='Lo revisa con el asesor';
 if(![60,120,180].includes(st.n))st.n=180;if(!['c1','c2','e'].includes(st.tipo)){st.tipo='';st.mi=-1}st.cot='';if(st.pct!==50)st.pct=60;
 const save=()=>{['e6','e7'].forEach(k=>{const e=document.getElementById(k);if(e)e.textContent=''});try{localStorage.setItem('oasis3',JSON.stringify(st))}catch(e){}};
 
@@ -546,19 +552,11 @@ const summary=()=>{
 const waUrl=()=>{
   const m=model(),p=plan(m[1],st.n),interes=p.fin*.0065;
   const pl=[60,120,180].map(n=>{const q=plan(m[1],n);return '• '+yrs(q.n)+': '+q.n+' cuotas de '+cop(q.c)+' desde la entrega'});
-  const msg=['Hola, ya descargué mi cotización '+(st.cot||'')+' y quiero el estudio de financiación. 🏡','',
-   '*COTIZACIÓN · COLECCIÓN OASIS 2027*','Diseño Constructora Importaciones SAS','',
-   '*Cliente:* '+st.nombre,'*Cédula:* '+st.cedula,'*Celular:* '+st.tel,
-   '*Lote:* '+st.lote,'*Ubicación:* '+st.mun+', '+st.dep+(st.area?' · lote de '+st.area+' m²':''),'',
-   '*Proyecto:* '+tipoTxt()+' de '+m[0]+' m²','*Tiempo de obra:* '+(st.tipo==='e'?'según diseño':OB+' (según trámites)'),'*Diseño:* al gusto del cliente','',
-   '*Valor de la casa:* '+cop(m[1]),'*Aporte sin intereses, por avance de obra ('+(100-Math.round(pf(m[1])*100))+' %):* '+cop(p.ap)+' — '+st.aporte,'*Financiamos nosotros ('+Math.round(pf(m[1])*100)+' %):* '+cop(p.fin),'',
-   '*Mientras se construye:* sin cuotas ni intereses; el crédito empieza con la entrega','',
-   '*Cuotas completas desde la entrega, al 0,65 % mensual:*'].concat(pl,['*Plan elegido:* '+p.n+' cuotas de '+cop(p.c)+' desde la entrega','',
-   '🎁 *Subsidio de bienvenida:* $20.000.000 abonados a los intereses de tu crédito, descontados mes a mes desde tu primera cuota.','',
-   (st.tipo==='e'?'':'*De contado, sin financiación (10 % de descuento):* '+cop(m[1]*.9)),'',
-   '*Contactarme:* '+st.hora,'',
-   '📄 *Portafolio completo (PDF):*',PORTA,'',
-   'Valores aproximados en pesos colombianos; la propuesta final la confirma la constructora.']).join('\n');
+  const msg=['Hola ingeniero Diego, soy '+st.nombre+'.','Hice mi cotización '+(st.cot||'')+' en el simulador:','',
+   '- '+tipoTxt()+' de '+m[0]+' m² en '+st.mun+', '+st.dep,
+   '- Valor: '+cop(m[1])+', financiado el '+Math.round(pf(m[1])*100)+' % a '+yrs(p.n),
+   '- Cuota: '+cop(p.c)+' al mes desde la entrega','',
+   'Quiero agendar una reunión para el estudio de financiación.'].join('\n');
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 };
 
@@ -570,7 +568,7 @@ const valid=i=>{
   if(i===3)return true;
   if(i===4)return!!st.aporte;
   if(i===5)return!!(st.dep&&st.mun);
-  if(i===6)return st.nombre.length>=3&&(st.cedula||'').length>=6&&telOk()&&st.ok;
+  if(i===6)return st.nombre.length>=3&&telOk()&&st.ok;
   return true;
 };
 const WAICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>';
@@ -580,15 +578,15 @@ const upd=()=>{
   nx.disabled=cur!==6&&!valid(cur);
   nx.classList.toggle('wa',cur>LAST);
   if(cur===LAST){nx.innerHTML='<span>📄 Recibir mi cotización (PDF + WhatsApp)</span>'}else if(cur>LAST){nx.innerHTML=WAICON+'<span>Hablar con el ingeniero</span>'}
-  else nx.innerHTML='<span>'+(cur===6?'Ver mi proyecto':cur===3?'Me gusta esta cuota':'Continuar')+'</span>'+ARROW;
+  else nx.innerHTML='<span>'+(cur===6?'Recibir mi cotización':cur===3?'Me gusta esta cuota':'Continuar')+'</span>'+ARROW;
 };
 const show=(i,dir)=>{
   steps.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('back',k===i&&dir<0)});
   cur=i;
-  const total=7,shownN=Math.min(i+1,total);
+  const total=6,shownN=Math.min(i<4?i+1:i,total);
   $('pname').textContent=steps[i].dataset.name;
   $('pnum').textContent=i>=LAST?'¡Listo!':shownN+' de '+total;
-  $('fill').style.width=(i>=LAST?100:(i/total*100+4))+'%';
+  $('fill').style.width=(i>=LAST?100:((i<4?i:i-1)/total*100+4))+'%';
   $('back').disabled=i===0||i>LAST;
   if(i===2)drawModels();
   if(i===3){shown=0;calc()}
@@ -596,7 +594,7 @@ const show=(i,dir)=>{
   if(i>LAST)$('tn').textContent=st.nombre.split(' ')[0]||'';
   upd();window.scrollTo({top:0,behavior:'smooth'});
 };
-const go=d=>{const t=cur+d;if(t<0||t>=steps.length)return;show(t,d)};
+const go=d=>{let t=cur+d;if(t===4)t+=d;if(t<0||t>=steps.length)return;show(t,d)};
 $('back').addEventListener('click',()=>go(-1));
 const burst=()=>{const b=document.createElement('div');b.className='burst';document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add('on'));setTimeout(()=>b.remove(),1200)};
 const sparkle=()=>{burst();const box=$('sparks'),c=['#d6a854','#f1d9a3','#ffffff'];for(let i=0;i<34;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'vw';e.style.background=c[i%c.length];e.style.animationDuration=(2.6+Math.random()*2)+'s';e.style.animationDelay=Math.random()*.6+'s';box.appendChild(e)}setTimeout(()=>{box.innerHTML=''},5200)};
@@ -606,15 +604,15 @@ nx.addEventListener('click',()=>{
   if(cur===6){
     const errs=[];
     if(st.nombre.length<3){nombre.classList.add('bad');errs.push('tu nombre')}
-    if((st.cedula||'').length<6){cedula.classList.add('bad');errs.push('tu número de cédula')}
     if(!telOk()){tel.classList.add('bad');errs.push('un celular de 10 dígitos que empiece por 3')}
     if(!st.ok){$('cbox').classList.add('bad');errs.push('la autorización de datos')}
     if(errs.length){$('e7').textContent='Falta '+errs.join(', ')+'.';return}
     $('e7').textContent='';
+    summary();cur=LAST;
   }
   if(cur===LAST){
     nx.disabled=true;nx.innerHTML='<span>Preparando tu PDF…</span>';
-    cotPDF().then(()=>{show(LAST+1,1);sparkle()}).catch(e=>{nx.disabled=false;upd();alert('No pudimos generar el PDF. Intenta de nuevo.')});
+    show(LAST+1,1);try{iniConteo()}catch(e){};setTimeout(()=>{try{Promise.resolve(cotPDF()).catch(()=>{})}catch(e){}},300);
     return;
   }
   if(cur>LAST){
@@ -624,7 +622,9 @@ nx.addEventListener('click',()=>{
   }
   go(1);
 });
-document.getElementById('redl').addEventListener('click',()=>cotPDF());
+(function(){const b=document.getElementById('redl');b.disabled=true;b.innerHTML='⏳ Preparando tu cotización…';
+window.addEventListener('cotlista',()=>{b.disabled=false;b.style.background='var(--gold,#c79a4b)';b.style.color='#fff';b.innerHTML='📄 Descargar mi cotización';});
+b.addEventListener('click',()=>{if(window._cot){try{window._cot.doc.save(window._cot.fn)}catch(e){}}else{window._dlNow=true}});})();
 upd();
 initCot({st,model,plan,cop,M2,OB,yrs,pf,save});
 }
@@ -640,5 +640,12 @@ cap.addEventListener('click',function(e){e.stopPropagation();cap.remove();on()})
 try{v.muted=false;var p0=v.play();if(p0&&p0.catch)p0.catch(function(){v.muted=true;v.play();lbl();showCap()})}catch(e){v.muted=true;showCap()}
 lbl();
 var first=function(e){if(e&&e.target&&(b.contains(e.target)||cap.contains(e.target)))return;if(cap.parentNode)cap.remove();['pointerdown','touchstart','keydown','click'].forEach(function(t){document.removeEventListener(t,first,true)});var h0=document.getElementById('hero');if(v.muted&&!(h0&&h0.classList.contains('out')))on()};
-['pointerdown','touchstart','keydown','click'].forEach(function(t){document.addEventListener(t,first,true)});var h=document.getElementById('hero');new MutationObserver(function(){if(h.classList.contains('out')){v.muted=true;v.pause()}}).observe(h,{attributes:true,attributeFilter:['class']})})();</script></body>
+['pointerdown','touchstart','keydown','click'].forEach(function(t){document.addEventListener(t,first,true)});var h=document.getElementById('hero');new MutationObserver(function(){if(h.classList.contains('out')){v.muted=true;v.pause()}}).observe(h,{attributes:true,attributeFilter:['class']})})();</script><script>
+function iniConteo(){const N=document.getElementById('cNum'),B=document.getElementById('cBar'),T=document.getElementById('cTit'),S=document.getElementById('cSub');if(!N||window._cIni)return;window._cIni=1;let n=100,fin=false;
+const tick=()=>{if(fin)return;if(n>3)n--;N.textContent=n;B.style.width=(100-n)+'%';setTimeout(tick,n>10?330:1500)};setTimeout(tick,330);
+window.addEventListener('waenviado',e=>{fin=true;const K=document.getElementById('cBono');if(K){K.style.display='block';K.animate&&K.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.08)',opacity:1},{transform:'scale(1)'}],{duration:700});}const ok=e.detail&&e.detail.ok;B.style.width='100%';
+ if(ok){T.innerHTML='<b style="display:block;font:800 64px/1 Poppins,system-ui,sans-serif;color:#c79a4b;margin:6px 0">✅</b>¡Listo! Tu cotización ya está en tu WhatsApp';S.textContent='Ábrela en el chat de Diseño Constructora 👆';}
+ else{T.innerHTML='Tu cotización está lista 📄';S.textContent='Descárgala aquí abajo';}});}
+</script>
+</body>
 </html>
