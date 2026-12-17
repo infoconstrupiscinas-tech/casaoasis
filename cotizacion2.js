@@ -62,16 +62,15 @@ async function cotPDF(){
   newPage('Así financias tu proyecto');
   const bx=(x,w,lab,v,dark)=>{doc.setFillColor(...(dark?NV:LT));doc.roundedRect(x,y,w,22,2.5,2.5,'F');font(7.6,'bold',dark?GD:GR);T(lab,x+4,y+7);font(13,'bold',dark?[255,255,255]:NV);T(v,x+4,y+16)};
   const w3=(CW-8)/3;bx(L,w3,'VALOR DEL PROYECTO',cop(val));bx(L+w3+4,w3,'TU APORTE ('+ap+' %)',cop(p.ap));bx(L+2*(w3+4),w3,'FINANCIAMOS ('+fp+' %)',cop(p.fin),1);y+=31;
-  h2('1. Tu aporte, sin intereses');
-  const anti=val*.30,resto=p.ap-anti;
-  para('Tu aporte del '+ap+' % no tiene intereses. Lo pagas así: un anticipo al firmar el contrato y el resto por avance de obra.');
-  rows([['Anticipo al firmar el contrato (30 % del valor)',cop(anti)],['Al terminar cimentación',cop(resto*.25)],['Al terminar estructura',cop(resto*.25)],['Al terminar cubierta',cop(resto*.25)],['Al iniciar acabados',cop(resto*.25)],['Total de tu aporte',cop(p.ap),'b']]);
+  h2('1. Tu aporte del 50 %, sin intereses');
+  para('Tu aporte no tiene intereses. Lo pagas en 3, 4 o 5 pagos mensuales iguales desde la firma del contrato (tú escoges).');
+  rows([['En 3 meses: 3 pagos de',cop(p.ap/3)],['En 4 meses: 4 pagos de',cop(p.ap/4)],['En 5 meses: 5 pagos de',cop(p.ap/5)],['Total de tu aporte',cop(p.ap),'b']]);
   h2('2. Mientras construimos: $0 al mes');
   para('Durante la obra no pagas cuotas ni intereses sobre lo que financiamos. El crédito empieza cuando te entregamos las llaves.');
-  h2('3. Desde la entrega: cuotas fijas al 0,65 % mensual');
+  h2('3. Desde la entrega: cuota fija a 5 o 10 años al 0,353 % mensual');
   const tY=y;doc.setFillColor(...NV);doc.rect(L,y-5,CW,8,'F');font(8.5,'bold',[255,255,255]);['Plazo','Cuotas','Cuota mensual','Total a pagar','Intereses'].forEach((h,i)=>T(h,L+3+i*34.8,y));y+=8;
-  [60,120,180].forEach((n,i)=>{const q=plan(val,n),sel=n===st.n;if(sel){doc.setFillColor(255,244,216);doc.rect(L,y-5,CW,8,'F')}else if(i%2===0){doc.setFillColor(...LT);doc.rect(L,y-5,CW,8,'F')}font(9,sel?'bold':'normal',NV);[yrs(n)+(sel?'  (elegido)':''),String(n),cop(q.c),cop(q.c*n),cop(q.c*n-q.fin)].forEach((v,k)=>T(v,L+3+k*34.8,y));y+=8});
-  y+=3;font(8.3,'normal',GR);T(doc.splitTextToSize('Tasa de 0,65 % mensual (aprox. 8,08 % efectivo anual), cuota fija de capital más interés. Plazo máximo: 15 años. Financiamos el '+fp+' % del valor del proyecto. Valores sujetos al estudio del cliente.',CW),L,y);y+=12;
+  [60,120].forEach((n,i)=>{const q=plan(val,n),sel=n===st.n;if(sel){doc.setFillColor(255,244,216);doc.rect(L,y-5,CW,8,'F')}else if(i%2===0){doc.setFillColor(...LT);doc.rect(L,y-5,CW,8,'F')}font(9,sel?'bold':'normal',NV);[yrs(n)+(sel?'  (elegido)':''),String(n),cop(q.c),cop(q.c*n),cop(q.c*n-q.fin)].forEach((v,k)=>T(v,L+3+k*34.8,y));y+=8});
+  y+=3;font(8.3,'normal',GR);T(doc.splitTextToSize('Tasa de 0,353 % mensual (aprox. 4,32 % efectivo anual), 60 o 120 cuotas fijas de capital más interés. Financiamos el 50 % del valor del proyecto. Valores sujetos al estudio del cliente.',CW),L,y);y+=12;
   doc.setFillColor(...NV);doc.roundedRect(L,y,CW,20,2.5,2.5,'F');font(8,'bold',GD);T('TU PLAN ELEGIDO',L+5,y+7);font(15,'bold',[255,255,255]);T(p.n+' cuotas de '+cop(p.c),L+5,y+15.5);font(8.5,'normal',[214,190,140]);T('desde la entrega · '+yrs(p.n),R-5,y+15.5,{align:'right'});y+=28;
   if(!isE()){font(9,'normal',[45,50,62]);T('¿Prefieres pagar de contado? Tienes 10 % de descuento: '+cop(val*.9)+'.',L,y);y+=6}
 
@@ -85,14 +84,14 @@ async function cotPDF(){
   ph.forEach((r,i)=>{if(i%2===0){doc.setFillColor(...LT);doc.rect(L,y,CW,7,'F')}font(8.6,'normal',[40,44,56]);T(r[0],L+2,y+4.8);doc.setFillColor(...(i===ph.length-1?NV:GD));doc.roundedRect(gx+r[1]*mw,y+1.6,(r[2]-r[1])*mw,3.8,1,1,'F');y+=7});
   y+=3;font(8,'italic',GR);T(doc.splitTextToSize('Tiempos estimados. El cronograma definitivo se entrega con el diseño aprobado y la licencia. '+(isE()?'En edificios el tiempo depende del número de pisos.':'En el contrato el plazo de entrega es de '+OB+'.'),CW),L,y);y+=12;
   h2('Cómo contratar, paso a paso');
-  [['Estudio del proyecto','Revisamos tu lote y tu capacidad de pago. Nos envías el certificado de tradición (no mayor a 30 días).'],['Diseño a tu gusto','Ajustamos el diseño arquitectónico y te entregamos la propuesta final con planos.'],['Firma y garantía','Firmas el contrato, pagas el anticipo y se constituye la garantía (fiducia en garantía, la más recomendada, o hipoteca).'],['Licencia y obra','Tramitamos la licencia y construimos. Te enviamos el avance de la obra.'],['Entrega','Recibes las llaves y empiezas a pagar tus cuotas fijas.']].forEach((s,i)=>{doc.setFillColor(...GD);doc.circle(L+4,y-1.3,3.6,'F');font(9,'bold',NV);T(String(i+1),L+4,y,{align:'center'});font(9.5,'bold',NV);T(s[0],L+11,y);font(8.8,'normal',[45,50,62]);const ls=doc.splitTextToSize(s[1],CW-11);T(ls,L+11,y+4.6);y+=6+ls.length*3.8});
+  [['Estudio del proyecto','Revisamos tu lote y la garantía. Nos envías el certificado de tradición (no mayor a 30 días).'],['Diseño a tu gusto','Ajustamos el diseño arquitectónico y te entregamos la propuesta final con planos.'],['Firma y garantía','Firmas el contrato, empiezas los pagos de tu aporte y se constituye la garantía (fiducia en garantía, la más recomendada, o hipoteca).'],['Licencia y obra','Tramitamos la licencia y construimos. Te enviamos el avance de la obra.'],['Entrega','Recibes las llaves y empiezas a pagar tus cuotas fijas.']].forEach((s,i)=>{doc.setFillColor(...GD);doc.circle(L+4,y-1.3,3.6,'F');font(9,'bold',NV);T(String(i+1),L+4,y,{align:'center'});font(9.5,'bold',NV);T(s[0],L+11,y);font(8.8,'normal',[45,50,62]);const ls=doc.splitTextToSize(s[1],CW-11);T(ls,L+11,y+4.6);y+=6+ls.length*3.8});
   y+=2;h2('Garantías y seguridad');
-  bul(['Fiducia en garantía con Alianza Fiduciaria (recomendada) o hipoteca sobre el lote o sobre otra propiedad del cliente cuyo avalúo cubra el monto financiado.','Pólizas de buen manejo del anticipo y de cumplimiento, con aseguradoras reconocidas.','Contrato de obra con cronograma, especificaciones y entrega llave en mano.']);
+  bul(['Fiducia en garantía (recomendada) o hipoteca sobre el lote o sobre otra propiedad del cliente cuyo avalúo cubra el monto financiado.','Pólizas de buen manejo del anticipo y de cumplimiento, con aseguradoras reconocidas.','Contrato de obra con cronograma, especificaciones y entrega llave en mano.']);
 
   /* 5. Condiciones y aceptación */
   newPage('Condiciones y aceptación');
   h2('Condiciones de la cotización');
-  bul(['Valores en pesos colombianos. No incluyen el valor del lote.',...(isE()?['Área total construida del edificio: '+area.toLocaleString('es-CO')+' m2, sumando todos los pisos.']:['Precio por metro cuadrado de área total construida: '+cop(M2)+' (casas desde 250 m2; la casa de 1 o de 2 pisos tiene el mismo precio por m2).']),'Financiación hasta el '+fp+' % del valor, a 5, 10 o 15 años, con tasa del 0,65 % mensual. Sujeta al estudio del cliente y a la constitución de la garantía.','Mientras se construye no se pagan cuotas ni intereses. Las cuotas inician con la entrega.','Cotización válida por 30 días, hasta el '+vence+'. La propuesta definitiva se confirma después del estudio del lote y del diseño.']);
+  bul(['Valores en pesos colombianos. No incluyen el valor del lote.',...(isE()?['Área total construida del edificio: '+area.toLocaleString('es-CO')+' m2, sumando todos los pisos.']:['Área total construida: '+area.toLocaleString('es-CO')+' m2 (casas desde 250 m2).']),'Financiación del 50 % del valor, a 5 o 10 años, con tasa del 0,353 % mensual. Tu aporte del 50 % va en 3, 4 o 5 pagos mensuales. Sujeta a la constitución de la garantía.','Mientras se construye no se pagan cuotas ni intereses. Las cuotas inician con la entrega.','Cotización válida por 30 días, hasta el '+vence+'. La propuesta definitiva se confirma después del estudio del lote y del diseño.']);
   h2('Tu asesor');
   rows([['Ingeniero a cargo','Ing. Diego Parra'],['WhatsApp','+57 300 399 4556'],['Oficina','Av. Cra. 45 # 108A-50, piso 6, Edificio Bosch, Bogotá'],['Portafolio','infoconstrupiscinas-tech.github.io/casaoasis']]);
   y+=6;h2('Aceptación');
