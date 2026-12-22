@@ -266,7 +266,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
 
   <main>
     <!-- 1 -->
-    <section class="step" data-name="Tu lote">
+    <section class="step" data-id="lote" data-name="Tu lote">
       <div class="q-k">Paso 1</div>
       <h2>¿Cómo está tu lote hoy?</h2>
       <p class="hint">Así sabemos por dónde empezar tu estudio.</p>
@@ -279,7 +279,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
     </section>
 
     <!-- 2 -->
-    <section class="step" data-name="Cuándo y presupuesto">
+    <section class="step" data-id="cuando" data-name="Cuándo">
       <div class="q-k">Paso 2</div>
       <h2>¿Para cuándo quieres construir?</h2>
       <p class="hint">Así sabemos qué tan rápido agendarte con el ingeniero.</p>
@@ -288,7 +288,11 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
         <button class="opt" type="button" data-v="En 1 a 3 meses"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span><b>En 1 a 3 meses</b></span><span class="tick"></span></button>
         <button class="opt" type="button" data-v="Más adelante, solo quiero información"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span><span><b>Más adelante</b><small>Por ahora solo quiero información</small></span><span class="tick"></span></button>
       </div>
-      <h2 style="margin-top:26px">¿Cuentas con el aporte del 50 %?</h2>
+    </section>
+
+    <section class="step" data-id="presu" data-name="Tu aporte">
+      <div class="q-k">Paso 3</div>
+      <h2>¿Cuentas con el aporte del 50 %?</h2>
       <p class="hint">Tu aporte es la mitad del valor de la casa; la otra mitad te la financiamos nosotros.<br><small style="display:block;margin-top:6px;font-size:13px;line-height:1.5">🏡 Solo la casa de 100 m² ($325 millones) → tu aporte: <b>$162,5 millones</b><br>🏡 Casa de 150 m² con piscina ($685 millones) → tu aporte: <b>$342,5 millones</b><br>🏡 Casa de 250 m² con piscina ($1.010 millones) → tu aporte: <b>$505 millones</b></small></p>
       <div class="opts" data-key="presu">
         <button class="opt" type="button" data-v="Menos de $160 millones"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .9 3 2.1-1.3 1.9-3 1.9c-1.4 0-2.6-.6-3-1.6M12 6v2M12 16v2"/></svg></span><span><b>Tengo menos de $160 millones</b><small>Todavía estoy armando el aporte</small></span><span class="tick"></span></button>
@@ -298,7 +302,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
     </section>
 
     <!-- 3 -->
-    <section class="step" data-name="Qué construir">
+    <section class="step" data-id="tipo" data-name="Qué construir">
       <div class="q-k">Paso 3</div>
       <h2>¿Qué quieres construir?</h2>
       <p class="hint">Vale lo mismo si tu casa es de 1 o de 2 pisos. Diseño al gusto, planos y licencia incluidos.</p>
@@ -310,19 +314,26 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
     </section>
 
     <!-- 4 -->
-    <section class="step" data-name="Tamaño">
+    <section class="step" data-id="zona" data-name="Tu casa">
+      <div class="q-k">Paso 5</div>
+      <h2>¿Con piscina o solo la casa?</h2>
+      <p class="hint">Toca la que más te guste.</p>
+      <div class="pics" data-key="zona">
+        <button class="pic" type="button" data-v="si"><img id="zSi" src="cot/r_piscina.jpg" alt="Casa con piscina"><span class="from">desde $550 M</span><span class="ok"></span><span class="t"><b>Con piscina</b><small>Jacuzzi, BBQ, pérgola y andenes</small></span></button>
+        <button class="pic" type="button" data-v="no"><img id="zNo" src="cot/s1_fachada.jpg" alt="Solo la casa"><span class="from">desde $325 M</span><span class="ok"></span><span class="t"><b>Solo la casa</b><small>Sin zonas húmedas</small></span></button>
+      </div>
+    </section>
+
+    <section class="step" data-id="tam" data-name="Tamaño">
       <div class="q-k">Paso 4</div>
       <h2>Elige el tamaño</h2>
       <p class="hint" id="mhint">Área total construida. Precio llave en mano.</p>
-      <div class="seg" id="zona" style="grid-template-columns:1fr 1fr;margin-bottom:14px">
-        <button type="button" data-z="si">Con piscina<small>y zonas húmedas</small></button><button type="button" data-z="no">Solo la casa<small>sin zonas húmedas</small></button>
-      </div>
       <div class="models" id="models"></div>
       <div class="incl" id="incl"></div>
     </section>
 
     <!-- 5 -->
-    <section class="step" data-name="Tu cuota">
+    <section class="step" data-id="cuota" data-name="Tu cuota">
       <div class="q-k">Paso 5</div>
       <h2>Mira tu cuota mensual</h2>
       <p class="hint" id="hint4">Escoge cuánto quieres financiar y el plazo:</p>
@@ -348,7 +359,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
     </section>
 
     <!-- 6 -->
-    <section class="step" data-name="Tu aporte">
+    <section class="step" data-id="aporte" data-name="Tu aporte">
       <div class="q-k">Paso 6</div>
       <h2>¿Cuentas con tu aporte de <span id="apx"></span>?</h2>
       <p class="hint" id="hint5">Es el 50 % del valor de tu casa, sin intereses.</p>
@@ -361,7 +372,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
     </section>
 
     <!-- 7 -->
-    <section class="step" data-name="Ubicación">
+    <section class="step" data-id="ubic" data-name="Ubicación">
       <div class="q-k">Paso 7</div>
       <h2>¿Dónde está tu lote?</h2>
       <p class="hint">Construimos en todo Colombia.</p>
@@ -372,7 +383,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
     </section>
 
     <!-- 7 -->
-    <section class="step" data-name="Tus datos">
+    <section class="step" data-id="datos" data-name="Tus datos">
       <div class="q-k">Último paso</div>
       <h2>¿A quién le enviamos el estudio?</h2>
       <p class="hint">Un asesor te escribe por WhatsApp. Sin llamadas a deshoras.</p>
@@ -387,7 +398,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
     </section>
 
     <!-- 8 -->
-    <section class="step" data-name="Tu proyecto">
+    <section class="step" data-id="fin" data-name="Tu proyecto">
       <div class="q-k">Listo</div>
       <h2><span id="hi">Tu proyecto</span> está listo</h2>
       <p class="hint">Revísalo y descarga tu cotización detallada en PDF. Llega al instante a tu celular.</p>
@@ -410,7 +421,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
     </section>
 
     <!-- 9 -->
-    <section class="step" data-name="Enviado" id="thanks">
+    <section class="step" data-id="gracias" data-name="Enviado" id="thanks">
       <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="m9 15 2 2 4-4"/></svg></div>
       <h2>¡Gracias, <span id="tn"></span>!</h2>
       <div id="conteo" style="background:#0e1a36;color:#fff;border-radius:18px;padding:18px 14px;margin:10px 0 12px;box-shadow:0 10px 28px rgba(14,26,54,.25)">
@@ -461,9 +472,9 @@ const cuota=(m,n)=>m*.001/(1-Math.pow(1.001,-n));
 const yrs=n=>{const a=Math.floor(n/12),b=n%12;return (a?a+(a>1?' años':' año'):'')+(a&&b?' y ':'')+(b?b+(b>1?' meses':' mes'):'')};
 const plan=(v,n)=>{if(es100(v))n=60;const f=v*pf(v);let c=cuota(f,n);return{n,c,fin:f,ap:v-f}};
 
-const st={zona:'si',pct:50,am:3,lote:'',tipo:'',mi:-1,n:120,aporte:'Lo revisa con el asesor',dep:'',mun:'',area:'',nombre:'',cedula:'',tel:'',hora:'Mañana',ok:false};
+const st={zona:'',pct:50,am:3,lote:'',tipo:'',mi:-1,n:120,aporte:'Lo revisa con el asesor',dep:'',mun:'',area:'',nombre:'',cedula:'',tel:'',hora:'Mañana',ok:false};
 try{Object.assign(st,JSON.parse(localStorage.getItem('oasis4')||'{}'))}catch(e){}st.aporte='Lo revisa con el asesor';
-if(![60,120].includes(st.n))st.n=120;if(!['c1','c2','e'].includes(st.tipo)){st.tipo='';st.mi=-1}st.cot='';st.pct=50;if(st.zona!=='no')st.zona='si';
+if(![60,120].includes(st.n))st.n=120;if(!['c1','c2','e'].includes(st.tipo)){st.tipo='';st.mi=-1}st.cot='';st.pct=50;if(!['si','no'].includes(st.zona))st.zona='';
 const califica=()=>!!(st.lote&&st.lote!=='Aún no tengo lote'&&st.presu&&!/^Menos/.test(st.presu)&&/^(Entre \$160|Más de)/.test(st.presu));window._califica=califica;
 const noCalifica=()=>{try{window.fbq&&fbq('trackCustom','NoCalifica',{lote:st.lote,presupuesto:st.presu})}catch(e){}
   const d=document.createElement('div');d.id='nocal';d.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(14,26,54,.96);display:flex;align-items:center;justify-content:center;padding:24px';
@@ -473,7 +484,10 @@ const noCalifica=()=>{try{window.fbq&&fbq('trackCustom','NoCalifica',{lote:st.lo
 const save=()=>{['e6','e7'].forEach(k=>{const e=document.getElementById(k);if(e)e.textContent=''});try{localStorage.setItem('oasis4',JSON.stringify(st))}catch(e){}};
 
 const steps=[...document.querySelectorAll('.step')];
-const LAST=8; // index of summary
+const IX={};steps.forEach((x,i)=>IX[x.dataset.id]=i);
+const LAST=IX.fin; // resumen
+const salta=i=>i===IX.aporte||(i===IX.zona&&st.tipo==='e'); // pantallas que no se muestran
+const SOLAS=['lote','cuando','presu','tipo','zona','tam']; // avanzan solas al tocar
 let cur=0;
 
 /* hero */
@@ -489,7 +503,7 @@ document.querySelectorAll('[data-key]').forEach(g=>{
       g.querySelectorAll('[data-v]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
       if(key==='tipo'&&st.tipo!==b.dataset.v)st.mi=-1;
       st[key]=b.dataset.v;save();upd();
-      setTimeout(()=>{if(steps[cur].contains(b)&&valid(cur))go(1)},380);
+      setTimeout(()=>{if(steps[cur].contains(b)&&valid(cur))go(1)},220);
     });
   });
 });
@@ -497,7 +511,7 @@ document.querySelectorAll('[data-key]').forEach(g=>{
 /* models */
 const list=()=>st.tipo==='e'?E:solo()?PS:P;
 const drawModels=()=>{
-  const L=list();$('zona').style.display=st.tipo==='e'?'none':'';$('zona').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x.dataset.z===st.zona));
+  const L=list();
   $('models').innerHTML=L.map((m,i)=>`<button type="button" class="mdl${i===st.mi?' sel':''}" data-i="${i}"><div class="m2 num">${m[0].toLocaleString('es-CO')}<sup>m²</sup></div>${st.tipo==='e'?'':solo()?'<div class="tm">Solo la casa<br><b>1 o 2 pisos</b></div>':`<div class="tm">+ ${m[3]} m² de zonas húmedas<br><b>${m[0]+m[3]} m² en total</b></div>`}<div class="pr num">${mill(m[1])}</div><div class="tm">${st.tipo==='e'?'Todos los pisos':'Obra: '+(m[2]||OB)}</div></button>`).join('');
   $('mhint').textContent=st.tipo==='e'?'Área total construida sumando todos los pisos. Precio llave en mano.':'Metros de la casa (si es de 2 pisos, suma los dos)'+(solo()?', sin zonas húmedas':' más las zonas húmedas')+'. Precio llave en mano.';
   $('incl').innerHTML=st.tipo==='e'
@@ -508,10 +522,9 @@ const drawModels=()=>{
    ci.addEventListener('focus',()=>{st.mi=E.length;$('models').querySelectorAll('.mdl').forEach(x=>x.classList.toggle('sel',+x.dataset.i===E.length));save();upd()});}
   $('models').querySelectorAll('.mdl').forEach(b=>b.addEventListener('click',()=>{
     st.mi=+b.dataset.i;save();$('models').querySelectorAll('.mdl').forEach(x=>x.classList.toggle('sel',x===b));upd();
+    if(+b.dataset.i<list().length)setTimeout(()=>{if(cur===IX.tam&&valid(cur))go(1)},220);
   }));
 };
-
-$('zona').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st.zona=b.dataset.z;save();drawModels();upd()}));
 
 /* porcentaje */
 /* plazo */
@@ -586,47 +599,56 @@ const waUrl=()=>{
 
 /* navigation */
 const valid=i=>{
-  if(i===0)return!!st.lote;
-  if(i===1)return!!(st.urgencia&&st.presu);
-  if(i===2)return!!st.tipo;
-  if(i===3)return st.mi>=0&&!(st.tipo==='e'&&st.mi===E.length&&!((+st.cm||0)>=200));
-  if(i===4)return true;
-  if(i===5)return!!st.aporte;
-  if(i===6)return!!(st.dep&&st.mun);
-  if(i===7)return st.nombre.length>=3&&telOk()&&st.ok;
+  if(i===IX.lote)return!!st.lote;
+  if(i===IX.cuando)return!!st.urgencia;
+  if(i===IX.presu)return!!st.presu;
+  if(i===IX.tipo)return!!st.tipo;
+  if(i===IX.zona)return!!st.zona;
+  if(i===IX.tam)return st.mi>=0&&!(st.tipo==='e'&&st.mi===E.length&&!((+st.cm||0)>=200));
+  if(i===IX.cuota)return true;
+  if(i===IX.aporte)return!!st.aporte;
+  if(i===IX.ubic)return!!(st.dep&&st.mun);
+  if(i===IX.datos)return st.nombre.length>=3&&telOk()&&st.ok;
   return true;
 };
 const WAICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>';
 const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const nx=$('next');
 const upd=()=>{
-  nx.disabled=cur!==7&&!valid(cur);
+  nx.disabled=![IX.datos,IX.ubic].includes(cur)&&!valid(cur);
+  // en las pantallas que avanzan solas, el botón solo sale si ya hay algo escogido
+  document.querySelector('.dock').style.display=SOLAS.includes(steps[cur].dataset.id)&&!valid(cur)?'none':'';
   nx.classList.toggle('wa',cur>LAST);
   if(cur===LAST){nx.innerHTML='<span>📄 Recibir mi cotización (PDF + WhatsApp)</span>'}else if(cur>LAST){nx.innerHTML=WAICON+'<span>Hablar con el ingeniero</span>'}
-  else nx.innerHTML='<span>'+(cur===7?'Recibir mi cotización':cur===4?'Me gusta esta cuota':'Continuar')+'</span>'+ARROW;
+  else nx.innerHTML='<span>'+(cur===IX.datos?'Recibir mi cotización':cur===IX.cuota?'Me gusta esta cuota':'Continuar')+'</span>'+ARROW;
 };
 const show=(i,dir)=>{
-  steps.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('back',k===i&&dir<0)});
+  steps.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('back',k===i&&(dir<0||dir==='pop'))});
   cur=i;
-  const total=7,shownN=Math.min(i<5?i+1:i,total);
+  const ver=steps.map((x,k)=>k).filter(k=>k<LAST&&!salta(k)),total=ver.length,shownN=Math.min(ver.filter(k=>k<=i).length,total);
+  if(i<LAST)steps[i].querySelector('.q-k').textContent=i===IX.datos?'Último paso':'Paso '+shownN;
   $('pname').textContent=steps[i].dataset.name;
   $('pnum').textContent=i>=LAST?'¡Listo!':shownN+' de '+total;
-  $('fill').style.width=(i>=LAST?100:((i<5?i:i-1)/total*100+4))+'%';
+  $('fill').style.width=(i>=LAST?100:((shownN-1)/total*100+4))+'%';
   $('back').disabled=i===0||i>LAST;
-  if(i===3)drawModels();
-  if(i===4){shown=0;calc()}
+  if(i===IX.zona){const d=st.tipo==='c2';$('zSi').src=d?'cot/c2_portada.jpg':'cot/r_piscina.jpg';$('zNo').src=d?'cot/s2_fachada.jpg':'cot/s1_fachada.jpg'}
+  if(i===IX.tam)drawModels();
+  if(i===IX.cuota){shown=0;calc()}
   if(i===LAST)summary();
   if(i>LAST)$('tn').textContent=st.nombre.split(' ')[0]||'';
-  upd();window.scrollTo({top:0,behavior:'smooth'});
+  upd();window.scrollTo(0,0);
+  // la flecha "atrás" del celular vuelve a la pregunta anterior en vez de cerrar el simulador
+  if(dir!=='pop')try{(dir>0?history.pushState:history.replaceState).call(history,{paso:i},'')}catch(e){}
 };
-const go=d=>{let t=cur+d;if(t===5)t+=d;if(t<0||t>=steps.length)return;show(t,d)};
-$('back').addEventListener('click',()=>go(-1));
+const go=d=>{let t=cur+d;while(salta(t))t+=d;if(t<0||t>=steps.length)return;show(t,d)};
+window.addEventListener('popstate',e=>{if($('app').hidden||document.getElementById('nocal'))return;if(cur>LAST){try{history.pushState({paso:cur},'')}catch(x){}return}const t=e.state&&e.state.paso;if(typeof t==='number'&&t<LAST)show(t,'pop')});
+$('back').addEventListener('click',()=>{if(cur>0)history.back()});
 const burst=()=>{const b=document.createElement('div');b.className='burst';document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add('on'));setTimeout(()=>b.remove(),1200)};
 const sparkle=()=>{burst();const box=$('sparks'),c=['#d6a854','#f1d9a3','#ffffff'];for(let i=0;i<34;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'vw';e.style.background=c[i%c.length];e.style.animationDuration=(2.6+Math.random()*2)+'s';e.style.animationDelay=Math.random()*.6+'s';box.appendChild(e)}setTimeout(()=>{box.innerHTML=''},5200)};
 nx.addEventListener('click',()=>{
-  if(cur===6&&!valid(6)){if(!st.dep)dep.classList.add('bad');if(!st.mun)mun.classList.add('bad');$('e6').textContent='Elige el departamento y el municipio.';return}
+  if(cur===IX.ubic&&!valid(cur)){if(!st.dep)dep.classList.add('bad');if(!st.mun)mun.classList.add('bad');$('e6').textContent='Elige el departamento y el municipio.';return}
   $('e6').textContent='';
-  if(cur===7){
+  if(cur===IX.datos){
     const errs=[];
     if(st.nombre.length<3){nombre.classList.add('bad');errs.push('tu nombre')}
     if(!telOk()){tel.classList.add('bad');errs.push('un celular de 10 dígitos que empiece por 3')}
