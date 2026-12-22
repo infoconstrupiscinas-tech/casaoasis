@@ -1,13 +1,13 @@
 /* Cotización de casas: formato aprobado COT-2026-001 (19 páginas), adaptado a las condiciones del simulador */
 window.cotCasa = async function (S, X) {
   const { st, model, plan, cop, pf } = S;
-  const m = model(), AREA = m[0], V = m[1];
+  const m = model(), CASA = m[0], ZH = m[3], AREA = CASA + ZH, V = m[1], E100 = CASA === 100; // AREA = total construido
   const FP = pf(V), fi = V * FP, AP = V - fi, PCT = Math.round(FP * 100), APCT = 100 - PCT;
-  const R = 0.00353, EA = '4,32 %', RB = Math.pow(1.1266, 1 / 12) - 1, BANCO = '12,66 %';
-  const N = st.n === 60 ? 60 : 120, PLZ = [60, 120];
+  const R = 0.001, EA = '1,21 %', RB = Math.pow(1.1266, 1 / 12) - 1, BANCO = '12,66 %';
+  const N = E100 || st.n === 60 ? 60 : 120, PLZ = E100 ? [60] : [60, 120];
   const AM = 0, pag = m => AP / m; // el cliente escoge 3, 4 o 5 meses al contratar
   const c1 = st.tipo !== 'c2', NIVEL = c1 ? 'de un nivel' : 'de dos niveles';
-  const MO = AREA <= 400 ? 12 : 14, OBRA_TXT = AREA <= 400 ? '8 a 12 meses' : '12 a 14 meses';
+  const MO = CASA <= 400 ? 12 : 14, OBRA_TXT = CASA <= 400 ? '8 a 12 meses' : '12 a 14 meses';
   const NUM = X.cotNum(), CLI = st.nombre || 'Cliente', CEL = st.tel ? '+57 ' + st.tel.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3') : '';
   const hoy = new Date(), FECHA = hoy.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
   const LUGAR = [st.mun, st.dep].filter(Boolean).join(', ');
@@ -52,7 +52,7 @@ h1,h2,h3,th,b,strong{font-family:'Poppins','Inter',sans-serif}
 table.plain td{background:transparent!important;border:none!important;padding:5px 0!important;text-align:left}
 `;
   const LOGO = 'logo-icon.png', IM = n => 'cot/' + n;
-  const F = [['Financiamos', 'el 50 %'], ['0,353 %', 'mensual fijo'], ['5 o 10 años', 'cuota fija'], ['$0 en obra', 'sin cuotas mientras construimos']];
+  const F = [['Financiamos', 'el 50 %'], ['0,10 %', 'mensual fijo'], ['5 o 10 años', 'cuota fija'], ['$0 en obra', 'sin cuotas mientras construimos']];
   const FC = [['Calidad', 'en cada detalle'], ['Acabados', 'de lujo'], ['Domótica', 'y paneles solares'], ['Diseño', 'a tu gusto']];
   const FR = [['Pólizas', 'anticipo y cumplimiento'], ['Garantía', 'hipoteca'], ['Compromiso', 'y confianza'], ['Obra', '8 a 14 meses']];
   const foot = it => '<div class="foot">' + it.map(([a, b]) => `<div><i></i><p>${a}<span>${b}</span></p></div>`).join('') + '<div class="ftri"></div></div>';
@@ -61,26 +61,29 @@ table.plain td{background:transparent!important;border:none!important;padding:5p
   const col = (t, items, fs) => `<div class="card" style="padding:12px 16px"><h3 style="margin-bottom:4px">${t}</h3>${ul(items, fs)}</div>`;
   const fig = (src, cap, w, h) => `<figure style="margin:0"><div style="width:${w}px;height:${h}px;border-radius:10px;background:url(${IM(src)}) center/cover"></div><figcaption style="font-size:12px;color:#33405e;margin-top:4px;font-weight:600">${cap}</figcaption></figure>`;
   const NOTA = '<b>Imágenes de referencia:</b> muestran la idea de tu proyecto. El diseño definitivo de tu casa lo hacemos con nuestro arquitecto después de firmar el contrato.';
+  // Fotos: un set para casas de un piso y otro para casas de dos pisos
+  const FT = c1 ? [['r_aerea.jpg', 'Vista aérea: casa, piscina con jacuzzi y pérgola para 2 carros'], ['r_fachada.jpg', 'Fachada principal y pérgola'], ['r_piscina.jpg', 'Piscina con jacuzzi y zona BBQ'], ['r_bbq.jpg', 'Zona BBQ cubierta junto a la piscina'], ['r_cocina.jpg', 'Cocina abierta con isla'], ['r_sala.jpg', 'Sala y comedor integrados'], ['r_alcoba.jpg', 'Habitación principal con vestier'], ['r_habitacion.jpg', 'Habitación con baño, vista a la piscina']]
+    : [['c2_fachada.jpg', 'Fachada principal de dos niveles y pérgola para 2 carros'], ['c2_bbq.jpg', 'Zona BBQ y piscina'], ['c2_piscina.jpg', 'Piscina junto a la casa'], ['c2_cocina.jpg', 'Cocina abierta con isla'], ['c2_escalera.jpg', 'Escalera al segundo nivel'], ['c2_alcoba.jpg', 'Habitación principal'], ['c2_vestier.jpg', 'Vestier de la habitación principal'], ['c2_bano.jpg', 'Baño principal con bañera']];
   const P = [];
 
   // 1. Portada
   P.push(`<div class="pg" style="background:#0e1a36">
-<img src="${IM('portada_nueva_g.jpg')}" style="position:absolute;left:500px;top:0;width:652px;height:648px;object-fit:cover">
+<img src="${IM(c1 ? 'portada_nueva_g.jpg' : 'c2_portada.jpg')}" style="position:absolute;left:500px;top:0;width:652px;height:648px;object-fit:cover">
 <div style="position:absolute;left:56px;top:48px;width:440px;color:#fff">
 <div style="display:flex;align-items:center;gap:12px"><img src="${LOGO}" style="width:44px;height:44px;background:#fff;border-radius:10px;padding:3px"><div><b style="letter-spacing:.12em;font-size:15px">DISEÑO CONSTRUCTORA</b><br><span style="color:#d6a854;font-size:11px;letter-spacing:.2em">IMPORTACIONES SAS</span></div></div>
 <p style="margin-top:62px;color:#d6a854;font-weight:700;letter-spacing:.2em;font-size:13px">COTIZACIÓN ${NUM}</p>
 <h1 style="font-size:44px;line-height:1.05;margin:10px 0 14px;color:#fff">Tu casa ${NIVEL}<br><span style="color:#d6a854">con piscina</span></h1>
-<p style="font-size:17px;color:#eef0f7;line-height:1.45">Proyecto de ${AREA} m² en total (casa + zona húmeda)<br>Piscina con jacuzzi, playa y zona BBQ</p>
+<p style="font-size:17px;color:#eef0f7;line-height:1.45">Casa de ${CASA} m² + ${ZH} m² de zonas húmedas<br>${AREA} m² construidos en total</p>
 <div style="margin-top:30px;border-top:1px solid #c79a4b;padding-top:14px;font-size:14px;color:#c3c9da;line-height:1.7"><span style="color:#fff;font-size:16px">Para: <b>${CLI}</b></span><br>Celular: ${CEL}${LUGAR ? '<br>Lote en: ' + LUGAR : ''}<br>Fecha: ${FECHA} · Validez: 30 días<br>Ing. Diego Parra · WhatsApp 300 399 4556</div>
 </div></div>`);
 
   // 2. Tu proyecto
-  const specs = [[`Casa ${NIVEL} con espacios abiertos`, 'Distribución y diseño a tu gusto, dentro del área cotizada.'], ['Habitaciones con baño privado', 'La principal con vestier. El número de habitaciones se define en el diseño.'], ['Zona húmeda completa', 'Piscina con jacuzzi integrado y playa, y zona BBQ, en espacios abiertos.'], ['Pérgola para 2 carros y portón principal', ''], ['Paneles solares y buena iluminación', 'Iluminación interior, exterior y de la piscina.'], ['Acabados de lujo y domótica', 'Incluidos de serie.']];
+  const specs = [[`Casa ${NIVEL} con espacios abiertos`, 'Distribución y diseño a tu gusto, dentro del área cotizada.'], ['Habitaciones con baño privado', 'La principal con vestier. El número de habitaciones se define en el diseño.'], [`Zonas húmedas de ${ZH} m²`, 'Piscina con jacuzzi, zona BBQ, pérgola para 2 carros y andenes perimetrales.'], ['Portón principal', ''], ['Paneles solares', 'Para pagar menos luz todos los meses.'], ['Acabados de lujo y domótica', 'Domótica para la iluminación, desde el celular.']];
   P.push(`<div class="pg">${hdr('Tu proyecto', 'Lo que incluye tu casa')}
 <div class="body" style="display:grid;grid-template-columns:1.2fr 1fr;gap:24px">
 <ul style="font-size:15.5px;line-height:1.35;padding-left:20px">${specs.map(([a, b]) => `<li style="margin:9px 0"><b>${a}</b>${b ? `<br><span style="color:#45506c;font-size:14px">${b}</span>` : ''}</li>`).join('')}</ul>
 <div><div class="card dk"><h3>Valor de tu proyecto</h3>
-<table class="plain" style="color:#fff;font-size:15px;margin-top:8px"><tr><td style="color:#c3c9da">Proyecto completo (casa + zona húmeda)</td><td style="text-align:right!important"><b>${AREA} m²</b></td></tr><tr><td style="color:#c3c9da">Pérgola 2 carros y portón</td><td style="text-align:right!important">Incluido</td></tr><tr><td style="color:#c3c9da">Paneles solares, domótica e iluminación</td><td style="text-align:right!important">Incluido</td></tr><tr><td style="color:#c3c9da">Diseños, estudios y licencia (trámite)</td><td style="text-align:right!important">Incluido</td></tr></table>
+<table class="plain" style="color:#fff;font-size:15px;margin-top:8px"><tr><td style="color:#c3c9da">Casa ${NIVEL}</td><td style="text-align:right!important"><b>${CASA} m²</b></td></tr><tr><td style="color:#c3c9da">Zonas húmedas</td><td style="text-align:right!important"><b>${ZH} m²</b></td></tr><tr><td style="color:#c3c9da">Total construido</td><td style="text-align:right!important"><b style="color:#d6a854">${AREA} m²</b></td></tr><tr><td style="color:#c3c9da">Pérgola 2 carros y portón</td><td style="text-align:right!important">Incluido</td></tr><tr><td style="color:#c3c9da">Paneles solares, domótica e iluminación</td><td style="text-align:right!important">Incluido</td></tr><tr><td style="color:#c3c9da">Diseños, estudios y licencia (trámite)</td><td style="text-align:right!important">Incluido</td></tr></table>
 <p style="color:#c3c9da;font-size:13px;margin-top:10px;border-top:1px solid #c79a4b;padding-top:8px">Valor total</p><p style="font-family:Poppins;font-size:34px;color:#c79a4b;font-weight:700">${cop(V)}</p>
 <p style="color:#eef0f7;font-size:13px">Sin lote. Tú pones el lote.</p></div>
 <div class="card" style="margin-top:12px;padding:12px 16px"><b>Pago de contado:</b> 10 % de descuento → <b style="color:#b0812f">${cop(CT)}</b></div></div>
@@ -88,13 +91,13 @@ table.plain td{background:transparent!important;border:none!important;padding:5p
 
   // 3-4. Renders
   P.push(`<div class="pg">${hdr('Así podría verse tu casa', 'Una idea de tu proyecto')}
-<div class="body" style="display:flex;gap:18px">${fig('r_aerea.jpg', 'Vista aérea: casa, piscina con jacuzzi y pérgola para 2 carros', 720, 390)}
-<div style="display:flex;flex-direction:column;gap:12px">${fig('r_fachada.jpg', 'Fachada principal y pérgola', 300, 166)}${fig('r_piscina.jpg', 'Piscina con jacuzzi y zona BBQ', 300, 166)}</div></div>
+<div class="body" style="display:flex;gap:18px">${fig(...FT[0], 720, 390)}
+<div style="display:flex;flex-direction:column;gap:12px">${fig(...FT[1], 300, 166)}${fig(...FT[2], 300, 166)}</div></div>
 <p class="note" style="position:absolute;left:40px;right:40px;bottom:84px">${NOTA}</p>${foot(F)}</div>`);
   P.push(`<div class="pg">${hdr('Espacios abiertos', 'Interiores y zona húmeda')}
 <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px">
-${fig('r_bbq.jpg', 'Zona BBQ cubierta junto a la piscina', 340, 176)}${fig('r_cocina.jpg', 'Cocina abierta con isla', 340, 176)}${fig('r_sala.jpg', 'Sala y comedor integrados', 340, 176)}
-${fig('r_alcoba.jpg', 'Habitación principal con vestier', 340, 176)}${fig('r_habitacion.jpg', 'Habitación con baño, vista a la piscina', 340, 176)}
+${fig(...FT[3], 340, 176)}${fig(...FT[4], 340, 176)}${fig(...FT[5], 340, 176)}
+${fig(...FT[6], 340, 176)}${fig(...FT[7], 340, 176)}
 <div class="card dk" style="height:176px;padding:14px 16px"><h3>Diseño a tu gusto</h3><p style="font-size:13px">${NOTA}</p></div></div>${foot(F)}</div>`);
 
   // 5-8. Especificaciones
@@ -117,7 +120,7 @@ ${col('Equipos incluidos', ['Motobomba de 1,5 HP', 'Blower de 1,5 HP para el jac
 </div>${foot(FC)}</div>`);
   P.push(`<div class="pg">${hdr('Exteriores y tecnología', '4. Lo que rodea tu casa')}
 <div class="body" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-content:start">
-${col('Exteriores', ['Pérgola para 2 carros', 'Portón principal', 'Paisajismo con grama, jardines e iluminación', 'Iluminación exterior de fachada, caminos y zona húmeda'], 13.5)}
+${col('Exteriores', ['Pérgola para 2 carros', 'Andenes perimetrales', 'Portón principal', 'Paisajismo con grama, jardines e iluminación', 'Iluminación exterior de fachada, caminos y zona húmeda'], 13.5)}
 ${col('Tecnología y ahorro', ['Paneles solares incluidos, para pagar menos luz', 'Domótica: control desde el celular', 'Iluminación LED en toda la casa', 'Cámaras en la obra para que veas el avance'], 13.5)}
 <div class="card dk" style="padding:12px 16px"><h3 style="margin-bottom:4px">No incluye</h3>${ul(['El lote', 'Impuestos y expensas de la licencia de construcción', 'Conexión de servicios públicos', 'Muebles, decoración y cortinas'], 13.5)}</div>
 </div>${foot(FC)}</div>`);
@@ -144,7 +147,7 @@ ${col('Tecnología y ahorro', ['Paneles solares incluidos, para pagar menos luz'
 <div><div class="card dk" style="padding:14px 18px"><h3>Mientras construimos: $0 de cuota</h3><p style="font-size:14px">Durante los ${MO} meses de obra <b style="color:#c79a4b">no pagas cuotas ni intereses</b> sobre lo que te financiamos.</p></div>
 <h3 style="margin:14px 0 6px">Desde la entrega (mes ${MO + 1}): tu cuota fija</h3>
 <table><tr><th>Plazo</th><th>Cuotas</th><th>Cuota mensual</th></tr>${PLZ.map(n => `<tr class="${n === N ? 'sel' : ''}"><td><b>${anos(n)}</b>${n === N ? ' (elegido)' : ''}</td><td>${n} cuotas</td><td class="hl" style="font-size:17px">${cop(cq(fi, n))}</td></tr>`).join('')}</table>
-<div class="card" style="margin-top:12px;padding:12px 16px"><p><b>Tasa fija del 0,353 % mensual</b> (≈ ${EA} efectivo anual), mucho más baja que la de los bancos para vivienda No VIS. La cuota no sube. Abonos a capital sin multa.</p></div></div>
+<div class="card" style="margin-top:12px;padding:12px 16px"><p><b>Tasa fija del 0,10 % mensual</b> (≈ ${EA} efectivo anual), mucho más baja que la de los bancos para vivienda No VIS. La cuota no sube. Abonos a capital sin multa.</p></div></div>
 </div>${foot(F)}</div>`);
 
   // 11. Tus pagos mes a mes
@@ -155,7 +158,7 @@ ${col('Tecnología y ahorro', ['Paneles solares incluidos, para pagar menos luz'
 <div><h3 style="margin-bottom:4px">Durante la construcción: solo tu aporte</h3><table style="font-size:13.5px"><tr><th>Mes</th><th>En 3 meses</th><th>En 4 meses</th><th>En 5 meses</th></tr>${mes}<tr><td><b>Total aporte</b></td><td><b>${cop(AP)}</b></td><td><b>${cop(AP)}</b></td><td><b>${cop(AP)}</b></td></tr><tr><td><b>Cuota del crédito en obra</b></td><td colspan="3" style="text-align:center"><b style="color:#3c8a5a">$0</b></td></tr></table></div>
 <div><h3 style="margin-bottom:4px">Desde la entrega de tu casa (mes ${MO + 1})</h3>
 <table><tr><th>Plazo</th><th>N.º de cuotas</th><th>Cuota fija mensual</th><th>Total que pagas*</th></tr>${PLZ.map(n => `<tr class="${n === N ? 'sel' : ''}"><td><b>${anos(n)}</b></td><td>${n}</td><td class="hl">${cop(cq(fi, n))}</td><td>${cop(AP + cq(fi, n) * n)}</td></tr>`).join('')}</table>
-<div class="card dk" style="margin-top:10px;padding:10px 14px"><h3 style="margin-bottom:4px">Así de simple</h3><p style="font-size:13px;line-height:1.45">Pagas tu aporte del 50 % en 3, 4 o 5 meses, sin intereses. Mientras construimos tu casa <b style="color:#c79a4b">no pagas cuotas ni intereses</b> del crédito. Cuando te entregamos la casa empieza tu cuota fija de ${cop(CUO)} por ${anos(N)} (capital + interés al 0,353 % mensual), que no sube. Puedes abonar a capital o pagar todo cuando quieras, sin multa.</p></div>
+<div class="card dk" style="margin-top:10px;padding:10px 14px"><h3 style="margin-bottom:4px">Así de simple</h3><p style="font-size:13px;line-height:1.45">Pagas tu aporte del 50 % en 3, 4 o 5 meses, sin intereses. Mientras construimos tu casa <b style="color:#c79a4b">no pagas cuotas ni intereses</b> del crédito. Cuando te entregamos la casa empieza tu cuota fija de ${cop(CUO)} por ${anos(N)} (capital + interés al 0,10 % mensual), que no sube. Puedes abonar a capital o pagar todo cuando quieras, sin multa.</p></div>
 <p class="note">* Total = tu aporte (${cop(AP)}) + todas las cuotas fijas. Valores aproximados en pesos colombianos.</p></div>
 </div>${foot(F)}</div>`);
 
@@ -166,7 +169,7 @@ ${col('Tecnología y ahorro', ['Paneles solares incluidos, para pagar menos luz'
   const tot = PLZ.map(n => `<tr><td>${anos(n)}</td><td class="hl">${cop(cq(fi, n) * n)}</td><td>${cop(ob_b + cb(n) * n)}</td><td><b style="color:#3c8a5a">${cop(ob_b + cb(n) * n - cq(fi, n) * n)}</b></td></tr>`).join('');
   P.push(`<div class="pg">${hdr('Simulación: nosotros vs. el banco', 'El banco más barato de Colombia · financiando ' + cop(fi))}
 <div class="body" style="display:grid;grid-template-columns:1.45fr 1fr;gap:18px">
-<div><table style="font-size:14px"><tr><th>Cuota mensual</th><th>Con nosotros<br>0,353 % mes</th><th>Banco más barato<br>${BANCO} E.A.</th><th>Ahorras al mes</th><th>Ahorras en total</th></tr>${rk}</table>
+<div><table style="font-size:14px"><tr><th>Cuota mensual</th><th>Con nosotros<br>0,10 % mes</th><th>Banco más barato<br>${BANCO} E.A.</th><th>Ahorras al mes</th><th>Ahorras en total</th></tr>${rk}</table>
 <p class="note">Banco: tasa de vivienda No VIS más baja reportada a la Superfinanciera (FNA, ${BANCO} E.A., noviembre de 2026), con el mismo monto y el mismo plazo; en un crédito de construcción el banco cobra intereses durante la obra. Las tasas de los bancos cambian; valores aproximados.</p></div>
 <div><h3 style="margin-bottom:6px">Total que pagas por la financiación</h3>
 <table style="font-size:13.5px"><tr><th>Plazo</th><th>Nosotros</th><th>Banco</th><th>Ahorras</th></tr>${tot}</table>
@@ -262,7 +265,7 @@ ${col('Documentos que necesitas', ['Certificado de tradición (máx. 30 días), 
 <tr><td style="color:#45506c;width:190px">Cliente</td><td><b>${CLI}</b></td></tr>
 <tr><td style="color:#45506c">Celular</td><td>${CEL}</td></tr>
 ${LUGAR ? `<tr><td style="color:#45506c">Lote en</td><td>${LUGAR}</td></tr>` : ''}
-<tr><td style="color:#45506c">Proyecto</td><td>Casa ${NIVEL} con piscina · ${AREA} m² en total</td></tr>
+<tr><td style="color:#45506c">Proyecto</td><td>Casa ${NIVEL} de ${CASA} m² + ${ZH} m² de zonas húmedas (${AREA} m² en total)</td></tr>
 <tr><td style="color:#45506c">Valor del proyecto</td><td><b>${cop(V)}</b></td></tr>
 <tr><td style="color:#45506c">De contado (−10 %)</td><td>${cop(CT)}</td></tr>
 <tr><td style="color:#45506c">Tu aporte (50 %)</td><td>${cop(AP)} · en 3, 4 o 5 pagos mensuales</td></tr>
@@ -275,6 +278,12 @@ ${LUGAR ? `<tr><td style="color:#45506c">Lote en</td><td>${LUGAR}</td></tr>` : '
 <div style="border-top:1.5px solid #0e1a36;padding-top:6px;font-size:13.5px"><b>${CLI}</b><br>Cliente · C.C. ________________</div>
 <div style="border-top:1.5px solid #0e1a36;padding-top:6px;font-size:13.5px"><b>Ing. Diego Alexander Parra Castañeda</b><br>Diseño Constructora Importaciones SAS · NIT 900.922.710-2<br>Av. Carrera 45 # 108A-50, piso 6, Edificio Bosch, Bogotá<br>WhatsApp 300 399 4556 · info@tucasadelujo.com</div></div>
 </div>${foot(FR)}</div>`);
+
+  // Casa de 100 m²: se financia el 50 % de la casa (sin zonas húmedas) y solo a 5 años
+  if (E100) {
+    const RP = [['Tu financiación al 50 %', 'Tu financiación a 5 años'], ['Tu aporte (50 %), sin intereses', 'Tu aporte, sin intereses'], ['Te financiamos (50 %)', 'Te financiamos (50 % de la casa, sin zonas húmedas)'], ['Financiando el 50 % ·', 'Financiando el 50 % de la casa ·'], ['aporte del 50 %', 'aporte'], ['pagas tu 50 %', 'pagas tu aporte'], ['<b>50 % financiado</b>', '<b>Valor financiado</b>'], ['Financiado al 50 % a 5 o 10 años', 'Financiado a 5 años'], ['Financiado 50 % a 5 años &nbsp;☐ a 10 años', 'Financiado a 5 años'], ['a 5 o 10 años', 'a 5 años'], ['Tu aporte (50 %)', 'Tu aporte'], ['Financiado (50 %)', 'Financiado'], ['<p>5 o 10 años<span>', '<p>5 años<span>'], ['<span>el 50 %</span>', '<span>50 % de la casa</span>']];
+    P.forEach((h, i) => { RP.forEach(([a, b]) => { h = h.split(a).join(b); }); P[i] = h; });
+  }
 
   // ===== Render: iframe aislado + html2canvas + jsPDF =====
   const ov = document.createElement('div');
@@ -304,9 +313,9 @@ ${LUGAR ? `<tr><td style="color:#45506c">Lote en</td><td>${LUGAR}</td></tr>` : '
     let POR = '';
     for (let i = 0; i < pgs.length; i++) {
       msg(`📲 Enviando tu cotización a tu WhatsApp… ${Math.round((i + 1) / pgs.length * 100)} %`);
-      const cv = await w.html2canvas(pgs[i], { scale: 1, useCORS: true, backgroundColor: '#ffffff', logging: false, width: 1152, height: 648, windowWidth: 1152, windowHeight: 648, scrollX: 0, scrollY: 0 });
+      const cv = await w.html2canvas(pgs[i], { scale: 1.25, useCORS: true, backgroundColor: '#ffffff', logging: false, width: 1152, height: 648, windowWidth: 1152, windowHeight: 648, scrollX: 0, scrollY: 0 });
       if (i) doc.addPage([1152, 648], 'l');
-      const jp = cv.toDataURL('image/jpeg', i ? .6 : .8); if (!i) POR = jp;
+      const jp = cv.toDataURL('image/jpeg', i ? .85 : .9); if (!i) POR = jp;
       doc.addImage(jp, 'JPEG', 0, 0, 1152, 648, undefined, 'FAST');
       cv.width = cv.height = 0;
     }

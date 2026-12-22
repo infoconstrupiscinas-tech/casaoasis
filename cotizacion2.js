@@ -26,7 +26,7 @@ async function cotPDF(){
   const T=(s,x,yy,o)=>doc.text(Array.isArray(s)?s:String(s),x,yy,o||{});
   const font=(sz,st2,c)=>{doc.setFont('helvetica',st2||'normal');doc.setFontSize(sz);doc.setTextColor(...(c||[30,34,44]))};
   const foot=()=>{doc.setDrawColor(...GD);doc.setLineWidth(.3);doc.line(L,284,R,284);font(7.5,'normal',GR);T('Diseño Constructora Importaciones SAS · NIT 900.922.710-2 · Av. Cra. 45 # 108A-50, piso 6, Bogotá · WhatsApp 300 399 4556',105,289,{align:'center'});T('Pág. '+pg,R,289,{align:'right'})};
-  const head=t=>{doc.setFillColor(...NV);doc.rect(0,0,210,24,'F');if(IMG.logo)doc.addImage(IMG.logo.d,'PNG',L,5,14,14);font(13,'bold',[255,255,255]);T(t,L+18,12);font(8,'normal',[214,190,140]);T('Cotización '+num+' · '+fecha,L+18,18);font(8,'bold',GD);T('COLECCIÓN OASIS 2027',R,12,{align:'right'});y=36};
+  const head=t=>{doc.setFillColor(...NV);doc.rect(0,0,210,24,'F');if(IMG.logo)doc.addImage(IMG.logo.d,'PNG',L,5,14,14);font(13,'bold',[255,255,255]);T(t,L+18,12);font(8,'normal',[214,190,140]);T('Cotización '+num+' · '+fecha,L+18,18);font(8,'bold',GD);T('PORTAFOLIO 2027',R,12,{align:'right'});y=36};
   const newPage=t=>{foot();doc.addPage();pg++;head(t)};
   const h2=t=>{font(12.5,'bold',NV);T(t,L,y);doc.setDrawColor(...GD);doc.setLineWidth(.8);doc.line(L,y+2,L+22,y+2);y+=9};
   const para=(t,sz)=>{font(sz||9.5,'normal',[45,50,62]);const ls=doc.splitTextToSize(t,CW);T(ls,L,y);y+=ls.length*(sz||9.5)*.42+2.5};
@@ -51,7 +51,7 @@ async function cotPDF(){
   y+=2;h2('Datos del cliente');
   rows([['Nombre',st.nombre],['Celular / WhatsApp','+57 '+st.tel],['Ubicación del lote',st.mun+', '+st.dep],['Estado del lote',st.lote||'-'],['Tamaño del lote',st.area?st.area+' m2':'Por confirmar']]);
   h2('Descripción del proyecto');
-  rows([['Tipo de proyecto',tipoLargo()],[isE()?'Área total construida (todos los pisos)':'Área total construida',area.toLocaleString('es-CO')+' m2'],...(isE()?[]:[['Precio por m2',area===250?'Precio especial casa base':cop(M2)]]),['Tiempo de obra',isE()?'Según diseño y número de pisos':OB],['VALOR TOTAL DEL PROYECTO',cop(val),'hl']]);
+  rows([['Tipo de proyecto',tipoLargo()],[isE()?'Área total construida (todos los pisos)':'Área de la casa',area.toLocaleString('es-CO')+' m2'],...(isE()?[]:[['Zonas húmedas',m[3]+' m2'],['Total construido',(area+m[3])+' m2']]),['Tiempo de obra',isE()?'Según diseño y número de pisos':OB],['VALOR TOTAL DEL PROYECTO',cop(val),'hl']]);
   doc.setFillColor(...LT);doc.setDrawColor(...GD);doc.roundedRect(L,y-4,CW,13,2,2,'FD');font(8,'bold',GD);T('VALOR EN LETRAS',L+3,y+.5);font(8.6,'bold',NV);T(doc.splitTextToSize(letras(val),CW-6),L+3,y+5);y+=16;
   h2('Qué incluye');
   bul(isE()?['Diseño arquitectónico a la medida, planos, estudio de suelos, cálculo estructural y licencia de construcción.','Estructura sismorresistente, redes eléctricas, hidrosanitarias y de gas.','Locales comerciales y apartamentos con buenos acabados: pisos, baños completos, cocinas y carpintería.','Ascensor, escaleras, fachada y zonas comunes.','Dirección de obra, interventoría y entrega llave en mano.']
@@ -67,10 +67,10 @@ async function cotPDF(){
   rows([['En 3 meses: 3 pagos de',cop(p.ap/3)],['En 4 meses: 4 pagos de',cop(p.ap/4)],['En 5 meses: 5 pagos de',cop(p.ap/5)],['Total de tu aporte',cop(p.ap),'b']]);
   h2('2. Mientras construimos: $0 al mes');
   para('Durante la obra no pagas cuotas ni intereses sobre lo que financiamos. El crédito empieza cuando te entregamos las llaves.');
-  h2('3. Desde la entrega: cuota fija a 5 o 10 años al 0,353 % mensual');
+  h2('3. Desde la entrega: cuota fija a 5 o 10 años al 0,10 % mensual');
   const tY=y;doc.setFillColor(...NV);doc.rect(L,y-5,CW,8,'F');font(8.5,'bold',[255,255,255]);['Plazo','Cuotas','Cuota mensual','Total a pagar','Intereses'].forEach((h,i)=>T(h,L+3+i*34.8,y));y+=8;
   [60,120].forEach((n,i)=>{const q=plan(val,n),sel=n===st.n;if(sel){doc.setFillColor(255,244,216);doc.rect(L,y-5,CW,8,'F')}else if(i%2===0){doc.setFillColor(...LT);doc.rect(L,y-5,CW,8,'F')}font(9,sel?'bold':'normal',NV);[yrs(n)+(sel?'  (elegido)':''),String(n),cop(q.c),cop(q.c*n),cop(q.c*n-q.fin)].forEach((v,k)=>T(v,L+3+k*34.8,y));y+=8});
-  y+=3;font(8.3,'normal',GR);T(doc.splitTextToSize('Tasa de 0,353 % mensual (aprox. 4,32 % efectivo anual), 60 o 120 cuotas fijas de capital más interés. Financiamos el 50 % del valor del proyecto. Valores sujetos al estudio del cliente.',CW),L,y);y+=12;
+  y+=3;font(8.3,'normal',GR);T(doc.splitTextToSize('Tasa de 0,10 % mensual (aprox. 1,21 % efectivo anual), 60 o 120 cuotas fijas de capital más interés. Financiamos el 50 % del valor del proyecto. Valores sujetos al estudio del cliente.',CW),L,y);y+=12;
   doc.setFillColor(...NV);doc.roundedRect(L,y,CW,20,2.5,2.5,'F');font(8,'bold',GD);T('TU PLAN ELEGIDO',L+5,y+7);font(15,'bold',[255,255,255]);T(p.n+' cuotas de '+cop(p.c),L+5,y+15.5);font(8.5,'normal',[214,190,140]);T('desde la entrega · '+yrs(p.n),R-5,y+15.5,{align:'right'});y+=28;
   if(!isE()){font(9,'normal',[45,50,62]);T('¿Prefieres pagar de contado? Tienes 10 % de descuento: '+cop(val*.9)+'.',L,y);y+=6}
 
@@ -91,7 +91,7 @@ async function cotPDF(){
   /* 5. Condiciones y aceptación */
   newPage('Condiciones y aceptación');
   h2('Condiciones de la cotización');
-  bul(['Valores en pesos colombianos. No incluyen el valor del lote.',...(isE()?['Área total construida del edificio: '+area.toLocaleString('es-CO')+' m2, sumando todos los pisos.']:['Área total construida: '+area.toLocaleString('es-CO')+' m2 (casas desde 250 m2).']),'Financiación del 50 % del valor, a 5 o 10 años, con tasa del 0,353 % mensual. Tu aporte del 50 % va en 3, 4 o 5 pagos mensuales. Sujeta a la constitución de la garantía.','Mientras se construye no se pagan cuotas ni intereses. Las cuotas inician con la entrega.','Cotización válida por 30 días, hasta el '+vence+'. La propuesta definitiva se confirma después del estudio del lote y del diseño.']);
+  bul(['Valores en pesos colombianos. No incluyen el valor del lote.',...(isE()?['Área total construida del edificio: '+area.toLocaleString('es-CO')+' m2, sumando todos los pisos.']:['Casa de '+area+' m2 más '+m[3]+' m2 de zonas húmedas.']),'Financiación del 50 % del valor, a 5 o 10 años, con tasa del 0,10 % mensual. Tu aporte del 50 % va en 3, 4 o 5 pagos mensuales. Sujeta a la constitución de la garantía.','Mientras se construye no se pagan cuotas ni intereses. Las cuotas inician con la entrega.','Cotización válida por 30 días, hasta el '+vence+'. La propuesta definitiva se confirma después del estudio del lote y del diseño.']);
   h2('Tu asesor');
   rows([['Ingeniero a cargo','Ing. Diego Parra'],['WhatsApp','+57 300 399 4556'],['Oficina','Av. Cra. 45 # 108A-50, piso 6, Edificio Bosch, Bogotá'],['Portafolio','infoconstrupiscinas-tech.github.io/casaoasis']]);
   y+=6;h2('Aceptación');
@@ -104,7 +104,7 @@ async function cotPDF(){
 function fin(doc,fn,num,area,val,fp,por){
   try{if(window.fbq&&st.fbLead!==num){st.fbLead=num;fbq('track','Lead',{content_name:'Cotizacion simulador',content_category:String(area||'')});}}catch(e){}
   if(window.WA_URL&&st.waCot!==num){try{const b64=doc.output('datauristring').split(',')[1];
-   const res=[tipoLargo(),'Área: '+area+' m2','Valor: '+cop(val),'Financiación: '+fp+' % a '+(st.n/12)+' años','Lote: '+st.mun+', '+st.dep+' ('+(st.lote||'-')+')','¿Para cuándo construye?: '+(st.urgencia||'-')].join('\n');
+   const res=[tipoLargo(),isE()?'Área: '+area+' m2':'Casa: '+model()[0]+' m2 + '+model()[3]+' m2 de zonas húmedas = '+(model()[0]+model()[3])+' m2 en total','Valor: '+cop(val),'Financiación: '+cop(plan(val,st.n).fin)+' a '+(plan(val,st.n).n/12)+' años','Lote: '+st.mun+', '+st.dep+' ('+(st.lote||'-')+')','¿Para cuándo construye?: '+(st.urgencia||'-')].join('\n');
    fetch(window.WA_URL,{method:'POST',keepalive:false,body:JSON.stringify({tel:st.tel,nombre:st.nombre,cot:num,file:fn,pdf:b64,portada:(por||'').split(',')[1]||'',resumen:res})}).then(r=>r.json()).then(j=>{if(j&&j.ok){st.waCot=num;save()}try{window.dispatchEvent(new CustomEvent('waenviado',{detail:{ok:!!(j&&j.ok)}}))}catch(e){}}).catch(()=>{try{window.dispatchEvent(new CustomEvent('waenviado',{detail:{ok:false}}))}catch(e){}});
   }catch(e){}}
   window._cot={doc,fn};try{window.dispatchEvent(new Event('cotlista'))}catch(e){}
