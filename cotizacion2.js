@@ -14,8 +14,13 @@ const cotNum=()=>{if(!st.cot){const d=new Date();st.cot='COT-'+d.getFullYear()+'
 const isE=()=>st.tipo==='e',solo=()=>!isE()&&!model()[3];
 const tipoLargo=()=>isE()?'Edificio de locales y apartamentos':(st.tipo==='c2'?'Casa de dos pisos':'Casa de un piso')+(solo()?', solamente la casa (sin zonas húmedas)':' con piscina, jacuzzi y BBQ');
 
+/* Adelanta la cotización apenas los datos están completos; si algo cambia, se arma otra vez */
+let pre=null;
+const clave=()=>JSON.stringify([st.nombre,st.tel,st.dep,st.mun,st.tipo,st.zona,st.mi,st.n]);
+const armar=()=>{const k=clave();if(!pre||pre.k!==k){const p=window.cotCasa(S,{cotNum,tipoLargo});p.catch(()=>{if(pre&&pre.p===p)pre=null});pre={k,p}}return pre.p};
+window.cotAdelanta=()=>{try{if(!isE()&&window.cotCasa)armar()}catch(e){}};
 async function cotPDF(){
-  if(!isE()&&window.cotCasa){const r=await window.cotCasa(S,{cotNum,tipoLargo});return fin(r.doc,r.fn,r.num,r.area,r.val,r.fp,r.por)}
+  if(!isE()&&window.cotCasa){const r=await armar();return fin(r.doc,r.fn,r.num,r.area,r.val,r.fp,r.por)}
   await IMGS;
   const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
   const NV=[14,26,54],GD=[199,154,75],GR=[95,104,122],LT=[246,242,232];
