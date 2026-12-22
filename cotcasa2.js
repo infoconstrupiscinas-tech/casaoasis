@@ -1,7 +1,7 @@
 /* Cotización de casas: formato aprobado COT-2026-001 (19 páginas), adaptado a las condiciones del simulador */
 window.cotCasa = async function (S, X) {
   const { st, model, plan, cop, pf } = S;
-  const m = model(), CASA = m[0], ZH = m[3], AREA = CASA + ZH, V = m[1], E100 = CASA === 100; // AREA = total construido
+  const m = model(), CASA = m[0], ZH = m[3], AREA = CASA + ZH, V = m[1], E100 = CASA === 100, SOLO = !ZH; // AREA = total construido; SOLO = solamente la casa, sin zonas húmedas
   const FP = pf(V), fi = V * FP, AP = V - fi, PCT = Math.round(FP * 100), APCT = 100 - PCT;
   const R = 0.001, EA = '1,21 %', RB = Math.pow(1.1266, 1 / 12) - 1, BANCO = '12,66 %';
   const N = E100 || st.n === 60 ? 60 : 120, PLZ = E100 ? [60] : [60, 120];
@@ -64,26 +64,29 @@ table.plain td{background:transparent!important;border:none!important;padding:5p
   // Fotos: un set para casas de un piso y otro para casas de dos pisos
   const FT = c1 ? [['r_aerea.jpg', 'Vista aérea: casa, piscina con jacuzzi y pérgola para 2 carros'], ['r_fachada.jpg', 'Fachada principal y pérgola'], ['r_piscina.jpg', 'Piscina con jacuzzi y zona BBQ'], ['r_bbq.jpg', 'Zona BBQ cubierta junto a la piscina'], ['r_cocina.jpg', 'Cocina abierta con isla'], ['r_sala.jpg', 'Sala y comedor integrados'], ['r_alcoba.jpg', 'Habitación principal con vestier'], ['r_habitacion.jpg', 'Habitación con baño, vista a la piscina']]
     : [['c2_fachada.jpg', 'Fachada principal de dos niveles y pérgola para 2 carros'], ['c2_bbq.jpg', 'Zona BBQ y piscina'], ['c2_piscina.jpg', 'Piscina junto a la casa'], ['c2_cocina.jpg', 'Cocina abierta con isla'], ['c2_escalera.jpg', 'Escalera al segundo nivel'], ['c2_alcoba.jpg', 'Habitación principal'], ['c2_vestier.jpg', 'Vestier de la habitación principal'], ['c2_bano.jpg', 'Baño principal con bañera']];
+  const FS = c1 ? [['s1_fachada.jpg', 'Fachada principal'], ['s1_cocina.jpg', 'Cocina abierta con isla'], ['c2_sala.jpg', 'Sala y comedor integrados'], ['s1_alcoba.jpg', 'Habitación principal'], ['s1_habitacion.jpg', 'Habitación con clóset'], ['c2_bano.jpg', 'Baño principal con bañera'], ['c2_vestier.jpg', 'Vestier de la habitación principal'], ['s1_entrada.jpg', 'Entrada principal']]
+    : [['s2_fachada.jpg', 'Fachada principal de dos niveles'], ['c2_cocina.jpg', 'Cocina abierta con isla'], ['c2_sala.jpg', 'Sala y comedor integrados'], ['s2_entrada.jpg', 'Entrada principal'], ['c2_escalera.jpg', 'Escalera al segundo nivel'], ['c2_alcoba.jpg', 'Habitación principal'], ['c2_vestier.jpg', 'Vestier de la habitación principal'], ['c2_bano.jpg', 'Baño principal con bañera']];
+  if (SOLO) FT.splice(0, 8, ...FS);
   const P = [];
 
   // 1. Portada
   P.push(`<div class="pg" style="background:#0e1a36">
-<img src="${IM(c1 ? 'portada_nueva_g.jpg' : 'c2_portada.jpg')}" style="position:absolute;left:500px;top:0;width:652px;height:648px;object-fit:cover">
+<img src="${IM(SOLO ? (c1 ? 's1_portada.jpg' : 's2_portada.jpg') : c1 ? 'portada_nueva_g.jpg' : 'c2_portada.jpg')}" style="position:absolute;left:500px;top:0;width:652px;height:648px;object-fit:cover">
 <div style="position:absolute;left:56px;top:48px;width:440px;color:#fff">
 <div style="display:flex;align-items:center;gap:12px"><img src="${LOGO}" style="width:44px;height:44px;background:#fff;border-radius:10px;padding:3px"><div><b style="letter-spacing:.12em;font-size:15px">DISEÑO CONSTRUCTORA</b><br><span style="color:#d6a854;font-size:11px;letter-spacing:.2em">IMPORTACIONES SAS</span></div></div>
 <p style="margin-top:62px;color:#d6a854;font-weight:700;letter-spacing:.2em;font-size:13px">COTIZACIÓN ${NUM}</p>
-<h1 style="font-size:44px;line-height:1.05;margin:10px 0 14px;color:#fff">Tu casa ${NIVEL}<br><span style="color:#d6a854">con piscina</span></h1>
-<p style="font-size:17px;color:#eef0f7;line-height:1.45">Casa de ${CASA} m² + ${ZH} m² de zonas húmedas<br>${AREA} m² construidos en total</p>
+<h1 style="font-size:44px;line-height:1.05;margin:10px 0 14px;color:#fff">Tu casa ${NIVEL}<br><span style="color:#d6a854">${SOLO ? 'a tu gusto' : 'con piscina'}</span></h1>
+<p style="font-size:17px;color:#eef0f7;line-height:1.45">${SOLO ? `Casa de ${CASA} m²<br>Solamente la casa, sin zonas húmedas` : `Casa de ${CASA} m² + ${ZH} m² de zonas húmedas<br>${AREA} m² construidos en total`}</p>
 <div style="margin-top:30px;border-top:1px solid #c79a4b;padding-top:14px;font-size:14px;color:#c3c9da;line-height:1.7"><span style="color:#fff;font-size:16px">Para: <b>${CLI}</b></span><br>Celular: ${CEL}${LUGAR ? '<br>Lote en: ' + LUGAR : ''}<br>Fecha: ${FECHA} · Validez: 30 días<br>Ing. Diego Parra · WhatsApp 300 399 4556</div>
 </div></div>`);
 
   // 2. Tu proyecto
-  const specs = [[`Casa ${NIVEL} con espacios abiertos`, 'Distribución y diseño a tu gusto, dentro del área cotizada.'], ['Habitaciones con baño privado', 'La principal con vestier. El número de habitaciones se define en el diseño.'], [`Zonas húmedas de ${ZH} m²`, 'Piscina con jacuzzi, zona BBQ, pérgola para 2 carros y andenes perimetrales.'], ['Portón principal', ''], ['Paneles solares', 'Para pagar menos luz todos los meses.'], ['Acabados de lujo y domótica', 'Domótica para la iluminación, desde el celular.']];
+  const specs = [[`Casa ${NIVEL} con espacios abiertos`, 'Distribución y diseño a tu gusto, dentro del área cotizada.'], ['Habitaciones con baño privado', 'La principal con vestier. El número de habitaciones se define en el diseño.'], ...(SOLO ? [] : [[`Zonas húmedas de ${ZH} m²`, 'Piscina con jacuzzi, zona BBQ, pérgola para 2 carros y andenes perimetrales.']]), ['Portón principal', ''], ['Paneles solares', 'Para pagar menos luz todos los meses.'], ['Acabados de lujo y domótica', 'Domótica para la iluminación, desde el celular.']];
   P.push(`<div class="pg">${hdr('Tu proyecto', 'Lo que incluye tu casa')}
 <div class="body" style="display:grid;grid-template-columns:1.2fr 1fr;gap:24px">
 <ul style="font-size:15.5px;line-height:1.35;padding-left:20px">${specs.map(([a, b]) => `<li style="margin:9px 0"><b>${a}</b>${b ? `<br><span style="color:#45506c;font-size:14px">${b}</span>` : ''}</li>`).join('')}</ul>
 <div><div class="card dk"><h3>Valor de tu proyecto</h3>
-<table class="plain" style="color:#fff;font-size:15px;margin-top:8px"><tr><td style="color:#c3c9da">Casa ${NIVEL}</td><td style="text-align:right!important"><b>${CASA} m²</b></td></tr><tr><td style="color:#c3c9da">Zonas húmedas</td><td style="text-align:right!important"><b>${ZH} m²</b></td></tr><tr><td style="color:#c3c9da">Total construido</td><td style="text-align:right!important"><b style="color:#d6a854">${AREA} m²</b></td></tr><tr><td style="color:#c3c9da">Pérgola 2 carros y portón</td><td style="text-align:right!important">Incluido</td></tr><tr><td style="color:#c3c9da">Paneles solares, domótica e iluminación</td><td style="text-align:right!important">Incluido</td></tr><tr><td style="color:#c3c9da">Diseños, estudios y licencia (trámite)</td><td style="text-align:right!important">Incluido</td></tr></table>
+<table class="plain" style="color:#fff;font-size:15px;margin-top:8px"><tr><td style="color:#c3c9da">Casa ${NIVEL}</td><td style="text-align:right!important"><b>${CASA} m²</b></td></tr>${SOLO ? '' : `<tr><td style="color:#c3c9da">Zonas húmedas</td><td style="text-align:right!important"><b>${ZH} m²</b></td></tr><tr><td style="color:#c3c9da">Total construido</td><td style="text-align:right!important"><b style="color:#d6a854">${AREA} m²</b></td></tr>`}<tr><td style="color:#c3c9da">${SOLO ? 'Portón principal' : 'Pérgola 2 carros y portón'}</td><td style="text-align:right!important">Incluido</td></tr><tr><td style="color:#c3c9da">Paneles solares, domótica e iluminación</td><td style="text-align:right!important">Incluido</td></tr><tr><td style="color:#c3c9da">Diseños, estudios y licencia (trámite)</td><td style="text-align:right!important">Incluido</td></tr></table>
 <p style="color:#c3c9da;font-size:13px;margin-top:10px;border-top:1px solid #c79a4b;padding-top:8px">Valor total</p><p style="font-family:Poppins;font-size:34px;color:#c79a4b;font-weight:700">${cop(V)}</p>
 <p style="color:#eef0f7;font-size:13px">Sin lote. Tú pones el lote.</p></div>
 <div class="card" style="margin-top:12px;padding:12px 16px"><b>Pago de contado:</b> 10 % de descuento → <b style="color:#b0812f">${cop(CT)}</b></div></div>
@@ -94,7 +97,7 @@ table.plain td{background:transparent!important;border:none!important;padding:5p
 <div class="body" style="display:flex;gap:18px">${fig(...FT[0], 720, 390)}
 <div style="display:flex;flex-direction:column;gap:12px">${fig(...FT[1], 300, 166)}${fig(...FT[2], 300, 166)}</div></div>
 <p class="note" style="position:absolute;left:40px;right:40px;bottom:84px">${NOTA}</p>${foot(F)}</div>`);
-  P.push(`<div class="pg">${hdr('Espacios abiertos', 'Interiores y zona húmeda')}
+  P.push(`<div class="pg">${hdr('Espacios abiertos', SOLO ? 'Tu casa por dentro' : 'Interiores y zona húmeda')}
 <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px">
 ${fig(...FT[3], 340, 176)}${fig(...FT[4], 340, 176)}${fig(...FT[5], 340, 176)}
 ${fig(...FT[6], 340, 176)}${fig(...FT[7], 340, 176)}
@@ -112,22 +115,22 @@ ${col('Habitaciones con baño', ['Cada habitación con su baño privado', 'Habit
 ${col('Zonas sociales abiertas', ['Sala y comedor integrados, en espacio abierto', 'Cocina americana abierta con isla', 'Mesón en sinterizado y muebles en madera RH', 'Electrodomésticos de cocina incluidos', c1 ? 'Sala de cine según diseño' : 'Escalera y estudio o sala de TV según diseño', 'Puerta principal de seguridad'], 13.5)}
 ${col('Acabados generales', ['Cielo raso con iluminación incorporada', 'Iluminación indirecta moderna en toda la casa', 'Estuco y pintura en muros', 'Porcelanato en habitaciones y exteriores', 'Domótica: luces y equipos controlados desde el celular', 'Madera fabricada en nuestro propio taller'], 13.5)}
 </div><p class="note" style="position:absolute;left:40px;right:40px;bottom:84px">La distribución exacta de los espacios se define con el arquitecto después de firmar el contrato, a tu gusto y dentro del área cotizada.</p>${foot(FC)}</div>`);
-  P.push(`<div class="pg">${hdr('Zona húmeda', '3. Piscina, jacuzzi, playa y BBQ')}
+  if (!SOLO) P.push(`<div class="pg">${hdr('Zona húmeda', '3. Piscina, jacuzzi, playa y BBQ')}
 <div class="body" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-content:start">
 ${col('Piscina', ['Medidas según diseño y área del proyecto', 'Estructura en concreto reforzado e impermeabilizada', 'Enchape para piscina a escoger', 'Profundidad según diseño', 'Playa integrada: zona baja para asolearse y para los niños', 'Iluminación subacuática'], 13.5)}
 ${col('Jacuzzi y zona BBQ', ['Jacuzzi integrado a la piscina, con hidromasaje (blower)', 'Cascada de pared', 'Zona BBQ abierta, con techo', 'Asador, mesón y electrodomésticos de la zona BBQ', 'Piso exterior en porcelanato antideslizante', 'Todo en un solo espacio abierto junto a la casa'], 13.5)}
 ${col('Equipos incluidos', ['Motobomba de 1,5 HP', 'Blower de 1,5 HP para el jacuzzi', 'Filtro con válvula superior', 'Dosificador de cloro en línea', 'Iluminación de piscina y jacuzzi', 'Control remoto de los equipos', 'Kit de limpieza completo y prueba de pH'], 13.5)}
 </div>${foot(FC)}</div>`);
-  P.push(`<div class="pg">${hdr('Exteriores y tecnología', '4. Lo que rodea tu casa')}
+  P.push(`<div class="pg">${hdr('Exteriores y tecnología', (SOLO ? 3 : 4) + '. Lo que rodea tu casa')}
 <div class="body" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-content:start">
-${col('Exteriores', ['Pérgola para 2 carros', 'Andenes perimetrales', 'Portón principal', 'Paisajismo con grama, jardines e iluminación', 'Iluminación exterior de fachada, caminos y zona húmeda'], 13.5)}
+${col('Exteriores', SOLO ? ['Portón principal', 'Paisajismo con grama, jardines e iluminación', 'Iluminación exterior de fachada y caminos'] : ['Pérgola para 2 carros', 'Andenes perimetrales', 'Portón principal', 'Paisajismo con grama, jardines e iluminación', 'Iluminación exterior de fachada, caminos y zona húmeda'], 13.5)}
 ${col('Tecnología y ahorro', ['Paneles solares incluidos, para pagar menos luz', 'Domótica: control desde el celular', 'Iluminación LED en toda la casa', 'Cámaras en la obra para que veas el avance'], 13.5)}
-<div class="card dk" style="padding:12px 16px"><h3 style="margin-bottom:4px">No incluye</h3>${ul(['El lote', 'Impuestos y expensas de la licencia de construcción', 'Conexión de servicios públicos', 'Muebles, decoración y cortinas'], 13.5)}</div>
+<div class="card dk" style="padding:12px 16px"><h3 style="margin-bottom:4px">No incluye</h3>${ul([...(SOLO ? ['Piscina, jacuzzi, zona BBQ, pérgola y andenes perimetrales'] : []), 'El lote', 'Impuestos y expensas de la licencia de construcción', 'Conexión de servicios públicos', 'Muebles, decoración y cortinas'], 13.5)}</div>
 </div>${foot(FC)}</div>`);
 
   // 9. Cronograma
   const k = MO / 14, mm = x => Math.max(1, Math.round(x * k));
-  const fases = [['Diseño definitivo, estudio de suelos y licencia', 1, 2, '#8a93a8'], ['Preliminares y localización en el lote', 3, 3, '#c79a4b'], ['Cimentación: pilas, zapatas y placa', 3, 4, '#c79a4b'], ['Estructura metálica', 5, 6, '#0e1a36'], ['Muros, cubierta y redes', 6, 8, '#0e1a36'], ['Piscina y jacuzzi: excavación y obra gris', 6, 8, '#2f6fa8'], ['Acabados interiores', 9, 12, '#b0812f'], ['Zona BBQ, playa y equipos de piscina', 10, 12, '#2f6fa8'], ['Paneles solares, domótica e iluminación', 11, 12, '#b0812f'], ['Pérgola, portón y paisajismo', 12, 13, '#3c8a5a'], ['Pruebas, limpieza y entrega de la casa', 14, 14, '#3c8a5a']].map(([n, a, b, c]) => [n, mm(a), mm(b), c]);
+  const fases = [['Diseño definitivo, estudio de suelos y licencia', 1, 2, '#8a93a8'], ['Preliminares y localización en el lote', 3, 3, '#c79a4b'], ['Cimentación: pilas, zapatas y placa', 3, 4, '#c79a4b'], ['Estructura metálica', 5, 6, '#0e1a36'], ['Muros, cubierta y redes', 6, 8, '#0e1a36'], ['Piscina y jacuzzi: excavación y obra gris', 6, 8, '#2f6fa8'], ['Acabados interiores', 9, 12, '#b0812f'], ['Zona BBQ, playa y equipos de piscina', 10, 12, '#2f6fa8'], ['Paneles solares, domótica e iluminación', 11, 12, '#b0812f'], [SOLO ? 'Portón y paisajismo' : 'Pérgola, portón y paisajismo', 12, 13, '#3c8a5a'], ['Pruebas, limpieza y entrega de la casa', 14, 14, '#3c8a5a']].filter(f => !SOLO || !/[Pp]iscina/.test(f[0])).map(([n, a, b, c]) => [n, mm(a), mm(b), c]);
   let gh = '<tr><th style="width:330px;text-align:left">Actividad</th>'; for (let i = 1; i <= MO; i++) gh += `<th style="padding:5px 0;text-align:center;font-size:12px">M${i}</th>`; gh += '</tr>';
   const gr = fases.map(([n, a, b, c]) => { let r = `<tr><td style="font-size:13px;padding:5px 8px">${n}</td>`; for (let i = 1; i <= MO; i++) r += `<td style="padding:4px 1px"><div style="height:15px;border-radius:3px;background:${a <= i && i <= b ? c : 'transparent'}"></div></td>`; return r + '</tr>'; }).join('');
   P.push(`<div class="pg">${hdr('Cronograma de obra', `Tiempo de entrega: ${MO} meses aprox.`)}
@@ -139,7 +142,7 @@ ${col('Tecnología y ahorro', ['Paneles solares incluidos, para pagar menos luz'
   P.push(`<div class="pg">${hdr('Tu financiación al 50 %', 'Sin bancos, directo con la constructora')}
 <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
 <div><table><tr><th>Concepto</th><th>Valor</th></tr>
-<tr><td>Valor del proyecto (casa + zona húmeda)</td><td><b>${cop(V)}</b></td></tr>
+<tr><td>Valor del proyecto${SOLO ? '' : ' (casa + zona húmeda)'}</td><td><b>${cop(V)}</b></td></tr>
 <tr><td>Tu aporte (50 %), sin intereses</td><td>${cop(AP)}</td></tr>
 <tr><td>Te financiamos (50 %)</td><td><b>${cop(fi)}</b></td></tr></table>
 <h3 style="margin:14px 0 6px">Tu aporte: tú escoges en cuántos meses</h3>
@@ -254,7 +257,7 @@ ${col('Documentos que necesitas', ['Certificado de tradición (máx. 30 días), 
 </div>${foot(FR)}</div>`);
 
   // 18. Preguntas frecuentes
-  const qa = [['¿El diseño de las fotos es el definitivo?', `No. Las imágenes son una idea. El diseño final lo hacemos contigo y nuestro arquitecto después de firmar, dentro de los ${AREA} m².`], ['¿Puedo cambiar la distribución?', 'Sí. Todos los diseños son a tu gusto, siempre que no se pasen del área cotizada.'], ['¿Cuándo empiezo a pagar?', 'Tu aporte del 50 %, en 3, 4 o 5 pagos mensuales desde la firma. La cuota del crédito empieza cuando te entregamos la casa; mientras construimos pagas $0.'], ['¿Puedo pagar antes?', 'Sí. Abonos a capital o pago total en cualquier momento, sin multa.'], ['¿Cómo veo el avance de mi obra?', 'Con cámaras en la obra y un reporte semana a semana.'], ['¿Qué pasa si mi lote no alcanza?', 'Puedes dar en garantía otra propiedad tuya (casa, apartamento, local o finca) cuyo avalúo cubra lo financiado.'], ['¿Quién hace los acabados en madera?', 'Nuestro propio taller: cocina, clósets y vestier en madera RH.'], ['¿Qué no incluye el precio?', 'El lote, impuestos y expensas de licencia, conexión de servicios públicos, muebles, decoración y cortinas.']];
+  const qa = [['¿El diseño de las fotos es el definitivo?', `No. Las imágenes son una idea. El diseño final lo hacemos contigo y nuestro arquitecto después de firmar, dentro de los ${AREA} m².`], ['¿Puedo cambiar la distribución?', 'Sí. Todos los diseños son a tu gusto, siempre que no se pasen del área cotizada.'], ['¿Cuándo empiezo a pagar?', 'Tu aporte del 50 %, en 3, 4 o 5 pagos mensuales desde la firma. La cuota del crédito empieza cuando te entregamos la casa; mientras construimos pagas $0.'], ['¿Puedo pagar antes?', 'Sí. Abonos a capital o pago total en cualquier momento, sin multa.'], ['¿Cómo veo el avance de mi obra?', 'Con cámaras en la obra y un reporte semana a semana.'], ['¿Qué pasa si mi lote no alcanza?', 'Puedes dar en garantía otra propiedad tuya (casa, apartamento, local o finca) cuyo avalúo cubra lo financiado.'], ['¿Quién hace los acabados en madera?', 'Nuestro propio taller: cocina, clósets y vestier en madera RH.'], ['¿Qué no incluye el precio?', (SOLO ? 'Piscina, jacuzzi, zona BBQ, pérgola ni andenes. Tampoco el' : 'El') + ' lote, impuestos y expensas de licencia, conexión de servicios públicos, muebles, decoración y cortinas.']];
   P.push(`<div class="pg">${hdr('Preguntas frecuentes', 'Lo que más nos preguntan')}
 <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;align-content:start">${qa.map(([q, a]) => `<div class="card" style="padding:10px 14px"><h3 style="font-size:14.5px;margin-bottom:3px;text-transform:none;letter-spacing:0">${q}</h3><p style="font-size:13.5px;line-height:1.35">${a}</p></div>`).join('')}</div>${foot(FR)}</div>`);
 
@@ -265,7 +268,7 @@ ${col('Documentos que necesitas', ['Certificado de tradición (máx. 30 días), 
 <tr><td style="color:#45506c;width:190px">Cliente</td><td><b>${CLI}</b></td></tr>
 <tr><td style="color:#45506c">Celular</td><td>${CEL}</td></tr>
 ${LUGAR ? `<tr><td style="color:#45506c">Lote en</td><td>${LUGAR}</td></tr>` : ''}
-<tr><td style="color:#45506c">Proyecto</td><td>Casa ${NIVEL} de ${CASA} m² + ${ZH} m² de zonas húmedas (${AREA} m² en total)</td></tr>
+<tr><td style="color:#45506c">Proyecto</td><td>Casa ${NIVEL} de ${CASA} m²${SOLO ? ', solamente la casa, sin zonas húmedas' : ` + ${ZH} m² de zonas húmedas (${AREA} m² en total)`}</td></tr>
 <tr><td style="color:#45506c">Valor del proyecto</td><td><b>${cop(V)}</b></td></tr>
 <tr><td style="color:#45506c">De contado (−10 %)</td><td>${cop(CT)}</td></tr>
 <tr><td style="color:#45506c">Tu aporte (50 %)</td><td>${cop(AP)} · en 3, 4 o 5 pagos mensuales</td></tr>
@@ -281,7 +284,7 @@ ${LUGAR ? `<tr><td style="color:#45506c">Lote en</td><td>${LUGAR}</td></tr>` : '
 
   // Casa de 100 m²: se financia el 50 % de la casa (sin zonas húmedas) y solo a 5 años
   if (E100) {
-    const RP = [['Tu financiación al 50 %', 'Tu financiación a 5 años'], ['Tu aporte (50 %), sin intereses', 'Tu aporte, sin intereses'], ['Te financiamos (50 %)', 'Te financiamos (50 % de la casa, sin zonas húmedas)'], ['Financiando el 50 % ·', 'Financiando el 50 % de la casa ·'], ['aporte del 50 %', 'aporte'], ['pagas tu 50 %', 'pagas tu aporte'], ['<b>50 % financiado</b>', '<b>Valor financiado</b>'], ['Financiado al 50 % a 5 o 10 años', 'Financiado a 5 años'], ['Financiado 50 % a 5 años &nbsp;☐ a 10 años', 'Financiado a 5 años'], ['a 5 o 10 años', 'a 5 años'], ['Tu aporte (50 %)', 'Tu aporte'], ['Financiado (50 %)', 'Financiado'], ['<p>5 o 10 años<span>', '<p>5 años<span>'], ['<span>el 50 %</span>', '<span>50 % de la casa</span>']];
+    const RP = SOLO ? [['Financiado al 50 % a 5 o 10 años', 'Financiado al 50 % a 5 años'], ['Financiado 50 % a 5 años &nbsp;☐ a 10 años', 'Financiado 50 % a 5 años'], ['a 5 o 10 años', 'a 5 años'], ['<p>5 o 10 años<span>', '<p>5 años<span>']] : [['Tu financiación al 50 %', 'Tu financiación a 5 años'], ['Tu aporte (50 %), sin intereses', 'Tu aporte, sin intereses'], ['Te financiamos (50 %)', 'Te financiamos (50 % de la casa, sin zonas húmedas)'], ['Financiando el 50 % ·', 'Financiando el 50 % de la casa ·'], ['aporte del 50 %', 'aporte'], ['pagas tu 50 %', 'pagas tu aporte'], ['<b>50 % financiado</b>', '<b>Valor financiado</b>'], ['Financiado al 50 % a 5 o 10 años', 'Financiado a 5 años'], ['Financiado 50 % a 5 años &nbsp;☐ a 10 años', 'Financiado a 5 años'], ['a 5 o 10 años', 'a 5 años'], ['Tu aporte (50 %)', 'Tu aporte'], ['Financiado (50 %)', 'Financiado'], ['<p>5 o 10 años<span>', '<p>5 años<span>'], ['<span>el 50 %</span>', '<span>50 % de la casa</span>']];
     P.forEach((h, i) => { RP.forEach(([a, b]) => { h = h.split(a).join(b); }); P[i] = h; });
   }
 

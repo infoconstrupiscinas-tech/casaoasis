@@ -231,8 +231,8 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
 </style>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script>window.WA_URL="https://script.google.com/macros/s/AKfycbwxCPpiGDZdwFpPsO1purE5i3RqOsjUFMXuZuNbVd8fjncFjaG4uU6riA86EJWA0Pf50A/exec";</script>
-<script src="cotizacion2.js?v=1222"></script>
-<script src="cotcasa2.js?v=1222"></script>
+<script src="cotizacion2.js?v=1223"></script>
+<script src="cotcasa2.js?v=1223"></script>
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;700&display=swap" media="print" onload="this.media='all'"><link rel="preload" as="image" href="logo-icon.png"></head>
 <body>
 
@@ -303,8 +303,8 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
       <h2>¿Qué quieres construir?</h2>
       <p class="hint">Vale lo mismo si tu casa es de 1 o de 2 pisos. Diseño al gusto, planos y licencia incluidos.</p>
       <div class="pics" data-key="tipo">
-        <button class="pic" type="button" data-v="c1"><img src="casa1piso.jpg" alt="Casa de un piso con piscina"><span class="from">desde $550 M</span><span class="ok"></span><span class="t"><b>Casa de 1 piso</b><small>Con piscina, jacuzzi y BBQ</small></span></button>
-        <button class="pic" type="button" data-v="c2"><img src="casa.jpg" alt="Casa moderna de dos pisos"><span class="from">desde $550 M</span><span class="ok"></span><span class="t"><b>Casa de 2 pisos</b><small>Con piscina, jacuzzi y BBQ</small></span></button>
+        <button class="pic" type="button" data-v="c1"><img src="casa1piso.jpg" alt="Casa de un piso con piscina"><span class="from">desde $325 M</span><span class="ok"></span><span class="t"><b>Casa de 1 piso</b><small>Con piscina o solo la casa</small></span></button>
+        <button class="pic" type="button" data-v="c2"><img src="casa.jpg" alt="Casa moderna de dos pisos"><span class="from">desde $325 M</span><span class="ok"></span><span class="t"><b>Casa de 2 pisos</b><small>Con piscina o solo la casa</small></span></button>
         <button class="pic wide" type="button" data-v="e"><img src="edificio.jpg" alt="Edificio de locales y apartamentos"><span class="from">Locales y apartamentos</span><span class="ok"></span><span class="t"><b>Edificio</b><small>Locales y apartamentos, con ascensor</small></span></button>
       </div>
     </section>
@@ -314,6 +314,9 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
       <div class="q-k">Paso 4</div>
       <h2>Elige el tamaño</h2>
       <p class="hint" id="mhint">Área total construida. Precio llave en mano.</p>
+      <div class="seg" id="zona" style="grid-template-columns:1fr 1fr;margin-bottom:14px">
+        <button type="button" data-z="si">Con piscina<small>y zonas húmedas</small></button><button type="button" data-z="no">Solo la casa<small>sin zonas húmedas</small></button>
+      </div>
       <div class="models" id="models"></div>
       <div class="incl" id="incl"></div>
     </section>
@@ -421,7 +424,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;paddi
         <div><i>2</i><span>Te pedimos el certificado de tradición del lote (no mayor a 30 días).</span></div>
         <div><i>3</i><span>Recibes tu propuesta con diseño, cuota y tiempo de obra.</span></div>
       </div>
-      <a class="cta" style="margin-top:18px;text-decoration:none" href="portafolio.pdf?v=1222" target="_blank" rel="noopener">📄 Ver el portafolio completo</a>
+      <a class="cta" style="margin-top:18px;text-decoration:none" href="portafolio.pdf?v=1223" target="_blank" rel="noopener">📄 Ver el portafolio completo</a>
       <p class="fine" style="text-align:center">Toca “Hablar con el ingeniero” y envíanos tu cotización. No importa si estás reportado en centrales de riesgo.</p>
     </section>
   </main>
@@ -440,7 +443,11 @@ const OB='8 a 14 meses',OA='8 a 12 meses',OC='12 a 14 meses';
 /* Portafolio 2027: [m² de casa, valor, tiempo de obra, m² de zonas húmedas] */
 const zh=m=>m>=250?120:100;
 const P=[[100,550e6,OA,100],...[150,200,250,300,350,400,450,500,550,600].map(m=>[m,685e6+(m-150)*3250000,m<=400?OA:OC,zh(m)])];
-const es100=v=>st.tipo!=='e'&&v===550e6; // casa de 100 m²: solo se financia la casa y a 5 años
+/* Solamente la casa, sin zonas húmedas: $3.250.000 por m² (no se muestra el precio por m²) */
+const PS=P.map(m=>[m[0],m[0]*3250000,m[2],0]);
+const solo=()=>st.tipo!=='e'&&st.zona==='no';
+const es100=v=>st.tipo!=='e'&&(v===550e6||v===325e6); // casa de 100 m²: solo se financia la casa y a 5 años
+const zh100=v=>es100(v)&&!solo(); // la de 100 m² con zonas húmedas
 const FIN100=162500000; // 50 % de la casa sola (100 m² × $3.250.000)
 const pf=v=>es100(v)?FIN100/v:.5; // se financia el 50 %
 const E=[600,800,1000,1200,1500,2000,2500,3000].map(a=>[a,a*M2]);
@@ -454,9 +461,9 @@ const cuota=(m,n)=>m*.001/(1-Math.pow(1.001,-n));
 const yrs=n=>{const a=Math.floor(n/12),b=n%12;return (a?a+(a>1?' años':' año'):'')+(a&&b?' y ':'')+(b?b+(b>1?' meses':' mes'):'')};
 const plan=(v,n)=>{if(es100(v))n=60;const f=v*pf(v);let c=cuota(f,n);return{n,c,fin:f,ap:v-f}};
 
-const st={pct:50,am:3,lote:'',tipo:'',mi:-1,n:120,aporte:'Lo revisa con el asesor',dep:'',mun:'',area:'',nombre:'',cedula:'',tel:'',hora:'Mañana',ok:false};
+const st={zona:'si',pct:50,am:3,lote:'',tipo:'',mi:-1,n:120,aporte:'Lo revisa con el asesor',dep:'',mun:'',area:'',nombre:'',cedula:'',tel:'',hora:'Mañana',ok:false};
 try{Object.assign(st,JSON.parse(localStorage.getItem('oasis4')||'{}'))}catch(e){}st.aporte='Lo revisa con el asesor';
-if(![60,120].includes(st.n))st.n=120;if(!['c1','c2','e'].includes(st.tipo)){st.tipo='';st.mi=-1}st.cot='';st.pct=50;
+if(![60,120].includes(st.n))st.n=120;if(!['c1','c2','e'].includes(st.tipo)){st.tipo='';st.mi=-1}st.cot='';st.pct=50;if(st.zona!=='no')st.zona='si';
 const califica=()=>!!(st.lote&&st.lote!=='Aún no tengo lote'&&st.presu&&!/^Menos/.test(st.presu)&&/^(Entre \$275|Más de)/.test(st.presu));window._califica=califica;
 const noCalifica=()=>{try{window.fbq&&fbq('trackCustom','NoCalifica',{lote:st.lote,presupuesto:st.presu})}catch(e){}
   const d=document.createElement('div');d.id='nocal';d.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(14,26,54,.96);display:flex;align-items:center;justify-content:center;padding:24px';
@@ -488,14 +495,14 @@ document.querySelectorAll('[data-key]').forEach(g=>{
 });
 
 /* models */
-const list=()=>st.tipo==='e'?E:P;
+const list=()=>st.tipo==='e'?E:solo()?PS:P;
 const drawModels=()=>{
-  const L=list();
-  $('models').innerHTML=L.map((m,i)=>`<button type="button" class="mdl${i===st.mi?' sel':''}" data-i="${i}"><div class="m2 num">${m[0].toLocaleString('es-CO')}<sup>m²</sup></div>${st.tipo==='e'?'':`<div class="tm">+ ${m[3]} m² de zonas húmedas<br><b>${m[0]+m[3]} m² en total</b></div>`}<div class="pr num">${mill(m[1])}</div><div class="tm">${st.tipo==='e'?'Todos los pisos':'Obra: '+(m[2]||OB)}</div></button>`).join('');
-  $('mhint').textContent=st.tipo==='e'?'Área total construida sumando todos los pisos. Precio llave en mano.':'Metros de la casa (si es de 2 pisos, suma los dos) más las zonas húmedas. Precio llave en mano.';
+  const L=list();$('zona').style.display=st.tipo==='e'?'none':'';$('zona').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x.dataset.z===st.zona));
+  $('models').innerHTML=L.map((m,i)=>`<button type="button" class="mdl${i===st.mi?' sel':''}" data-i="${i}"><div class="m2 num">${m[0].toLocaleString('es-CO')}<sup>m²</sup></div>${st.tipo==='e'?'':solo()?'<div class="tm">Solo la casa<br><b>1 o 2 pisos</b></div>':`<div class="tm">+ ${m[3]} m² de zonas húmedas<br><b>${m[0]+m[3]} m² en total</b></div>`}<div class="pr num">${mill(m[1])}</div><div class="tm">${st.tipo==='e'?'Todos los pisos':'Obra: '+(m[2]||OB)}</div></button>`).join('');
+  $('mhint').textContent=st.tipo==='e'?'Área total construida sumando todos los pisos. Precio llave en mano.':'Metros de la casa (si es de 2 pisos, suma los dos)'+(solo()?', sin zonas húmedas':' más las zonas húmedas')+'. Precio llave en mano.';
   $('incl').innerHTML=st.tipo==='e'
    ?'<b>Incluye:</b> diseño, planos, estudio de suelos, cálculo estructural, licencia, estructura, redes, ascensor, locales y apartamentos con buenos acabados, fachada y zonas comunes. ¿No ves tu medida? Escríbela en la última opción.'
-   :'<b>Incluye:</b> casa '+(st.tipo==='c2'?'de 2 pisos':'de 1 piso')+' con acabados de lujo, piscina con iluminación, jacuzzi, zona BBQ, pérgola para 2 carros, andenes perimetrales, portón principal, paneles solares y domótica para la iluminación. Diseño a tu gusto, planos y trámite de licencia incluidos.';
+   :'<b>Incluye:</b> casa '+(st.tipo==='c2'?'de 2 pisos':'de 1 piso')+' con acabados de lujo, '+(solo()?'':'piscina con iluminación, jacuzzi, zona BBQ, pérgola para 2 carros, andenes perimetrales, ')+'portón principal, paneles solares y domótica para la iluminación. Diseño a tu gusto, planos y trámite de licencia incluidos.'+(solo()?' <b>No incluye:</b> piscina, jacuzzi, zona BBQ, pérgola ni andenes perimetrales.':'');
   if(st.tipo==='e'){$('models').insertAdjacentHTML('beforeend',`<div class="mdl${st.mi===E.length?' sel':''}" data-i="${E.length}" style="grid-column:1/-1;cursor:pointer"><div class="tm" style="margin:0 0 6px;font-weight:700;color:inherit">Otra medida: ¿cuántos m² tiene tu edificio?</div><input id="cm" inputmode="numeric" maxlength="6" placeholder="Ej: 1.800" value="${st.cm||''}" style="width:100%;font-size:20px;font-weight:700;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line)"><div class="pr num" id="cmv" style="margin-top:8px">${st.cm>=200?mill(st.cm*M2):'Mínimo 200 m²'}</div></div>`);
    const ci=$('cm');ci.addEventListener('input',()=>{ci.value=ci.value.replace(/[^\d]/g,'');st.cm=+ci.value||0;st.mi=E.length;$('models').querySelectorAll('.mdl').forEach(x=>x.classList.toggle('sel',+x.dataset.i===E.length));$('cmv').textContent=st.cm>=200?mill(st.cm*M2):'Mínimo 200 m²';save();upd()});
    ci.addEventListener('focus',()=>{st.mi=E.length;$('models').querySelectorAll('.mdl').forEach(x=>x.classList.toggle('sel',+x.dataset.i===E.length));save();upd()});}
@@ -503,6 +510,8 @@ const drawModels=()=>{
     st.mi=+b.dataset.i;save();$('models').querySelectorAll('.mdl').forEach(x=>x.classList.toggle('sel',x===b));upd();
   }));
 };
+
+$('zona').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st.zona=b.dataset.z;save();drawModels();upd()}));
 
 /* porcentaje */
 /* plazo */
@@ -524,10 +533,10 @@ const calc=()=>{
   $('rv').textContent=cop(m[1]);$('ra').textContent=cop(p.ap);$('rf').textContent=cop(p.fin);
   $('apx').textContent=mill(p.ap);
   const fp=Math.round(pf(m[1])*100);
-  $('hint4').textContent=es100(m[1])?'En la casa de 100 m² te financiamos el 50 % de la casa, sin las zonas húmedas, a 5 años en cuotas fijas.':'Tú aportas el 50 % y el otro 50 % te lo financiamos en cuotas fijas. Escoge el plazo:';
-  $('hint5').textContent=es100(m[1])?'Lo pagas sin intereses.':'Es el 50 % del valor de tu casa, sin intereses.';
-  $('la').textContent=es100(m[1])?'Tu aporte':'Tu aporte ('+(100-fp)+' %)';
-  $('lf').textContent=es100(m[1])?'Lo financiamos (50 % de la casa)':'Lo financiamos nosotros ('+fp+' %)';
+  $('hint4').textContent=es100(m[1])?(solo()?'Tú aportas el 50 % y el otro 50 % te lo financiamos a 5 años en cuotas fijas.':'En la casa de 100 m² te financiamos el 50 % de la casa, sin las zonas húmedas, a 5 años en cuotas fijas.'):'Tú aportas el 50 % y el otro 50 % te lo financiamos en cuotas fijas. Escoge el plazo:';
+  $('hint5').textContent=zh100(m[1])?'Lo pagas sin intereses.':'Es el 50 % del valor de tu casa, sin intereses.';
+  $('la').textContent=zh100(m[1])?'Tu aporte':'Tu aporte ('+(100-fp)+' %)';
+  $('lf').textContent=zh100(m[1])?'Lo financiamos (50 % de la casa)':'Lo financiamos nosotros ('+fp+' %)';
 };
 
 /* ubicación */
@@ -553,13 +562,13 @@ ok.addEventListener('change',()=>{st.ok=ok.checked;$('cbox').classList.remove('b
 $('hora').querySelectorAll('.pill').forEach(b=>{b.classList.toggle('sel',b.dataset.v===st.hora);b.addEventListener('click',()=>{st.hora=b.dataset.v;$('hora').querySelectorAll('.pill').forEach(x=>x.classList.toggle('sel',x===b));save()})});
 
 /* summary */
-const tipoTxt=()=>st.tipo==='e'?'Edificio':(st.tipo==='c2'?'Casa de 2 pisos':'Casa de 1 piso')+' con piscina, jacuzzi y BBQ';
+const tipoTxt=()=>st.tipo==='e'?'Edificio':(st.tipo==='c2'?'Casa de 2 pisos':'Casa de 1 piso')+(solo()?' (solamente la casa, sin zonas húmedas)':' con piscina, jacuzzi y BBQ');
 const summary=()=>{
   const m=model(),p=plan(m[1],st.n),first=(st.nombre.split(' ')[0]||'');
   $('hi').textContent=first?first+', tu proyecto':'Tu proyecto';
-  $('sImg').src=st.tipo==='e'?'edificio.jpg':(st.tipo==='c2'?'casa.jpg':'casa1piso.jpg');
-  $('sTit').textContent=(st.tipo==='e'?'Edificio de ':st.tipo==='c2'?'Casa de 2 pisos, ':'Casa de 1 piso, ')+m[0].toLocaleString('es-CO')+' m²'+(st.tipo==='e'?'':' + '+m[3]+' m² de zonas húmedas');
-  $('sAl').textContent=es100(m[1])?'Tu aporte':'Tu aporte (50 %)';$('sV').textContent=cop(m[1]);$('sA').textContent=cop(p.ap);
+  $('sImg').src=st.tipo==='e'?'edificio.jpg':(solo()?(st.tipo==='c2'?'cot/s2_fachada.jpg':'cot/s1_fachada.jpg'):st.tipo==='c2'?'casa.jpg':'casa1piso.jpg');
+  $('sTit').textContent=(st.tipo==='e'?'Edificio de ':st.tipo==='c2'?'Casa de 2 pisos, ':'Casa de 1 piso, ')+m[0].toLocaleString('es-CO')+' m²'+(st.tipo==='e'?'':solo()?', solo la casa':' + '+m[3]+' m² de zonas húmedas');
+  $('sAl').textContent=zh100(m[1])?'Tu aporte':'Tu aporte (50 %)';$('sV').textContent=cop(m[1]);$('sA').textContent=cop(p.ap);
   $('sT').textContent=st.tipo==='e'?'Según diseño':(m[2]||OB);
   $('sU').textContent=st.mun+', '+st.dep;
   $('sC').textContent=cop(p.c);$('sN').textContent=p.n+' cuotas\n'+yrs(p.n);
@@ -568,7 +577,7 @@ const waUrl=()=>{
   const m=model(),p=plan(m[1],st.n),interes=p.fin*.001;
   const pl=[60,120].map(n=>{const q=plan(m[1],n);return '• '+yrs(q.n)+': '+q.n+' cuotas de '+cop(q.c)+' desde la entrega'});
   const msg=['Hola ingeniero Diego, soy '+st.nombre+'.','Hice mi cotización '+(st.cot||'')+' en el simulador:','',
-   '- '+tipoTxt()+' de '+m[0]+' m²'+(st.tipo==='e'?'':' + '+m[3]+' m² de zonas húmedas ('+(m[0]+m[3])+' m² en total)')+' en '+st.mun+', '+st.dep,
+   '- '+tipoTxt()+' de '+m[0]+' m²'+(st.tipo==='e'||solo()?'':' + '+m[3]+' m² de zonas húmedas ('+(m[0]+m[3])+' m² en total)')+' en '+st.mun+', '+st.dep,
    '- Valor: '+cop(m[1])+', financiando '+cop(p.fin)+' a '+yrs(p.n)+'',
    '- Cuota: '+cop(p.c)+' al mes desde la entrega','',
    'Quiero agendar una reunión para el estudio de financiación.'].join('\n');

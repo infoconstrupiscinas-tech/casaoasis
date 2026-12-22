@@ -11,8 +11,8 @@ const letras=n=>{n=Math.round(n);const U=['','UN','DOS','TRES','CUATRO','CINCO',
  const mil=x=>{const m=Math.floor(x/1000),r=x%1000;return(m?(m===1?'MIL':t(m)+' MIL'):'')+(r?(m?' ':'')+t(r):'')};
  const mm=Math.floor(n/1e6),r=n%1e6;let s='';if(mm)s=mm===1?'UN MILLÓN':mil(mm)+' MILLONES';if(r)s+=(s?' ':'')+mil(r);else if(mm)s+=' DE';return(s||'CERO')+' PESOS M/CTE'};
 const cotNum=()=>{if(!st.cot){const d=new Date();st.cot='COT-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(Math.floor(Math.random()*9000)+1000);save()}return st.cot};
-const isE=()=>st.tipo==='e';
-const tipoLargo=()=>isE()?'Edificio de locales y apartamentos':(st.tipo==='c2'?'Casa de dos pisos':'Casa de un piso')+' con piscina, jacuzzi y BBQ';
+const isE=()=>st.tipo==='e',solo=()=>!isE()&&!model()[3];
+const tipoLargo=()=>isE()?'Edificio de locales y apartamentos':(st.tipo==='c2'?'Casa de dos pisos':'Casa de un piso')+(solo()?', solamente la casa (sin zonas húmedas)':' con piscina, jacuzzi y BBQ');
 
 async function cotPDF(){
   if(!isE()&&window.cotCasa){const r=await window.cotCasa(S,{cotNum,tipoLargo});return fin(r.doc,r.fn,r.num,r.area,r.val,r.fp,r.por)}
@@ -51,12 +51,12 @@ async function cotPDF(){
   y+=2;h2('Datos del cliente');
   rows([['Nombre',st.nombre],['Celular / WhatsApp','+57 '+st.tel],['Ubicación del lote',st.mun+', '+st.dep],['Estado del lote',st.lote||'-'],['Tamaño del lote',st.area?st.area+' m2':'Por confirmar']]);
   h2('Descripción del proyecto');
-  rows([['Tipo de proyecto',tipoLargo()],[isE()?'Área total construida (todos los pisos)':'Área de la casa',area.toLocaleString('es-CO')+' m2'],...(isE()?[]:[['Zonas húmedas',m[3]+' m2'],['Total construido',(area+m[3])+' m2']]),['Tiempo de obra',isE()?'Según diseño y número de pisos':OB],['VALOR TOTAL DEL PROYECTO',cop(val),'hl']]);
+  rows([['Tipo de proyecto',tipoLargo()],[isE()?'Área total construida (todos los pisos)':'Área de la casa',area.toLocaleString('es-CO')+' m2'],...(isE()||solo()?[]:[['Zonas húmedas',m[3]+' m2'],['Total construido',(area+m[3])+' m2']]),['Tiempo de obra',isE()?'Según diseño y número de pisos':OB],['VALOR TOTAL DEL PROYECTO',cop(val),'hl']]);
   doc.setFillColor(...LT);doc.setDrawColor(...GD);doc.roundedRect(L,y-4,CW,13,2,2,'FD');font(8,'bold',GD);T('VALOR EN LETRAS',L+3,y+.5);font(8.6,'bold',NV);T(doc.splitTextToSize(letras(val),CW-6),L+3,y+5);y+=16;
   h2('Qué incluye');
   bul(isE()?['Diseño arquitectónico a la medida, planos, estudio de suelos, cálculo estructural y licencia de construcción.','Estructura sismorresistente, redes eléctricas, hidrosanitarias y de gas.','Locales comerciales y apartamentos con buenos acabados: pisos, baños completos, cocinas y carpintería.','Ascensor, escaleras, fachada y zonas comunes.','Dirección de obra, interventoría y entrega llave en mano.']
-   :['Diseño arquitectónico al gusto del cliente, planos, estudio de suelos, cálculo estructural y licencia.','Casa completa'+(st.tipo==='c2'?' en dos pisos':' en un piso')+' con acabados de lujo, domótica y paneles solares.','Cocina con electrodomésticos y baños completos.','Piscina con iluminación, jacuzzi, zona BBQ de 15 m2 y pérgola para 2 carros.','Portón principal, andenes, buena iluminación exterior y entrega llave en mano.']);
-  font(8.3,'italic',GR);T(doc.splitTextToSize('No incluye: el valor del lote, impuestos y servicios públicos del predio, ni mobiliario suelto. '+(isE()?'El edificio no incluye piscina, BBQ, paneles solares ni domótica.':''),CW),L,y);
+   :['Diseño arquitectónico al gusto del cliente, planos, estudio de suelos, cálculo estructural y licencia.','Casa completa'+(st.tipo==='c2'?' en dos pisos':' en un piso')+' con acabados de lujo, domótica y paneles solares.','Cocina con electrodomésticos y baños completos.',...(solo()?[]:['Piscina con iluminación, jacuzzi, zona BBQ de 15 m2 y pérgola para 2 carros.']),'Portón principal, '+(solo()?'':'andenes, ')+'buena iluminación exterior y entrega llave en mano.']);
+  font(8.3,'italic',GR);T(doc.splitTextToSize('No incluye: el valor del lote, impuestos y servicios públicos del predio, ni mobiliario suelto. '+(isE()?'El edificio no incluye piscina, BBQ, paneles solares ni domótica.':solo()?'Tampoco incluye piscina, jacuzzi, zona BBQ, pérgola ni andenes perimetrales.':''),CW),L,y);
 
   /* 3. Financiación */
   newPage('Así financias tu proyecto');
@@ -78,7 +78,7 @@ async function cotPDF(){
   newPage('Cronograma y cómo contratar');
   h2('Cronograma estimado de obra');
   const ph=isE()?[['Diseño, planos y licencia',0,3],['Cimentación y sótano',3,6],['Estructura por pisos',5,13],['Mampostería y redes',9,15],['Ascensor y zonas comunes',13,17],['Acabados',14,19],['Entrega',19,20]]
-   :[['Diseño, planos y licencia',0,3],['Preliminares y cimentación',3,5],['Estructura'+(st.tipo==='c2'?' (2 pisos)':''),4,8],['Mampostería y redes',7,10],['Cubierta',9,11],['Acabados y domótica',10,14],['Piscina, jacuzzi y BBQ',11,14],['Entrega de llaves',14,16]];
+   :[['Diseño, planos y licencia',0,3],['Preliminares y cimentación',3,5],['Estructura'+(st.tipo==='c2'?' (2 pisos)':''),4,8],['Mampostería y redes',7,10],['Cubierta',9,11],['Acabados y domótica',10,14],...(solo()?[]:[['Piscina, jacuzzi y BBQ',11,14]]),['Entrega de llaves',14,16]];
   const months=isE()?20:16,gx=L+52,gw=CW-52,mw=gw/months;
   font(7,'bold',GR);for(let k=0;k<months;k++)T('M'+(k+1),gx+k*mw+mw/2,y,{align:'center'});y+=3;
   ph.forEach((r,i)=>{if(i%2===0){doc.setFillColor(...LT);doc.rect(L,y,CW,7,'F')}font(8.6,'normal',[40,44,56]);T(r[0],L+2,y+4.8);doc.setFillColor(...(i===ph.length-1?NV:GD));doc.roundedRect(gx+r[1]*mw,y+1.6,(r[2]-r[1])*mw,3.8,1,1,'F');y+=7});
@@ -91,7 +91,7 @@ async function cotPDF(){
   /* 5. Condiciones y aceptación */
   newPage('Condiciones y aceptación');
   h2('Condiciones de la cotización');
-  bul(['Valores en pesos colombianos. No incluyen el valor del lote.',...(isE()?['Área total construida del edificio: '+area.toLocaleString('es-CO')+' m2, sumando todos los pisos.']:['Casa de '+area+' m2 más '+m[3]+' m2 de zonas húmedas.']),'Financiación del 50 % del valor, a 5 o 10 años, con tasa del 0,10 % mensual. Tu aporte del 50 % va en 3, 4 o 5 pagos mensuales. Sujeta a la constitución de la garantía.','Mientras se construye no se pagan cuotas ni intereses. Las cuotas inician con la entrega.','Cotización válida por 30 días, hasta el '+vence+'. La propuesta definitiva se confirma después del estudio del lote y del diseño.']);
+  bul(['Valores en pesos colombianos. No incluyen el valor del lote.',...(isE()?['Área total construida del edificio: '+area.toLocaleString('es-CO')+' m2, sumando todos los pisos.']:['Casa de '+area+' m2'+(solo()?', sin zonas húmedas.':' más '+m[3]+' m2 de zonas húmedas.')]),'Financiación del 50 % del valor, a 5 o 10 años, con tasa del 0,10 % mensual. Tu aporte del 50 % va en 3, 4 o 5 pagos mensuales. Sujeta a la constitución de la garantía.','Mientras se construye no se pagan cuotas ni intereses. Las cuotas inician con la entrega.','Cotización válida por 30 días, hasta el '+vence+'. La propuesta definitiva se confirma después del estudio del lote y del diseño.']);
   h2('Tu asesor');
   rows([['Ingeniero a cargo','Ing. Diego Parra'],['WhatsApp','+57 300 399 4556'],['Oficina','Av. Cra. 45 # 108A-50, piso 6, Edificio Bosch, Bogotá'],['Portafolio','infoconstrupiscinas-tech.github.io/casaoasis']]);
   y+=6;h2('Aceptación');
@@ -104,7 +104,7 @@ async function cotPDF(){
 function fin(doc,fn,num,area,val,fp,por){
   try{if(window.fbq&&st.fbLead!==num){st.fbLead=num;fbq('track','Lead',{content_name:'Cotizacion simulador',content_category:String(area||'')});}}catch(e){}
   if(window.WA_URL&&st.waCot!==num){try{const b64=doc.output('datauristring').split(',')[1];
-   const res=[tipoLargo(),isE()?'Área: '+area+' m2':'Casa: '+model()[0]+' m2 + '+model()[3]+' m2 de zonas húmedas = '+(model()[0]+model()[3])+' m2 en total','Valor: '+cop(val),'Financiación: '+cop(plan(val,st.n).fin)+' a '+(plan(val,st.n).n/12)+' años','Lote: '+st.mun+', '+st.dep+' ('+(st.lote||'-')+')','¿Para cuándo construye?: '+(st.urgencia||'-')].join('\n');
+   const res=[tipoLargo(),isE()?'Área: '+area+' m2':solo()?'Casa: '+model()[0]+' m2, SOLAMENTE LA CASA (sin zonas húmedas)':'Casa: '+model()[0]+' m2 + '+model()[3]+' m2 de zonas húmedas = '+(model()[0]+model()[3])+' m2 en total','Valor: '+cop(val),'Financiación: '+cop(plan(val,st.n).fin)+' a '+(plan(val,st.n).n/12)+' años','Lote: '+st.mun+', '+st.dep+' ('+(st.lote||'-')+')','¿Para cuándo construye?: '+(st.urgencia||'-')].join('\n');
    fetch(window.WA_URL,{method:'POST',keepalive:false,body:JSON.stringify({tel:st.tel,nombre:st.nombre,cot:num,file:fn,pdf:b64,portada:(por||'').split(',')[1]||'',resumen:res})}).then(r=>r.json()).then(j=>{if(j&&j.ok){st.waCot=num;save()}try{window.dispatchEvent(new CustomEvent('waenviado',{detail:{ok:!!(j&&j.ok)}}))}catch(e){}}).catch(()=>{try{window.dispatchEvent(new CustomEvent('waenviado',{detail:{ok:false}}))}catch(e){}});
   }catch(e){}}
   window._cot={doc,fn};try{window.dispatchEvent(new Event('cotlista'))}catch(e){}
